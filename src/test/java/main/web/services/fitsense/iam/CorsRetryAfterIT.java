@@ -28,7 +28,9 @@ import static org.junit.jupiter.api.Assertions.*;
         "fitsense.ai.enabled=false",
         "fitsense.ai.api-token=",
         "fitsense.cors.allowed-origins=https://panel.pruebas.invalid",
-        "fitsense.auth-rate-limit.register-per-ip=1"
+        "fitsense.auth-rate-limit.register-per-ip=1",
+        "fitsense.auth-rate-limit.login-failures-per-account=2",
+        "fitsense.public-rate-limit.max-per-window=2"
 })
 @DisplayName("C7 · CORS: Retry-After legible por el navegador solo para los origenes configurados")
 class CorsRetryAfterIT {
@@ -58,10 +60,54 @@ class CorsRetryAfterIT {
         assertEquals(429, r.statusCode(), r.body());
         assertTrue(r.headers().firstValue("Retry-After").isPresent());
         assertEquals(PROPIO, r.headers().firstValue("Access-Control-Allow-Origin").orElse(null));
-        assertTrue(r.headers().allValues("Access-Control-Expose-Headers").stream()
-                .anyMatch(v -> v.toLowerCase().contains("retry-after")), r.headers().map().toString());
-        // Sin poder leer la cabecera, la app aun tiene un mensaje seguro y el codigo.
+        legibleEnNavegador(r);
+    }
+
+    HttpResponse<String> post(String ruta, String cuerpo, String origen) throws Exception {
+        var b = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + puerto + ruta)).header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(cuerpo));
+        if (origen != null) b.header("Origin", origen);
+        return http.send(b.build(), HttpResponse.BodyHandlers.ofString());
+    }
+
+    /** Flutter Web: el 429 lleva Retry-After y lo expone (solo esa cabecera) al origen autorizado. */
+    static void legibleEnNavegador(HttpResponse<String> r) {
+        assertEquals(429, r.statusCode(), r.body());
+        assertTrue(r.headers().firstValue("Retry-After").map(v -> v.matches("\\d+")).orElse(false), r.headers().map().toString());
+        assertEquals(PROPIO, r.headers().firstValue("Access-Control-Allow-Origin").orElse(null));
+        var expuestas = String.join(",", r.headers().allValues("Access-Control-Expose-Headers")).toLowerCase().replace(" ", "");
+        assertEquals("retry-after", expuestas, "solo Retry-After: ninguna otra cabecera queda expuesta");
         assertTrue(r.body().contains("DEMASIADAS_SOLICITUDES"));
+    }
+
+    @Test
+    @DisplayName("429 en login (intentos fallidos) desde el origen autorizado: Retry-After legible")
+    void login429() throws Exception {
+        String cuerpo = "{\"email\":\"cors-login@pruebas.invalid\",\"password\":\"Clave-incorrecta-1\"}";
+        HttpResponse<String> r = null;
+        for (int i = 0; i < 4 && (r == null || r.statusCode() != 429); i++) r = post("/api/v1/auth/login", cuerpo, PROPIO);
+        legibleEnNavegador(r);
+    }
+
+    @Test
+    @DisplayName("429 en la solicitud de recuperacion desde el origen autorizado: Retry-After legible")
+    void recuperacion429() throws Exception {
+        HttpResponse<String> r = null;
+        for (int i = 0; i < 4 && (r == null || r.statusCode() != 429); i++)
+            r = post("/api/v1/auth/password-reset/request", "{\"email\":\"cors-reset@pruebas.invalid\"}", PROPIO);
+        legibleEnNavegador(r);
+    }
+
+    @Test
+    @DisplayName("Android (sin Origin, sin CORS): el 429 sigue llevando Retry-After y no lleva cabeceras CORS")
+    void androidSinCors() throws Exception {
+        HttpResponse<String> r = null;
+        for (int i = 0; i < 4 && (r == null || r.statusCode() != 429); i++)
+            r = post("/api/v1/auth/password-reset/request", "{\"email\":\"cors-android@pruebas.invalid\"}", null);
+        assertEquals(429, r.statusCode());
+        assertTrue(r.headers().firstValue("Retry-After").isPresent());
+        assertTrue(r.headers().firstValue("Access-Control-Allow-Origin").isEmpty());
+        assertTrue(r.headers().firstValue("Access-Control-Expose-Headers").isEmpty());
     }
 
     @Test
