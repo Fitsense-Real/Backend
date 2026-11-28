@@ -30,7 +30,9 @@ import static org.junit.jupiter.api.Assertions.*;
         "SPRING_DATASOURCE_URL=jdbc:postgresql://no-se-usa.invalid/x",
         "SPRING_DATASOURCE_USERNAME=no-se-usa",
         "DB_PASSWORD=no-se-usa",
-        "fitsense.cors.allowed-origins=https://panel.pruebas.invalid"
+        "fitsense.cors.allowed-origins=https://panel.pruebas.invalid",
+        // prod no migra al arrancar (ProteccionDeMigraciones); la base de esta prueba es desechable y se crea aqui.
+        "fitsense.flyway.migrate=true"
 })
 @org.springframework.test.context.ActiveProfiles("prod")
 @org.springframework.context.annotation.Import(DespliegueHttpsIT.Sonda.class)
