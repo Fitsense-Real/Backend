@@ -195,11 +195,11 @@ Con una combinación incoherente la aplicación **no arranca**:
 
 La clave **nunca** va en `application.properties`, en Git, en las pruebas ni en la documentación.
 
-### 9.3 Plantilla (rediseño visual, 29/11/2026)
+### 9.3 Plantilla con la identidad oficial de Kora (29/11/2026)
 
 - **Remitente:** `Kora <no-reply@koralabs.fit>`.
 - **Responder a:** `support@koralabs.fit`.
-- **Asunto:** «Recuperación de contraseña — Kora» (sin cambios).
+- **Asunto:** «Recuperación de contraseña — Kora».
 
 ```text
 Kora
@@ -215,49 +215,68 @@ Tu código de recuperación es:
 
 <código de 43 caracteres>
 
-Este código es válido durante <N> minutos y solo puede utilizarse una vez.
-Si solicitaste varios códigos, únicamente será válido el más reciente.
+- Válido durante <N> minutos.
+- Solo puede utilizarse una vez.
+- Si solicitaste varios códigos, únicamente es válido el más reciente.
 
-Si no solicitaste este cambio, puedes ignorar este correo.
-Por seguridad, nunca compartas tu código de recuperación.
+Si no solicitaste este cambio, puedes ignorar este correo. Por seguridad, nunca compartas tu código.
 
 --
 Equipo Kora
 support@koralabs.fit
 ```
 
-**Vigencia (`<N>`).** Sale de `fitsense.password-reset.ttl-minutes` (`FITSENSE_PASSWORD_RESET_TTL_MINUTES`), la **misma** propiedad con la que el servicio caduca el código. No está escrita en la plantilla. Si el entorno tiene `FITSENSE_PASSWORD_RESET_TTL_MINUTES=10`, el correo dice 10 y el código caduca a los 10 minutos: lo comprueba `RecuperacionConResendIT`. El valor por omisión del repositorio sigue siendo 30; este cambio no lo toca.
+**Vigencia (`<N>`).** Sale de `fitsense.password-reset.ttl-minutes` (`FITSENSE_PASSWORD_RESET_TTL_MINUTES`), la **misma** propiedad con la que el servicio caduca el código. La plantilla no fija ni 10 ni 30. El valor por omisión del repositorio es 30; con 10 en el entorno, el correo dice 10 y el código caduca a los 10 minutos (`RecuperacionConResendIT`).
 
-**Pie.** Muestra la dirección configurada en `FITSENSE_MAIL_REPLY_TO`. Si está vacía, el pie solo dice «Equipo Kora».
+#### Fuente del logotipo
 
-**HTML.** Colores de Kora, tomados de Mobile (`Kora` / `AppColors`):
+| Recurso | Dónde | Uso |
+|---|---|---|
+| Logotipo completo (símbolo y nombre), PNG 342×154 | MobileApp `assets/images/kora/logo.png` (widget `KoraLogo`) | Referencia visual. **No se usa en el correo**: es un archivo de Mobile y **no está publicado** en `koralabs.fit` (`/assets/logo.png` y `/assets/kora-logo.png` dan 404) |
+| Símbolo oficial, PNG 180×180 | LandingPage `assets/apple-touch-icon.png`, publicado en **`https://koralabs.fit/assets/apple-touch-icon.png`** | **Se usa en el correo.** El 29/11/2026 devolvió `200 image/png` y es idéntico byte a byte al del repositorio LandingPage |
+| Símbolo oficial, SVG | LandingPage `assets/kora-mark.svg` (`https://koralabs.fit/assets/kora-mark.svg`) | No se usa: Gmail y Outlook no muestran SVG |
+
+La cabecera compone el logotipo **como lo hace la landing** (`.logo` = `kora-mark.svg` + el texto «kora»):
+- el símbolo oficial en PNG, de 40×40 px, con el texto alternativo «Kora»;
+- la palabra «kora» en texto, en verde bosque, peso 600 y espaciado `-0.04em` (Archivo, como la landing, o la letra sin serifa del sistema);
+- con las imágenes bloqueadas, el nombre sigue a la vista.
+
+La URL es configurable con `FITSENSE_MAIL_LOGO_URL` (`fitsense.mail.logo-url`). Por omisión es la de arriba. Solo admite `https`; vacía, la cabecera lleva solo el nombre.
+
+**Para usar el logotipo completo** (símbolo y nombre en una sola imagen), hay que publicarlo antes en la landing. Por ejemplo, copiar `assets/images/kora/logo.png` de Mobile a LandingPage como `assets/kora-logo-email.png`, idealmente a doble resolución (684×308) y con fondo transparente. Después, poner esa URL en `FITSENSE_MAIL_LOGO_URL` y ajustar el ancho en la plantilla. No se ha publicado nada.
+
+#### Diseño
 
 | Elemento | Diseño |
 |---|---|
-| Fondo general | Marfil `#F7F5ED` |
-| Contenedor | Blanco, centrado, de 560 px como máximo, con borde suave |
-| Encabezado | Verde bosque `#0F2E25` con «Kora» en blanco y una franja lima `#D9FF59` debajo |
-| Título | «Recupera tu contraseña» en verde bosque |
-| Código | Recuadro verde muy claro `#F0F6D4` con borde izquierdo verde bosque; letra monoespaciada de 20 px que se parte (`word-break:break-all`, `overflow-wrap:anywhere`) |
-| Avisos de seguridad | Debajo de un separador discreto, en `#4E6856` |
-| Pie | «Equipo Kora» y el enlace `mailto:` de ayuda |
+| Fondo | Marfil `#F7F5ED` |
+| Tarjeta | Blanca, de 560 px como máximo, borde `#E4E1D6`, radio de 16 px |
+| Cabecera | Logotipo sobre fondo blanco y un separador fino. Sin cabecera verde (diferencia con #110) |
+| Título | «Recupera tu contraseña» en verde bosque `#0F2E25` |
+| Código | Etiqueta «CÓDIGO DE RECUPERACIÓN» y recuadro marfil con borde suave y radio de 12 px. Letra monoespaciada centrada de 20 px (18 px en pantallas estrechas) que se parte sin desbordar |
+| Condiciones | Tres líneas cortas (vigencia, un solo uso, solo el más reciente) con un punto lima como único acento |
+| Pie | Aviso para ignorar el correo, «Equipo Kora» y `support@koralabs.fit` (el `FITSENSE_MAIL_REPLY_TO` configurado; vacío, no se muestra) |
+| Modo oscuro | `@media (prefers-color-scheme: dark)` y `[data-ogsc]` (Outlook) con los colores oscuros de Mobile (`#050708`, `#0D1112`, `#171A1B`, `#F5F7F7`, `#A7B0B0`) y el código en lima |
 
 Compatibilidad:
-- tablas y estilos en línea, sin bloque `<style>`, sin CSS externo, sin JavaScript y sin imágenes;
-- condicional para Outlook (`<!--[if mso]>`) y `meta viewport`;
-- texto de vista previa oculto.
+- tablas y estilos en línea;
+- un bloque `<style>` solo para el modo oscuro y las pantallas estrechas, que los clientes que no lo admiten ignoran;
+- condicional para Outlook (`<!--[if mso]>`);
+- sin JavaScript ni CSS externo;
+- versión de texto plano con la misma estructura.
 
-Contraste WCAG AA (≥ 4,5:1), comprobado en `MensajeDeRecuperacionTest.contraste`:
-- texto 14,8:1;
-- avisos 6,1:1;
-- código 13,1:1;
-- etiqueta 5,5:1.
+Contraste WCAG AA (≥ 4,5:1) en claro y en oscuro: `MensajeDeRecuperacionTest.contraste`.
 
-El gris verdoso de Mobile (`#5E7865`) daba 4,33:1 sobre el recuadro y se oscureció ligeramente.
+**Revisión visual:** el HTML real se renderizó en Chromium. Capturas en `evidencia/`:
+- `correo_recuperacion_escritorio_680.png`;
+- `correo_recuperacion_movil_375.png`;
+- `correo_recuperacion_movil_320.png`;
+- `correo_recuperacion_imagenes_bloqueadas_680.png`;
+- `correo_recuperacion_modo_oscuro_375.png`.
 
-**Revisión visual:** el HTML generado se renderizó en Chromium a 680, 375 y 320 px. No hay desplazamiento horizontal y el código de 43 caracteres queda en 2 o 3 líneas dentro de su recuadro. Muestras en `evidencia/correo_recuperacion_muestra.{txt,html}`, `evidencia/correo_recuperacion_escritorio.png` y `evidencia/correo_recuperacion_movil_320.png`.
+En todas: sin desplazamiento horizontal y con el código completo dentro de su recuadro. Muestra en `evidencia/correo_recuperacion_muestra.{txt,html}`.
 
-No cambian el código, su vigencia, la validación, el contrato HTTP, la idempotencia, los reintentos ni los límites.
+No cambian el código, su vigencia, la validación, el contrato HTTP, la idempotencia, los reintentos, los límites ni la configuración de Resend.
 
 ### 9.4 Prueba real (pendiente, desde la computadora del propietario)
 

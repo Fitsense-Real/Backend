@@ -199,12 +199,14 @@ class RecuperacionConResendIT {
         String segundo = codigo(p);
         assertNotEquals(primero, segundo);
         String html = p.cuerpo().get("html").asText();
-        assertTrue(html.contains(">" + segundo + "</div>"), "el mismo codigo en el HTML");
-        assertTrue(html.contains("Recupera tu contraseña") && html.contains("background-color:#FFFFFF")
-                && !html.contains("<img"));
+        assertTrue(html.contains(">" + segundo + "</td>"), "el mismo codigo en el HTML");
+        assertTrue(html.contains("Recupera tu contraseña") && html.contains("background-color:#FFFFFF"));
+        assertEquals(1, html.split("<img", -1).length - 1, "una sola imagen: el simbolo oficial");
         assertTrue(html.contains("href=\"mailto:support@koralabs.fit\""), "pie con el contacto (el Reply-To)");
-        assertTrue(p.cuerpo().get("text").asText().contains("Este código es válido durante 10 minutos")
-                && html.contains("Este código es válido durante 10 minutos"), "la vigencia configurada, en los dos");
+        assertTrue(p.cuerpo().get("text").asText().contains("Válido durante 10 minutos.")
+                && html.contains("Válido durante 10 minutos."), "la vigencia configurada, en los dos");
+        assertTrue(html.contains("<img src=\"https://koralabs.fit/assets/apple-touch-icon.png\"")
+                && html.contains("alt=\"Kora\""), "simbolo oficial de Kora (URL publica por omision) con texto alternativo");
         assertEquals(600, jdbc.queryForObject("SELECT round(extract(epoch FROM t.expires_at - t.created_at))::int FROM"
                 + " password_reset_tokens t JOIN users u USING (user_id) WHERE u.email = ? ORDER BY t.token_id DESC LIMIT 1",
                 Integer.class, email), "y el codigo caduca de verdad a los 10 minutos");

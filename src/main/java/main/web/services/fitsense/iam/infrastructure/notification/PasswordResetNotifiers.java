@@ -63,17 +63,21 @@ public class PasswordResetNotifiers {
                                     @org.springframework.beans.factory.annotation.Value(
                                             "${fitsense.password-reset.ttl-minutes:30}") long minutos,
                                     @org.springframework.beans.factory.annotation.Value(
-                                            "${fitsense.mail.reply-to:}") String contacto) {
+                                            "${fitsense.mail.reply-to:}") String contacto,
+                                    @org.springframework.beans.factory.annotation.Value(
+                                            "${fitsense.mail.logo-url:}") String logo) {
         if (!envio.correo().entregaReal())
             throw new IllegalStateException("fitsense.password-reset.delivery=email requiere fitsense.mail.transport"
                     + " distinto de none (smtp, resend o brevo).");
         var enlace = MensajeDeRecuperacion.validarPlantilla(plantilla);
         // Pie del correo: la misma direccion del Reply-To (ya validada por CorreoConfiguracion); vacia, no se muestra.
         var ayuda = java.util.Optional.ofNullable(contacto).map(String::trim).filter(c -> !c.isEmpty());
+        // Simbolo oficial de Kora en la cabecera (URL https publica); vacia, la cabecera lleva solo el nombre.
+        var identidad = new MensajeDeRecuperacion.Identidad(app, MensajeDeRecuperacion.validarLogo(logo), ayuda);
         return new PasswordResetNotifier() {
             @Override
             public void enviar(String email, String token, OffsetDateTime caduca) {
-                envio.trasConfirmar(MensajeDeRecuperacion.crear(email, token, enlace, app, minutos, ayuda));
+                envio.trasConfirmar(MensajeDeRecuperacion.crear(email, token, enlace, minutos, identidad));
             }
 
             @Override
