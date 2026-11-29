@@ -59,7 +59,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
         "fitsense.mail.from-name=Kora",
         "fitsense.mail.reply-to=support@koralabs.fit",
         "fitsense.mail.api-key=" + RecuperacionConResendIT.CLAVE_API,
-        "fitsense.public-rate-limit.max-per-window=50"
+        "fitsense.public-rate-limit.max-per-window=50",
+        // La vigencia que el propietario usa en su entorno: el correo debe decir la misma que aplica el servicio.
+        "fitsense.password-reset.ttl-minutes=10"
 })
 @DisplayName("R1 · recuperacion con Resend (simulado): correo, Reply-To, HTML, un solo codigo vigente, fallos y logs")
 class RecuperacionConResendIT {
@@ -197,8 +199,15 @@ class RecuperacionConResendIT {
         String segundo = codigo(p);
         assertNotEquals(primero, segundo);
         String html = p.cuerpo().get("html").asText();
-        assertTrue(html.contains(">" + segundo + "</td>"), "el mismo codigo en el HTML");
-        assertTrue(html.contains("background-color:#ffffff") && !html.contains("<img"));
+        assertTrue(html.contains(">" + segundo + "</div>"), "el mismo codigo en el HTML");
+        assertTrue(html.contains("Recupera tu contraseña") && html.contains("background-color:#FFFFFF")
+                && !html.contains("<img"));
+        assertTrue(html.contains("href=\"mailto:support@koralabs.fit\""), "pie con el contacto (el Reply-To)");
+        assertTrue(p.cuerpo().get("text").asText().contains("Este código es válido durante 10 minutos")
+                && html.contains("Este código es válido durante 10 minutos"), "la vigencia configurada, en los dos");
+        assertEquals(600, jdbc.queryForObject("SELECT round(extract(epoch FROM t.expires_at - t.created_at))::int FROM"
+                + " password_reset_tokens t JOIN users u USING (user_id) WHERE u.email = ? ORDER BY t.token_id DESC LIMIT 1",
+                Integer.class, email), "y el codigo caduca de verdad a los 10 minutos");
         assertNotNull(RESEND.get(0).idempotencia());
         assertNotEquals(RESEND.get(0).idempotencia(), p.idempotencia(), "dos codigos, dos claves de idempotencia");
 
