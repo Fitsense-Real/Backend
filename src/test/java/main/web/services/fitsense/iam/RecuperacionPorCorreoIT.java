@@ -177,7 +177,7 @@ class RecuperacionPorCorreoIT {
         assertNotNull(html, "R1: version HTML ademas del texto plano");
         assertFalse(texto.contains(CLAVE) || html.contains(CLAVE), "el correo nunca lleva la contrasena");
         String token = codigo(m);
-        assertTrue(html.contains(">" + token + "</div>"), "el mismo codigo en el HTML");
+        assertTrue(html.contains(">" + token + "</td>"), "el mismo codigo en el HTML");
         String hash = jdbc.queryForObject("SELECT token_hash FROM password_reset_tokens WHERE user_id ="
                 + " (SELECT user_id FROM users WHERE email = ?)", String.class, email);
         assertNotEquals(token, hash, "en la base solo esta el hash");

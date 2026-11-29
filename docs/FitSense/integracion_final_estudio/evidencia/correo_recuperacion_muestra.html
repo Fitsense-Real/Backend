@@ -4,33 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="x-apple-disable-message-reformatting">
-<meta name="color-scheme" content="light">
-<meta name="supported-color-schemes" content="light">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
 <title>Recuperación de contraseña — Kora</title>
+<style>
+:root{color-scheme:light dark;supported-color-schemes:light dark;}
+@media (max-width:480px){
+.k-pad{padding-left:20px!important;padding-right:20px!important;}
+.k-code{font-size:18px!important;line-height:28px!important;}
+.k-title{font-size:24px!important;line-height:32px!important;}
+}
+@media (prefers-color-scheme:dark){
+.k-bg{background-color:#050708!important;}
+.k-card{background-color:#0D1112!important;border-color:#2A3030!important;}
+.k-word,.k-title,.k-firma{color:#F5F7F7!important;}
+.k-text{color:#F5F7F7!important;}
+.k-muted{color:#A7B0B0!important;}
+.k-box{background-color:#171A1B!important;border-color:#2A3030!important;}
+.k-code{color:#D9FF59!important;}
+.k-line{border-color:#2A3030!important;}
+.k-link{color:#D9FF59!important;}
+}
+[data-ogsc] .k-word,[data-ogsc] .k-title,[data-ogsc] .k-text,[data-ogsc] .k-firma{color:#F5F7F7!important;}
+[data-ogsc] .k-muted{color:#A7B0B0!important;}
+[data-ogsc] .k-code,[data-ogsc] .k-link{color:#D9FF59!important;}
+</style>
 </head>
-<body style="margin:0;padding:0;background-color:#F7F5ED;">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#F7F5ED;">Tu código para restablecer la contraseña de Kora.</div>
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#F7F5ED;">
+<body class="k-bg" style="margin:0;padding:0;background-color:#F7F5ED;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Tu código para restablecer la contraseña de Kora.</div>
+<table role="presentation" class="k-bg" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#F7F5ED;">
 <tr><td align="center" style="padding:32px 12px;">
 <!--[if mso]><table role="presentation" width="560" cellspacing="0" cellpadding="0" border="0" align="center"><tr><td><![endif]-->
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background-color:#FFFFFF;border:1px solid #E4E1D6;border-radius:12px;border-collapse:separate;">
-<tr><td style="background-color:#0F2E25;border-radius:12px 12px 0 0;padding:22px 28px;"><span style="font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:22px;line-height:28px;font-weight:700;letter-spacing:0.02em;color:#FFFFFF;">Kora</span></td></tr>
-<tr><td style="height:4px;line-height:4px;font-size:0;background-color:#D9FF59;">&nbsp;</td></tr>
-<tr><td style="padding:32px 28px 8px 28px;">
+<table role="presentation" class="k-card" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background-color:#FFFFFF;border:1px solid #E4E1D6;border-radius:16px;border-collapse:separate;">
+<tr><td class="k-pad k-line" style="padding:28px 32px 22px 32px;border-bottom:1px solid #E4E1D6;"><table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td style="padding:0 12px 0 0;vertical-align:middle;"><img src="https://koralabs.fit/assets/apple-touch-icon.png" width="40" height="40" alt="Kora" style="display:block;width:40px;height:40px;border:0;border-radius:10px;font-family:Archivo,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:40px;font-weight:700;text-align:center;color:#0F2E25;background-color:#D9FF59;"></td><td class="k-word" style="vertical-align:middle;font-family:Archivo,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:30px;line-height:36px;font-weight:600;letter-spacing:-0.04em;color:#0F2E25;">kora</td></tr></table></td></tr>
+<tr><td class="k-pad" style="padding:32px 32px 8px 32px;">
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
-<tr><td style="font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding:0 0 20px 0;font-size:24px;line-height:32px;font-weight:700;color:#0F2E25;">Recupera tu contraseña</td></tr>
-<tr><td style="font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding:0 0 16px 0;font-size:16px;line-height:24px;color:#1F2A26;">Hola,</td></tr>
-<tr><td style="font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding:0 0 16px 0;font-size:16px;line-height:24px;color:#1F2A26;">Recibimos una solicitud para restablecer la contraseña de tu cuenta de Kora.</td></tr>
-<tr><td style="font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding:0 0 16px 0;font-size:16px;line-height:24px;color:#1F2A26;">Introduce el siguiente código en la aplicación para continuar.</td></tr>
-<tr><td style="padding:4px 0 24px 0;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#F0F6D4;border:1px solid #D7E3A6;border-left:4px solid #0F2E25;border-radius:8px;"><tr><td style="padding:16px 18px;"><div style="font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#4E6856;padding:0 0 8px 0;">Tu código de recuperación</div><div style="font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,'Courier New',monospace;font-size:20px;line-height:30px;font-weight:600;letter-spacing:0.04em;color:#0F2E25;word-break:break-all;overflow-wrap:anywhere;">Xq3vT9-kLm2_Pz8aB4cD6eF1gH5iJ7kL0mN2oP4qR6s</div></td></tr></table></td></tr>
-<tr><td style="font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding:0 0 16px 0;font-size:16px;line-height:24px;color:#1F2A26;padding-bottom:8px;">Este código es válido durante 10 minutos y solo puede utilizarse una vez.</td></tr>
-<tr><td style="font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding:0 0 16px 0;font-size:16px;line-height:24px;color:#1F2A26;">Si solicitaste varios códigos, únicamente será válido el más reciente.</td></tr>
-<tr><td style="padding:8px 0 20px 0;"><div style="height:1px;line-height:1px;font-size:0;background-color:#E4E1D6;">&nbsp;</div></td></tr>
-<tr><td style="font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding:0 0 16px 0;font-size:16px;line-height:24px;color:#1F2A26;padding-bottom:8px;font-size:14px;line-height:22px;color:#4E6856;">Si no solicitaste este cambio, puedes ignorar este correo.</td></tr>
-<tr><td style="font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding:0 0 16px 0;font-size:16px;line-height:24px;color:#1F2A26;font-size:14px;line-height:22px;color:#4E6856;">Por seguridad, nunca compartas tu código de recuperación.</td></tr>
+<tr><td class="k-title" style="font-family:Archivo,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;padding:0 0 20px 0;font-size:26px;line-height:34px;font-weight:700;letter-spacing:-0.01em;color:#0F2E25;">Recupera tu contraseña</td></tr>
+<tr><td class="k-text" style="font-family:Archivo,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;padding:0 0 14px 0;font-size:16px;line-height:25px;color:#1F2A26;">Hola,</td></tr>
+<tr><td class="k-text" style="font-family:Archivo,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;padding:0 0 14px 0;font-size:16px;line-height:25px;color:#1F2A26;">Recibimos una solicitud para restablecer la contraseña de tu cuenta de Kora.</td></tr>
+<tr><td class="k-text" style="font-family:Archivo,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;padding:0 0 22px 0;font-size:16px;line-height:25px;color:#1F2A26;">Introduce el siguiente código en la aplicación para continuar.</td></tr>
+<tr><td class="k-muted" style="font-family:Archivo,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;padding:0 0 8px 0;font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#4E6856;">Código de recuperación</td></tr>
+<tr><td style="padding:0 0 18px 0;"><table role="presentation" class="k-box" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#F7F5ED;border:1px solid #E4E1D6;border-radius:12px;"><tr><td align="center" class="k-code" style="padding:18px 16px;font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,'Courier New',monospace;font-size:20px;line-height:30px;font-weight:600;letter-spacing:0.04em;color:#0F2E25;word-break:break-all;overflow-wrap:anywhere;">Xq3vT9-kLm2_Pz8aB4cD6eF1gH5iJ7kL0mN2oP4qR6s</td></tr></table></td></tr>
+<tr><td style="padding:0 0 8px 0;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+<tr><td width="18" style="padding:0 0 8px 0;vertical-align:top;"><div style="width:8px;height:8px;margin-top:7px;border-radius:4px;background-color:#D9FF59;border:1px solid #0F2E25;font-size:0;line-height:0;">&nbsp;</div></td><td class="k-text" style="font-family:Archivo,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;padding:0 0 8px 0;font-size:15px;line-height:22px;color:#1F2A26;">Válido durante 10 minutos.</td></tr>
+<tr><td width="18" style="padding:0 0 8px 0;vertical-align:top;"><div style="width:8px;height:8px;margin-top:7px;border-radius:4px;background-color:#D9FF59;border:1px solid #0F2E25;font-size:0;line-height:0;">&nbsp;</div></td><td class="k-text" style="font-family:Archivo,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;padding:0 0 8px 0;font-size:15px;line-height:22px;color:#1F2A26;">Solo puede utilizarse una vez.</td></tr>
+<tr><td width="18" style="padding:0 0 8px 0;vertical-align:top;"><div style="width:8px;height:8px;margin-top:7px;border-radius:4px;background-color:#D9FF59;border:1px solid #0F2E25;font-size:0;line-height:0;">&nbsp;</div></td><td class="k-text" style="font-family:Archivo,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;padding:0 0 8px 0;font-size:15px;line-height:22px;color:#1F2A26;">Si solicitaste varios códigos, únicamente es válido el más reciente.</td></tr>
+</table></td></tr>
 </table>
 </td></tr>
-<tr><td style="padding:20px 28px 24px 28px;border-top:1px solid #E4E1D6;"><div style="font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:600;color:#0F2E25;">Equipo Kora</div><div style="font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;padding:2px 0 0 0;"><a href="mailto:support@koralabs.fit" style="color:#4E6856;text-decoration:underline;">support@koralabs.fit</a></div></td></tr>
+<tr><td class="k-pad k-line" style="padding:22px 32px 28px 32px;border-top:1px solid #E4E1D6;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+<tr><td class="k-muted" style="font-family:Archivo,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;padding:0 0 16px 0;font-size:14px;line-height:21px;color:#4E6856;">Si no solicitaste este cambio, puedes ignorar este correo. Por seguridad, nunca compartas tu código.</td></tr>
+<tr><td class="k-firma" style="font-family:Archivo,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;padding:0;font-size:14px;line-height:20px;font-weight:600;color:#0F2E25;">Equipo Kora</td></tr>
+<tr><td class="" style="font-family:Archivo,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;padding:2px 0 0 0;font-size:14px;line-height:20px;"><a class="k-link" href="mailto:support@koralabs.fit" style="color:#4E6856;text-decoration:underline;">support@koralabs.fit</a></td></tr>
+</table>
+</td></tr>
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
 </td></tr>
