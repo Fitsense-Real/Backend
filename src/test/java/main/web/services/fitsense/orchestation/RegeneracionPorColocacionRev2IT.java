@@ -71,6 +71,12 @@ class RegeneracionPorColocacionRev2IT {
     static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16-alpine");
 
     @MockitoBean ReplicateSessionFixGenerator ia;
+    /**
+     * R2 · Aislado, como en el resto de pruebas multisemana: corre a los 30 minutos de cada hora con la hora REAL y
+     * cerraria como SKIPPED los entrenamientos de la semana de referencia (ya pasada) si cae entre la generacion y
+     * {@link RelojPruebas#abrirVentanaDeEjecucion}. Ver {@link #noDependeDeLaHoraReal()}.
+     */
+    @MockitoBean main.web.services.fitsense.planning.infrastructure.scheduling.OverdueWorkoutScheduler vencidas;
 
     @Autowired WeeklyCycleService ciclo;
     @Autowired PlanningContextFacade planning;
@@ -554,5 +560,39 @@ class RegeneracionPorColocacionRev2IT {
                 case DOLOR -> planes.skip(principal, w, new SkipWorkoutResource(SkipReason.PAIN_OR_DISCOMFORT));
             }
         }
+    }
+
+    /**
+     * R2 · El resultado no depende de la hora real. {@code OverdueWorkoutScheduler} ({@code cron = "0 30 * * * *"}) cierra
+     * como SKIPPED lo vencido sin sesion. Estas pruebas recorren la semana de referencia, ya pasada, y amplian el plazo
+     * de sus entrenamientos con {@link RelojPruebas#abrirVentanaDeEjecucion} justo despues de generarlos; si el cron
+     * caia en ese intervalo, la sesion siguiente fallaba con «ya se cerro como SKIPPED» (CI de #106, 21:30:04).
+     * Primero se comprueba que el disparo del minuto 30 no actua aqui; despues se reproduce la causa con el servicio
+     * real de vencimiento, que no cambia.
+     */
+    @Test
+    @DisplayName("R2 · no depende de la hora real: el disparo del minuto 30 en mitad del recorrido no cierra nada")
+    void noDependeDeLaHoraReal() {
+        assertTrue(mockingDetails(vencidas).isMock(), "el planificador de vencimientos esta aislado en esta prueba");
+        long u = participante(9_798);
+        long plan = planning.generateWeeklyPlan(u, S1, PlanAdjustment.none(), null, null).orElseThrow();
+        long primero = jdbc.queryForObject("SELECT planned_workout_id FROM planned_workouts WHERE plan_id = ?"
+                + " ORDER BY scheduled_date LIMIT 1", Long.class, plan);
+
+        vencidas.expireOverdue(); // el cron, en el peor momento: entre la generacion y la apertura de la ventana
+        assertEquals(0, cerradosComoOmitidos(plan), "aislado: el disparo del minuto 30 no cierra nada");
+
+        // La causa, con el servicio real que ejecuta el cron fuera de las pruebas:
+        assertTrue(planComandos.handle(new main.web.services.fitsense.planning.domain.model.commands
+                .ExpireOverdueWorkoutsCommand(java.time.OffsetDateTime.now())) > 0, "la semana de referencia ya vencio");
+        assertTrue(cerradosComoOmitidos(plan) > 0, "el vencimiento real cierra los entrenamientos de la semana pasada");
+        var error = assertThrows(main.web.services.fitsense.execution.domain.exceptions.WorkoutNotAvailableException.class,
+                () -> sesiones.handle(new StartWorkoutSessionCommand(u, primero)));
+        assertTrue(error.getMessage().contains("ya se cerro como SKIPPED"), error.getMessage());
+    }
+
+    private int cerradosComoOmitidos(long plan) {
+        return jdbc.queryForObject("SELECT count(*) FROM planned_workouts WHERE plan_id = ? AND status = 'SKIPPED'",
+                Integer.class, plan);
     }
 }
