@@ -88,9 +88,21 @@ Cada merge se hizo con el SHA de la cabeza revisada (`sha=`) y en este orden. Tr
 
 `main` no cambió en ningún momento (`7b8a6d34`). Un documento no puede contener el SHA del merge que lo incorpora: el SHA final de `generation`, su CI y la regresión completa posterior están en el informe de cierre de la orden.
 
+## 4b. Orden «Resend y cierre de pendientes» (29/11/2026)
+
+| Orden | PR | Contenido | Cabeza revisada | Commit de merge | Árbol = probado | CI de `generation` |
+|---|---|---|---|---|---|---|
+| 1 | [#107](https://github.com/Fitsense-Real/Backend/pull/107) | Backend-R2: prueba intermitente determinista | `a34f9860` | `0d831945` | sí | verde (2/2) |
+| 2 | [#108](https://github.com/Fitsense-Real/Backend/pull/108) | Backend-R1: Resend | `7ec04f2f` (ya con #107) | `cceccb00` | sí | ver informe de la orden |
+| 3 | Backend-R3 | esta documentación | — | el que contiene este documento | — | ver informe de la orden |
+
+- **R2:** `RegeneracionPorColocacionRev2IT` pasó 6/6 en 10 repeticiones seguidas y en 3 repeticiones alrededor del minuto 30 (una atravesó el disparo de las 01:30:00 UTC). La prueba de regresión `noDependeDeLaHoraReal` reproduce la causa con el servicio real de vencimiento. Evidencia: `evidencia/r2_prueba_intermitente.txt`.
+- **R1:** 26 unitarias (`TransportesDeCorreoTest` 12, `EnvioDeCorreoTest` 8, `MensajeDeRecuperacionTest` 4, `PasswordResetNotifiersTest` 2) y 43 de integración en las clases de correo, recuperación, eliminación, límites y CORS, todas contra un Resend o SMTP **simulados**. 0 fallos.
+- La regresión completa sobre el `generation` final y el CI final están en el informe de la orden: un documento no puede contener el SHA del merge que lo incorpora.
+
 ## 5. Lo que estas pruebas NO demuestran
 
 - **IA real:** no se ha usado.
-- **Entrega de correo real:** no hay proveedor (`03`).
+- **Entrega de correo real:** el proveedor es Resend, pero la prueba real aún no se ha ejecutado (`03` §9.4).
 - **Despliegue**, base persistente y dispositivo real con push.
 - **Pruebas físicas con personas** y validación operativa del estudio.

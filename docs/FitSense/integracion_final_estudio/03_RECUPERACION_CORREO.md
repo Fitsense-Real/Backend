@@ -32,11 +32,14 @@ Todo lo que pide la orden ya existe y no se ha tocado:
 
 ### 2.1 Configuración recomendada (sin secretos)
 
+> **Actualizado el 29/11/2026:** el proveedor elegido es **Resend**, con el dominio `koralabs.fit`. La configuración definitiva está en §9.2.
+
 ```properties
 FITSENSE_MAIL_TRANSPORT=resend
-FITSENSE_MAIL_FROM=no-responder@<dominio verificado del estudio>
+FITSENSE_MAIL_FROM=no-reply@koralabs.fit
 FITSENSE_MAIL_FROM_NAME=Kora
-FITSENSE_MAIL_API_KEY=<SECRETO: solo en las variables de Railway>
+FITSENSE_MAIL_REPLY_TO=support@koralabs.fit
+FITSENSE_MAIL_API_KEY=<SECRETO: solo en las variables del entorno de despliegue>
 FITSENSE_PASSWORD_RESET_DELIVERY=email
 FITSENSE_PASSWORD_RESET_TTL_MINUTES=30
 # Vacía: modalidad de CÓDIGO (no hay App Links nuevos en esta orden)
@@ -46,6 +49,8 @@ FITSENSE_PASSWORD_RESET_LINK_TEMPLATE=
 Si la configuración es incoherente, la aplicación **no arranca**: `delivery=email` sin transporte, un remitente inválido o `dev-log` fuera de los perfiles locales.
 
 ## 3. El correo (C2)
+
+> **Sustituido por Backend-R1 (#108):** la plantilla vigente, en texto y HTML, está en §9.3. Lo que sigue es el texto de C2, como referencia.
 
 Antes el texto no tenía tildes («contrasena») y solo daba la caducidad en UTC. Ahora:
 
@@ -77,7 +82,7 @@ Características:
 | Punto | Comprobación |
 |---|---|
 | Ningún código en los logs de producción | `dev-log`, que lo escribe, **no arranca** fuera de los perfiles `local` y `local-dev`. Con `none` y `email` solo se registra `CORREO_ENVIADO tipo=RECUPERACION_CONTRASENA transporte=…`, sin destinatario. Lo prueba `RecuperacionPorCorreoIT.flujoCompleto`: ni el código, ni el correo, ni las contraseñas aparecen en el log |
-| Fallos de entrega | Dos intentos con 2 s de pausa. Luego `CORREO_FALLIDO … causa=…`, sin el cuerpo de la respuesta del proveedor (que repite el destinatario), el contador `CORREO_FALLIDO` y `ALERTA_OPERATIVA tipo=CORREO_FALLIDO` |
+| Fallos de entrega | Como mucho dos intentos (2 s de pausa), y el segundo **solo** si el fallo puede ser pasajero: 429, 5xx, timeout o corte. Una clave incorrecta (401), un dominio no autorizado (403) o un mensaje inválido (422) no se reintentan. Cada intento fallido deja `CORREO_FALLIDO … causa=… reintentable=…`, sin el cuerpo de la respuesta del proveedor (que repite el destinatario); el estado final es `CORREO_NO_ENVIADO … intentos=N`. Siguen el contador `CORREO_FALLIDO` y `ALERTA_OPERATIVA tipo=CORREO_FALLIDO` (R1, #108) |
 | Cola en memoria | Un hilo y una cola de 200. Si se llena: `CORREO_DESCARTADO`, el contador y la alerta |
 | **Riesgo de reinicio** | La cola vive en memoria: **un reinicio o un despliegue pierde los correos pendientes**. El token sigue en la base, pero la persona no lo recibe y tiene que pedirlo otra vez (hasta 3 por hora). Para un estudio pequeño se acepta. Mitigación: no desplegar en horas de uso y mirar `CORREO_FALLIDO`. **No se cambia en esta orden**; una cola persistente necesitaría una migración |
 | Compatibilidad con Mobile | Modalidad de código con las pantallas ya existentes: pedir el código con el correo, y después código más nueva contraseña. Respuestas: 202; 204 / 400 / 429. Tras el 204, Mobile descarta el JWT guardado, porque ya no vale. Ejemplos 11 y 12 en `02` §4 |
@@ -97,11 +102,15 @@ Con correo **simulado** (GreenMail para SMTP; un servidor HTTP local para Resend
 | Contraseña actualizada | `RecuperacionPorCorreoIT.flujoCompleto` (login con la nueva) |
 | JWT anterior revocado | `RecuperacionPorCorreoIT.flujoCompleto` (401 con el antiguo) |
 | Texto del correo | `MensajeDeRecuperacionTest` |
-| Transportes | `TransportesDeCorreoTest` (Resend y Brevo contra un servidor simulado: formato, errores sin datos) |
+| Transportes | `TransportesDeCorreoTest` (Resend y Brevo contra un servidor simulado: formato, Reply-To, HTML, `Idempotency-Key`, clasificación de errores, timeout y corte; R1) |
+| Reintentos, duplicados y log | `EnvioDeCorreoTest` (R1) |
+| Resend de punta a punta | `RecuperacionConResendIT` (R1): configuración de producción (`resend` + `email`) contra un Resend simulado |
 
 Resultado en la rama C2: **11 unitarias y 14 de integración, 0 fallos**.
 
 ## 6. Prueba de entrega real (preparada, NO ejecutada)
+
+> **Actualizado el 29/11/2026:** el procedimiento concreto con Resend y el guion están en §9.4. Las medidas de esta tabla siguen valiendo para la prueba en preproducción.
 
 Se hace cuando haya un **proveedor autorizado** y credenciales de pruebas, **solo** en preproducción y **solo** con un buzón sintético del equipo. Se sigue el procedimiento de `cierre_preproduccion/05_CORREO_Y_RECUPERACION.md` §3, midiendo además:
 
@@ -120,11 +129,13 @@ Se hace cuando haya un **proveedor autorizado** y credenciales de pruebas, **sol
 |---|---|
 | Flujo de recuperación (código, límites, revocación) | **RESUELTO** (ya existía; probado) |
 | Texto del correo apto para uso real | **RESUELTO** (integrado: #97) |
-| Configuración del proveedor | **PREPARADO SIN ACTIVAR** |
-| Contratación y dominio verificado | **BLOQUEADO POR APROBACIÓN** (P-10) |
-| Prueba de entrega real | **BLOQUEADO POR INFRAESTRUCTURA** (sin proveedor ni buzón) |
+| Proveedor y dominio | **DECIDIDO: Resend**, `koralabs.fit`, `no-reply@koralabs.fit` (el propietario confirma la configuración en Resend) |
+| Implementación de Resend (Reply-To, HTML, idempotencia, fallos) | **IMPLEMENTACIÓN TERMINADA** (integrado: #108) |
+| Configuración | **CONFIGURACIÓN PREPARADA**, sin cargar en ningún entorno (§9.2) |
+| Prueba real con Resend | **NO EJECUTADA** (sin API key ni acceso a `api.resend.com` desde el entorno del agente; guion en §9.4) |
+| Servicio habilitado para participantes | **NO HABILITADO** |
 | Cola de correo persistente | **PENDIENTE** (riesgo aceptado y documentado) |
-| Solo vale el código más reciente | **PREPARADO SIN ACTIVAR** (#102, abierta; §8) |
+| Solo vale el código más reciente | **RESUELTO** (integrado: #102; §8) |
 
 ## 8. Hallazgo de Mobile: el código anterior seguía valiendo
 
@@ -148,3 +159,106 @@ Se hace cuando haya un **proveedor autorizado** y credenciales de pruebas, **sol
 | Pruebas | `soloElMasReciente`, `porEncimaDelLimiteNoInvalida`, `simultaneas` (5 rondas en paralelo, sin 5xx) y las de recuperación existentes: 0 fallos |
 
 **Mientras #102 no se fusione**, el comportamiento sigue siendo el anterior.
+
+## 9. Resend: decisión definitiva (Backend-R1, #108)
+
+### 9.1 Qué ya existía y qué cambió
+
+- **Ya existía:** el transporte `resend` (`POST https://api.resend.com/emails`, `Authorization: Bearer`), la cola posterior al commit, la validación de la configuración al arrancar y los logs sin datos personales.
+- **El envío real se activa con `FITSENSE_PASSWORD_RESET_DELIVERY=email`**, no con `resend`. `email` elige el canal de entrega; `FITSENSE_MAIL_TRANSPORT=resend` elige el proveedor.
+- **Cambios de R1:**
+  - Reply-To opcional (`FITSENSE_MAIL_REPLY_TO`);
+  - plantilla nueva en texto y HTML;
+  - `Idempotency-Key` propia de cada mensaje;
+  - reintentos solo ante fallos pasajeros;
+  - estado final `CORREO_NO_ENVIADO`;
+  - `CORREO_ENVIADO` con el id de Resend.
+- **No cambian:** el contrato HTTP de Mobile, el código (43 caracteres, 256 bits, guardado solo como hash), su vigencia, el límite de solicitudes ni la regla de #102.
+
+### 9.2 Variables del entorno (sin secretos)
+
+| Variable | Valor |
+|---|---|
+| `FITSENSE_PASSWORD_RESET_DELIVERY` | `email` |
+| `FITSENSE_MAIL_TRANSPORT` | `resend` |
+| `FITSENSE_MAIL_FROM` | `no-reply@koralabs.fit` |
+| `FITSENSE_MAIL_FROM_NAME` | `Kora` |
+| `FITSENSE_MAIL_REPLY_TO` | `support@koralabs.fit`, solo cuando se compruebe que esa dirección recibe; si no, vacía |
+| `FITSENSE_MAIL_API_KEY` | **Secreto.** Solo en la variable privada del entorno. Clave de Resend con permiso *Sending access* limitada al dominio `koralabs.fit` |
+| `FITSENSE_MAIL_API_BASE_URL` | No hace falta: por omisión `https://api.resend.com`. Solo admite `https`, o `http` contra localhost en pruebas |
+
+Con una combinación incoherente la aplicación **no arranca**:
+- `email` con transporte `none`;
+- `resend` sin clave;
+- un remitente o un Reply-To inválidos;
+- `dev-log` fuera de `local` o `local-dev`.
+
+La clave **nunca** va en `application.properties`, en Git, en las pruebas ni en la documentación.
+
+### 9.3 Plantilla
+
+- **Remitente:** `Kora <no-reply@koralabs.fit>`.
+- **Responder a:** `support@koralabs.fit`.
+- **Asunto:** «Recuperación de contraseña — Kora».
+
+```text
+Hola,
+
+Recibimos una solicitud para restablecer la contraseña de tu cuenta de Kora.
+
+Tu código de recuperación es:
+
+<código de 43 caracteres>
+
+Este código estará disponible durante 30 minutos y solo podrá utilizarse una vez. Si solicitaste más de un código, solo es válido el más reciente.
+
+Si no solicitaste este cambio, puedes ignorar este correo.
+
+Por seguridad, no compartas el código con nadie.
+
+Equipo Kora
+```
+
+- La versión **HTML** tiene el mismo texto:
+  - fondo blanco y texto oscuro;
+  - tablas con estilos en línea, que Gmail y Outlook muestran igual;
+  - sin imágenes, sin recursos externos y sin publicidad;
+  - el código solo, en un recuadro con letra monoespaciada, fácil de seleccionar y copiar.
+- Lo variable va escapado.
+- No hay datos de la cuenta, de salud ni de entrenamiento, y el texto es idéntico para cualquier persona.
+- La frase sobre el código más reciente se añadió a la propuesta para mantener lo que ya decía el correo desde #102.
+
+### 9.4 Prueba real (pendiente, desde la computadora del propietario)
+
+El entorno del agente no tiene la API key y su red bloquea `api.resend.com`, así que **no se envió ningún correo real**.
+
+Guion: `prueba_real_resend.sh`, en esta carpeta. Qué hace:
+- levanta un PostgreSQL **desechable** en Docker (puerto 55432) y el backend en `local-dev`;
+- no puede usar Neon: `LocalProfileGuard` lo impide y el guion vacía `SPRING_DATASOURCE_*` y `DB_PASSWORD`;
+- crea una cuenta **sintética** con el buzón de prueba;
+- pide el código, lo que hace un envío real;
+- deja que la persona compruebe la llegada, el remitente y el aspecto, y pegue el código;
+- comprueba el cambio de contraseña, la sesión anterior revocada y el código usado rechazado;
+- comprueba que ni la clave ni el código aparecen en el log;
+- al terminar borra la base y para el backend.
+
+```bash
+export BUZON_PRUEBA="buzon-de-prueba@ejemplo.com"
+bash docs/FitSense/integracion_final_estudio/prueba_real_resend.sh
+```
+
+La clave se lee de `FITSENSE_MAIL_API_KEY` o se pide sin mostrarla. El bloque «RESULTADO» que imprime no tiene secretos y es la evidencia que hay que guardar. Además:
+- responder al correo recibido, para comprobar que `support@koralabs.fit` recibe (C-3b en `08`);
+- en el panel de Resend (*Emails*), buscar el `id_proveedor` que imprime el guion y mirar el estado *Delivered*;
+- en las cabeceras del correo recibido, comprobar SPF, DKIM y DMARC en `pass`.
+
+**Ensayo del guion (no es la prueba real):** el 29/11/2026 se ejecutó completo en el entorno del agente contra un servidor local que imita a Resend. Resultado: 10 de 10 comprobaciones bien. La petición llevó `Authorization: Bearer`, `Idempotency-Key`, `from` `Kora <no-reply@koralabs.fit>`, `reply_to` `support@koralabs.fit`, el asunto correcto y la versión HTML. El código funcionó, la contraseña cambió, la sesión anterior quedó revocada, el código usado se rechazó y el log no tenía la clave ni el código.
+
+### 9.5 Qué falta para habilitar la recuperación en Mobile
+
+1. Ejecutar §9.4 con Resend real y guardar el resultado.
+2. Comprobar que `support@koralabs.fit` recibe, o dejar el Reply-To vacío.
+3. Cargar las variables de §9.2 en el entorno donde se vaya a usar. El despliegue lo decide el propietario.
+4. Repetir allí una solicitud con el buzón de prueba.
+5. Solo entonces, compilar Mobile con `--dart-define=PASSWORD_RECOVERY_ENABLED=true`. Mobile `2eb0920` ya tiene las pantallas y llama a `/auth/password-reset/request` y `/auth/password-reset/confirm`, sin cambios de contrato. Sin ese indicador, la app dice que la recuperación todavía no está disponible.
+
