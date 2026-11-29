@@ -23,6 +23,9 @@ import java.util.Locale;
  * </ul>
  * Una configuracion incompleta impide el arranque: es mejor fallar visible que perder correos en silencio. La clave
  * nunca va al log ni al repositorio: se lee de la variable de entorno.
+ * <p>
+ * {@code fitsense.mail.reply-to} ({@code FITSENSE_MAIL_REPLY_TO}) es opcional: vacia, el correo no lleva Reply-To; con
+ * valor, tiene que ser una direccion valida o la aplicacion no arranca (no se descarta en silencio).
  */
 @Configuration
 public class CorreoConfiguracion {
@@ -35,6 +38,7 @@ public class CorreoConfiguracion {
                                   @Value("${fitsense.mail.from-name:Kora}") String nombre,
                                   @Value("${fitsense.mail.api-key:}") String apiKey,
                                   @Value("${fitsense.mail.api-base-url:}") String baseUrl,
+                                  @Value("${fitsense.mail.reply-to:}") String responderA,
                                   @Value("${fitsense.mail.timeout-seconds:10}") long timeoutSegundos,
                                   ObjectProvider<JavaMailSender> smtp) {
         String t = transporte.trim().toLowerCase(Locale.ROOT);
@@ -44,7 +48,11 @@ public class CorreoConfiguracion {
         }
         if (!TransportesDeCorreo.direccionValida(desde))
             throw new IllegalStateException("fitsense.mail.from debe ser una direccion valida con transport=" + t);
-        var remitente = new TransportesDeCorreo.Remitente(desde.trim(), nombre);
+        String respuesta = responderA == null || responderA.isBlank() ? null : responderA.trim();
+        if (respuesta != null && !TransportesDeCorreo.direccionValida(respuesta))
+            throw new IllegalStateException("fitsense.mail.reply-to (FITSENSE_MAIL_REPLY_TO) no es una direccion valida;"
+                    + " dejala vacia para no usar Reply-To");
+        var remitente = new TransportesDeCorreo.Remitente(desde.trim(), nombre, respuesta);
         var timeout = Duration.ofSeconds(timeoutSegundos);
         CorreoSaliente correo = switch (t) {
             case "smtp" -> {
@@ -69,7 +77,8 @@ public class CorreoConfiguracion {
             default -> throw new IllegalStateException(
                     "fitsense.mail.transport debe ser none, smtp, resend o brevo (era " + transporte + ")");
         };
-        log.info("CORREO transporte={} remitente configurado", correo.transporte());
+        log.info("CORREO transporte={} remitente configurado, reply-to {}", correo.transporte(),
+                respuesta == null ? "no configurado" : "configurado");
         return correo;
     }
 

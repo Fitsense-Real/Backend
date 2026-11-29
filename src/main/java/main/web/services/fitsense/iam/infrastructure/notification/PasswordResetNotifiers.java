@@ -69,7 +69,7 @@ public class PasswordResetNotifiers {
         return new PasswordResetNotifier() {
             @Override
             public void enviar(String email, String token, OffsetDateTime caduca) {
-                envio.trasConfirmar(MensajeDeRecuperacion.crear(email, token, caduca, enlace, app, minutos));
+                envio.trasConfirmar(MensajeDeRecuperacion.crear(email, token, enlace, app, minutos));
             }
 
             @Override

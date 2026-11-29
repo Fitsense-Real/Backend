@@ -136,8 +136,23 @@ class RecuperacionPorCorreoIT {
         return SMTP.getReceivedMessages();
     }
 
+    /** Parte de un correo multipart/alternative (texto plano y HTML) o el cuerpo si es solo texto. */
+    static String parte(MimeMessage m, String tipo) throws Exception {
+        return parte((jakarta.mail.Part) m, tipo);
+    }
+
+    static String parte(jakarta.mail.Part p, String tipo) throws Exception {
+        if (p.isMimeType(tipo)) return (String) p.getContent();
+        if (p.getContent() instanceof jakarta.mail.Multipart mp)
+            for (int i = 0; i < mp.getCount(); i++) {
+                String t = parte(mp.getBodyPart(i), tipo);
+                if (t != null) return t;
+            }
+        return null;
+    }
+
     static String codigo(MimeMessage m) throws Exception {
-        Matcher c = Pattern.compile("«Restablecer contraseña»:\\s+([A-Za-z0-9_-]{43})").matcher((String) m.getContent());
+        Matcher c = Pattern.compile("Tu código de recuperación es:\\s+([A-Za-z0-9_-]{43})").matcher(parte(m, "text/plain"));
         assertTrue(c.find(), "el correo lleva el codigo");
         return c.group(1);
     }
@@ -156,10 +171,13 @@ class RecuperacionPorCorreoIT {
         var m = correos[0];
         assertEquals(email, m.getAllRecipients()[0].toString());
         assertTrue(m.getFrom()[0].toString().contains("no-reply@pruebas.invalid"));
-        assertEquals("Kora: código para restablecer tu contraseña", m.getSubject());
-        String texto = (String) m.getContent();
-        assertFalse(texto.contains(CLAVE), "el correo nunca lleva la contrasena");
+        assertEquals("Recuperación de contraseña — Kora", m.getSubject());
+        String texto = parte(m, "text/plain");
+        String html = parte(m, "text/html");
+        assertNotNull(html, "R1: version HTML ademas del texto plano");
+        assertFalse(texto.contains(CLAVE) || html.contains(CLAVE), "el correo nunca lleva la contrasena");
         String token = codigo(m);
+        assertTrue(html.contains(">" + token + "</td>"), "el mismo codigo en el HTML");
         String hash = jdbc.queryForObject("SELECT token_hash FROM password_reset_tokens WHERE user_id ="
                 + " (SELECT user_id FROM users WHERE email = ?)", String.class, email);
         assertNotEquals(token, hash, "en la base solo esta el hash");
