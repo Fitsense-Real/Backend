@@ -20,6 +20,11 @@ import java.util.concurrent.TimeUnit;
  * </ul>
  * Un hilo y una cola acotada: si el proveedor se cuelga, los correos que no caben se descartan con un aviso (la
  * persona puede volver a pedirlo) en lugar de agotar la memoria. Un fallo de envio se registra sin el destinatario.
+ * <p>
+ * Como mucho {@link #INTENTOS} intentos, y el segundo solo si el fallo puede ser pasajero (429, 5xx, timeout, corte):
+ * una clave incorrecta o un remitente no autorizado no se reintentan. Los dos intentos son el MISMO mensaje, con la
+ * misma clave de idempotencia, asi que el proveedor no lo envia dos veces. {@code CORREO_ENVIADO} quiere decir que el
+ * proveedor lo ACEPTO, no que llego al buzon; {@code CORREO_NO_ENVIADO} es el estado final de un mensaje perdido.
  */
 public class EnvioDeCorreo {
 
@@ -76,30 +81,45 @@ public class EnvioDeCorreo {
         }
     }
 
+    static final int INTENTOS = 2;
+
     private void enviar(CorreoSaliente.Mensaje mensaje) {
-        for (int intento = 1; intento <= 2; intento++) {
+        for (int intento = 1; intento <= INTENTOS; intento++) {
+            boolean reintentable;
             try {
-                correo.enviar(mensaje);
-                log.info("CORREO_ENVIADO tipo={} transporte={}", mensaje.tipo(), correo.transporte());
+                String id = correo.enviar(mensaje);
+                log.info("CORREO_ENVIADO tipo={} transporte={} intento={} id_proveedor={} (aceptado por el proveedor;"
+                        + " la llegada al buzon no se confirma aqui)", mensaje.tipo(), correo.transporte(), intento,
+                        id == null ? "-" : id);
                 contar(main.web.services.fitsense.shared.infrastructure.observability.ContadoresOperativos.CORREO_ENVIADO);
                 return;
             } catch (CorreoSaliente.CorreoNoEnviadoException e) {
-                log.warn("CORREO_FALLIDO tipo={} transporte={} intento={} causa={}", mensaje.tipo(),
-                        correo.transporte(), intento, e.getMessage());
+                reintentable = e.reintentable();
+                log.warn("CORREO_FALLIDO tipo={} transporte={} intento={} causa={} reintentable={}", mensaje.tipo(),
+                        correo.transporte(), intento, e.getMessage(), reintentable);
             } catch (RuntimeException e) {
-                log.warn("CORREO_FALLIDO tipo={} transporte={} intento={} causa={}", mensaje.tipo(),
-                        correo.transporte(), intento, e.getClass().getSimpleName());
+                reintentable = true;
+                log.warn("CORREO_FALLIDO tipo={} transporte={} intento={} causa={} reintentable={}", mensaje.tipo(),
+                        correo.transporte(), intento, e.getClass().getSimpleName(), reintentable);
             }
             contar(main.web.services.fitsense.shared.infrastructure.observability.ContadoresOperativos.CORREO_FALLIDO);
             if (!correo.entregaReal()) return;
+            if (!reintentable || intento == INTENTOS) {
+                log.warn("CORREO_NO_ENVIADO tipo={} transporte={} intentos={}: el mensaje no salio; la persona puede"
+                        + " volver a pedirlo", mensaje.tipo(), correo.transporte(), intento);
+                return;
+            }
             try {
-                Thread.sleep(2000);
+                Thread.sleep(pausaEntreIntentosMs);
             } catch (InterruptedException ie) {
                 Thread.currentThread().interrupt();
                 return;
             }
         }
     }
+
+    /** Pausa antes del segundo intento; solo las pruebas unitarias la acortan. */
+    long pausaEntreIntentosMs = 2000;
 
     /** Para pruebas: espera a que se vacie la cola. */
     public boolean esperarVacio(long milisegundos) throws InterruptedException {
