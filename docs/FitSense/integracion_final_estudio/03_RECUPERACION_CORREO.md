@@ -195,38 +195,69 @@ Con una combinación incoherente la aplicación **no arranca**:
 
 La clave **nunca** va en `application.properties`, en Git, en las pruebas ni en la documentación.
 
-### 9.3 Plantilla
+### 9.3 Plantilla (rediseño visual, 29/11/2026)
 
 - **Remitente:** `Kora <no-reply@koralabs.fit>`.
 - **Responder a:** `support@koralabs.fit`.
-- **Asunto:** «Recuperación de contraseña — Kora».
+- **Asunto:** «Recuperación de contraseña — Kora» (sin cambios).
 
 ```text
+Kora
+
+Recupera tu contraseña
+
 Hola,
 
 Recibimos una solicitud para restablecer la contraseña de tu cuenta de Kora.
+Introduce el siguiente código en la aplicación para continuar.
 
 Tu código de recuperación es:
 
 <código de 43 caracteres>
 
-Este código estará disponible durante 30 minutos y solo podrá utilizarse una vez. Si solicitaste más de un código, solo es válido el más reciente.
+Este código es válido durante <N> minutos y solo puede utilizarse una vez.
+Si solicitaste varios códigos, únicamente será válido el más reciente.
 
 Si no solicitaste este cambio, puedes ignorar este correo.
+Por seguridad, nunca compartas tu código de recuperación.
 
-Por seguridad, no compartas el código con nadie.
-
+--
 Equipo Kora
+support@koralabs.fit
 ```
 
-- La versión **HTML** tiene el mismo texto:
-  - fondo blanco y texto oscuro;
-  - tablas con estilos en línea, que Gmail y Outlook muestran igual;
-  - sin imágenes, sin recursos externos y sin publicidad;
-  - el código solo, en un recuadro con letra monoespaciada, fácil de seleccionar y copiar.
-- Lo variable va escapado.
-- No hay datos de la cuenta, de salud ni de entrenamiento, y el texto es idéntico para cualquier persona.
-- La frase sobre el código más reciente se añadió a la propuesta para mantener lo que ya decía el correo desde #102.
+**Vigencia (`<N>`).** Sale de `fitsense.password-reset.ttl-minutes` (`FITSENSE_PASSWORD_RESET_TTL_MINUTES`), la **misma** propiedad con la que el servicio caduca el código. No está escrita en la plantilla. Si el entorno tiene `FITSENSE_PASSWORD_RESET_TTL_MINUTES=10`, el correo dice 10 y el código caduca a los 10 minutos: lo comprueba `RecuperacionConResendIT`. El valor por omisión del repositorio sigue siendo 30; este cambio no lo toca.
+
+**Pie.** Muestra la dirección configurada en `FITSENSE_MAIL_REPLY_TO`. Si está vacía, el pie solo dice «Equipo Kora».
+
+**HTML.** Colores de Kora, tomados de Mobile (`Kora` / `AppColors`):
+
+| Elemento | Diseño |
+|---|---|
+| Fondo general | Marfil `#F7F5ED` |
+| Contenedor | Blanco, centrado, de 560 px como máximo, con borde suave |
+| Encabezado | Verde bosque `#0F2E25` con «Kora» en blanco y una franja lima `#D9FF59` debajo |
+| Título | «Recupera tu contraseña» en verde bosque |
+| Código | Recuadro verde muy claro `#F0F6D4` con borde izquierdo verde bosque; letra monoespaciada de 20 px que se parte (`word-break:break-all`, `overflow-wrap:anywhere`) |
+| Avisos de seguridad | Debajo de un separador discreto, en `#4E6856` |
+| Pie | «Equipo Kora» y el enlace `mailto:` de ayuda |
+
+Compatibilidad:
+- tablas y estilos en línea, sin bloque `<style>`, sin CSS externo, sin JavaScript y sin imágenes;
+- condicional para Outlook (`<!--[if mso]>`) y `meta viewport`;
+- texto de vista previa oculto.
+
+Contraste WCAG AA (≥ 4,5:1), comprobado en `MensajeDeRecuperacionTest.contraste`:
+- texto 14,8:1;
+- avisos 6,1:1;
+- código 13,1:1;
+- etiqueta 5,5:1.
+
+El gris verdoso de Mobile (`#5E7865`) daba 4,33:1 sobre el recuadro y se oscureció ligeramente.
+
+**Revisión visual:** el HTML generado se renderizó en Chromium a 680, 375 y 320 px. No hay desplazamiento horizontal y el código de 43 caracteres queda en 2 o 3 líneas dentro de su recuadro. Muestras en `evidencia/correo_recuperacion_muestra.{txt,html}`, `evidencia/correo_recuperacion_escritorio.png` y `evidencia/correo_recuperacion_movil_320.png`.
+
+No cambian el código, su vigencia, la validación, el contrato HTTP, la idempotencia, los reintentos ni los límites.
 
 ### 9.4 Prueba real (pendiente, desde la computadora del propietario)
 

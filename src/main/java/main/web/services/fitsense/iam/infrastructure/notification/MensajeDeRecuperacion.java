@@ -7,14 +7,25 @@ import java.net.URI;
 import java.util.Optional;
 
 /**
- * Correo de recuperacion: texto plano y HTML sencillo (fondo blanco, texto oscuro, sin imagenes, sin enlaces externos
- * salvo el de recuperacion si se configura). Lleva el codigo (o el enlace), cuanto dura y que solo sirve una vez y solo
- * el mas reciente. Nunca lleva la contrasena ni datos de la cuenta, de salud o de entrenamiento: el mismo texto vale
- * para cualquier persona, asi que no revela nada de la cuenta.
+ * Correo de recuperacion de Kora: texto plano y HTML transaccional con la identidad de la app (verde bosque, lima y
+ * marfil de Mobile), sin imagenes, sin CSS externo y sin JavaScript. Tablas y estilos en linea para Gmail y Outlook;
+ * cabe en 320 px aunque el codigo sea largo. Lleva el codigo (o el enlace, si se configura), la vigencia REAL
+ * ({@code fitsense.password-reset.ttl-minutes}, la misma que usa el servicio) y que solo vale el mas reciente. Nunca
+ * la contrasena ni datos de la cuenta, de salud o de entrenamiento: el texto es el mismo para cualquier persona.
  */
 final class MensajeDeRecuperacion {
 
     static final String MARCADOR = "{token}";
+
+    /** Colores de Kora (Mobile, {@code Kora} / {@code AppColors}). */
+    static final String BOSQUE = "#0F2E25";
+    static final String LIMA = "#D9FF59";
+    static final String MARFIL = "#F7F5ED";
+    static final String SUAVE = "#F0F6D4";
+    static final String TEXTO = "#1F2A26";
+    /** El muted de Mobile (#5E7865) algo mas oscuro: 4.33:1 sobre SUAVE no llegaba a WCAG AA; asi, 5.48:1. */
+    static final String SECUNDARIO = "#4E6856";
+    static final String BORDE = "#E4E1D6";
 
     private MensajeDeRecuperacion() {
     }
@@ -32,29 +43,40 @@ final class MensajeDeRecuperacion {
         return Optional.of(p);
     }
 
-    static CorreoSaliente.Mensaje crear(String para, String token, Optional<String> enlace, String app, long minutos) {
+    /**
+     * @param minutos  vigencia configurada del codigo (no se fija aqui: es la del servicio)
+     * @param contacto direccion de ayuda para el pie (el Reply-To configurado); vacia, el pie no la muestra
+     */
+    static CorreoSaliente.Mensaje crear(String para, String token, Optional<String> enlace, String app, long minutos,
+                                        Optional<String> contacto) {
         String asunto = "Recuperación de contraseña — %s".formatted(app);
-        String vigencia = ("Este código estará disponible durante %d minutos y solo podrá utilizarse una vez. Si"
-                + " solicitaste más de un código, solo es válido el más reciente.").formatted(minutos);
+        String vigencia1 = "Este código es válido durante %d minutos y solo puede utilizarse una vez.".formatted(minutos);
+        String vigencia2 = "Si solicitaste varios códigos, únicamente será válido el más reciente.";
+        String accion = enlace.map(e -> "Abre este enlace desde el teléfono donde usas la aplicación para continuar:\n\n"
+                        + e.replace(MARCADOR, token))
+                .orElse("Introduce el siguiente código en la aplicación para continuar.\n\nTu código de recuperación es:\n\n"
+                        + token);
         String texto = """
+                %s
+
+                Recupera tu contraseña
+
                 Hola,
 
                 Recibimos una solicitud para restablecer la contraseña de tu cuenta de %s.
-
                 %s
 
+                %s
                 %s
 
                 Si no solicitaste este cambio, puedes ignorar este correo.
+                Por seguridad, nunca compartas tu código de recuperación.
 
-                Por seguridad, no compartas el código con nadie.
-
+                --
                 Equipo %s
-                """.formatted(app, enlace.map(e -> "Para elegir una contraseña nueva, abre este enlace desde el"
-                        + " teléfono donde usas la app:\n\n" + e.replace(MARCADOR, token))
-                .orElse("Tu código de recuperación es:\n\n" + token), vigencia, app);
+                %s""".formatted(app, app, accion, vigencia1, vigencia2, app, contacto.orElse("")).stripTrailing() + "\n";
         return new CorreoSaliente.Mensaje("RECUPERACION_CONTRASENA", para, asunto, texto,
-                html(asunto, app, token, enlace, vigencia));
+                html(asunto, app, token, enlace, vigencia1, vigencia2, contacto));
     }
 
     /** Solo &lt; &gt; &amp; y comillas: las tildes van tal cual (el HTML es UTF-8). */
@@ -62,51 +84,93 @@ final class MensajeDeRecuperacion {
         return HtmlUtils.htmlEscape(s, "UTF-8");
     }
 
-    private static final String PARRAFO = "<tr><td style=\"padding:0 0 16px 0;\">%s</td></tr>";
+    private static final String FUENTE = "font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;";
 
-    /** Tablas y estilos en linea: lo que Gmail y Outlook muestran igual. El codigo, solo en su recuadro. */
-    private static String html(String asunto, String app, String token, Optional<String> enlace, String vigencia) {
+    private static String parrafo(String contenido, String estilo) {
+        return "<tr><td style=\"" + FUENTE + "padding:0 0 16px 0;font-size:16px;line-height:24px;color:" + TEXTO
+                + ";" + estilo + "\">" + contenido + "</td></tr>\n";
+    }
+
+    private static String html(String asunto, String app, String token, Optional<String> enlace, String vigencia1,
+                               String vigencia2, Optional<String> contacto) {
         String a = escapar(app);
-        String accion = enlace.map(e -> {
+        String bloque = enlace.map(e -> {
             String url = escapar(e.replace(MARCADOR, token));
-            return PARRAFO.formatted("Para elegir una contraseña nueva, abre este enlace desde el teléfono donde"
-                    + " usas la app:") + PARRAFO.formatted("<a href=\"" + url + "\" style=\"color:#1d4ed8;"
-                    + "word-break:break-all;\">" + url + "</a>");
-        }).orElse("<tr><td style=\"padding:0 0 8px 0;font-weight:bold;\">Tu código de recuperación es:</td></tr>"
-                + "<tr><td style=\"padding:0 0 16px 0;\"><table role=\"presentation\" width=\"100%\" cellspacing=\"0\""
-                + " cellpadding=\"0\" border=\"0\"><tr><td style=\"padding:14px 16px;border:1px solid #cbd5e1;"
-                + "border-radius:6px;background-color:#ffffff;font-family:'Courier New',Courier,monospace;"
-                + "font-size:18px;line-height:26px;color:#0f172a;word-break:break-all;\">"
-                + escapar(token) + "</td></tr></table></td></tr>");
+            return parrafo("Abre este enlace desde el teléfono donde usas la aplicación para continuar.", "")
+                    + "<tr><td style=\"padding:4px 0 24px 0;\"><table role=\"presentation\" cellspacing=\"0\""
+                    + " cellpadding=\"0\" border=\"0\"><tr><td style=\"background-color:" + BOSQUE + ";border-radius:8px;\">"
+                    + "<a href=\"" + url + "\" style=\"" + FUENTE + "display:inline-block;padding:14px 24px;"
+                    + "font-size:16px;font-weight:600;color:#FFFFFF;text-decoration:none;\">Restablecer contraseña</a>"
+                    + "</td></tr></table></td></tr>\n";
+        }).orElse(parrafo("Introduce el siguiente código en la aplicación para continuar.", "")
+                + "<tr><td style=\"padding:4px 0 24px 0;\">"
+                + "<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\""
+                + " style=\"background-color:" + SUAVE + ";border:1px solid #D7E3A6;border-left:4px solid " + BOSQUE
+                + ";border-radius:8px;\"><tr><td style=\"padding:16px 18px;\">"
+                + "<div style=\"" + FUENTE + "font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.08em;"
+                + "text-transform:uppercase;color:" + SECUNDARIO + ";padding:0 0 8px 0;\">Tu código de recuperación</div>"
+                + "<div style=\"font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,'Courier New',monospace;"
+                + "font-size:20px;line-height:30px;font-weight:600;letter-spacing:0.04em;color:" + BOSQUE + ";"
+                + "word-break:break-all;overflow-wrap:anywhere;\">" + escapar(token) + "</div>"
+                + "</td></tr></table></td></tr>\n");
+        String pie = "<div style=\"" + FUENTE + "font-size:14px;line-height:20px;font-weight:600;color:" + BOSQUE
+                + ";\">Equipo " + a + "</div>"
+                + contacto.map(c -> "<div style=\"" + FUENTE + "font-size:14px;line-height:20px;padding:2px 0 0 0;\">"
+                + "<a href=\"mailto:" + escapar(c) + "\" style=\"color:" + SECUNDARIO + ";text-decoration:underline;\">"
+                + escapar(c) + "</a></div>").orElse("");
         return """
                 <!DOCTYPE html>
                 <html lang="es">
-                <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\
-                <title>%s</title></head>
-                <body style="margin:0;padding:0;background-color:#ffffff;">
+                <head>
+                <meta charset="utf-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1">
+                <meta name="x-apple-disable-message-reformatting">
+                <meta name="color-scheme" content="light">
+                <meta name="supported-color-schemes" content="light">
+                <title>%s</title>
+                </head>
+                <body style="margin:0;padding:0;background-color:%s;">
+                <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:%s;">\
+                Tu código para restablecer la contraseña de %s.</div>
                 <table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0" \
-                style="background-color:#ffffff;">
-                <tr><td align="center" style="padding:24px 16px;">
+                style="background-color:%s;">
+                <tr><td align="center" style="padding:32px 12px;">
+                <!--[if mso]><table role="presentation" width="560" cellspacing="0" cellpadding="0" border="0" \
+                align="center"><tr><td><![endif]-->
                 <table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0" \
-                style="max-width:560px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;\
-                color:#1f2937;">
-                <tr><td style="padding:0 0 20px 0;font-size:20px;font-weight:bold;color:#0f172a;">%s</td></tr>
-                %s
-                %s
-                %s
-                %s
-                %s
-                %s
-                <tr><td style="padding:8px 0 0 0;">Equipo %s</td></tr>
+                style="max-width:560px;background-color:#FFFFFF;border:1px solid %s;border-radius:12px;\
+                border-collapse:separate;">
+                <tr><td style="background-color:%s;border-radius:12px 12px 0 0;padding:22px 28px;">\
+                <span style="%sfont-size:22px;line-height:28px;font-weight:700;letter-spacing:0.02em;color:#FFFFFF;">\
+                %s</span></td></tr>
+                <tr><td style="height:4px;line-height:4px;font-size:0;background-color:%s;">&nbsp;</td></tr>
+                <tr><td style="padding:32px 28px 8px 28px;">
+                <table role="presentation" width="100%%" cellspacing="0" cellpadding="0" border="0">
+                <tr><td style="%spadding:0 0 20px 0;font-size:24px;line-height:32px;font-weight:700;color:%s;">\
+                Recupera tu contraseña</td></tr>
+                %s%s%s%s%s<tr><td style="padding:8px 0 20px 0;"><div style="height:1px;line-height:1px;font-size:0;\
+                background-color:%s;">&nbsp;</div></td></tr>
+                %s%s</table>
+                </td></tr>
+                <tr><td style="padding:20px 28px 24px 28px;border-top:1px solid %s;">%s</td></tr>
                 </table>
+                <!--[if mso]></td></tr></table><![endif]-->
                 </td></tr>
                 </table>
                 </body>
                 </html>
-                """.formatted(escapar(asunto), a, PARRAFO.formatted("Hola,"),
-                PARRAFO.formatted("Recibimos una solicitud para restablecer la contraseña de tu cuenta de " + a + "."),
-                accion, PARRAFO.formatted(escapar(vigencia)),
-                PARRAFO.formatted("Si no solicitaste este cambio, puedes ignorar este correo."),
-                PARRAFO.formatted("Por seguridad, no compartas el código con nadie."), a);
+                """.formatted(escapar(asunto), MARFIL, MARFIL, a, MARFIL, BORDE, BOSQUE, FUENTE, a, LIMA,
+                FUENTE, BOSQUE,
+                parrafo("Hola,", ""),
+                parrafo("Recibimos una solicitud para restablecer la contraseña de tu cuenta de " + a + ".", ""),
+                bloque,
+                parrafo(escapar(vigencia1), "padding-bottom:8px;"),
+                parrafo(escapar(vigencia2), ""),
+                BORDE,
+                parrafo("Si no solicitaste este cambio, puedes ignorar este correo.",
+                        "padding-bottom:8px;font-size:14px;line-height:22px;color:" + SECUNDARIO + ";"),
+                parrafo("Por seguridad, nunca compartas tu código de recuperación.",
+                        "font-size:14px;line-height:22px;color:" + SECUNDARIO + ";"),
+                BORDE, pie);
     }
 }

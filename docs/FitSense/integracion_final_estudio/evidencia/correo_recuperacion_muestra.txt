@@ -1,21 +1,28 @@
-(Muestra generada con MensajeDeRecuperacion de #108 y un codigo SINTETICO; no es un correo enviado.)
+(Muestra generada con MensajeDeRecuperacion, vigencia 10 min, Reply-To support@koralabs.fit y un codigo SINTETICO; no es un correo enviado.)
 
 Asunto: Recuperación de contraseña — Kora
 De: Kora <no-reply@koralabs.fit>
 Responder a: support@koralabs.fit
 
+Kora
+
+Recupera tu contraseña
+
 Hola,
 
 Recibimos una solicitud para restablecer la contraseña de tu cuenta de Kora.
+Introduce el siguiente código en la aplicación para continuar.
 
 Tu código de recuperación es:
 
 Xq3vT9-kLm2_Pz8aB4cD6eF1gH5iJ7kL0mN2oP4qR6s
 
-Este código estará disponible durante 30 minutos y solo podrá utilizarse una vez. Si solicitaste más de un código, solo es válido el más reciente.
+Este código es válido durante 10 minutos y solo puede utilizarse una vez.
+Si solicitaste varios códigos, únicamente será válido el más reciente.
 
 Si no solicitaste este cambio, puedes ignorar este correo.
+Por seguridad, nunca compartas tu código de recuperación.
 
-Por seguridad, no compartas el código con nadie.
-
+--
 Equipo Kora
+support@koralabs.fit
