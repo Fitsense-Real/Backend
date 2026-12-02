@@ -70,8 +70,8 @@
 
 | Punto | Estado tras esta PR |
 |---|---|
-| D-1 Retirada | **Técnicamente cerrado:** nada posterior a la retirada en los resultados y la semana de la retirada marcada. Queda la decisión D-B3 (datos previos) y el texto §2 |
-| D-2 Eliminación y evidencias | **Técnicamente cerrado:** eliminación completa; registro mínimo sin datos; flujo web listo. Queda la página de la landing, D-3 y la prueba del consentimiento (D-C1) |
+| D-1 Retirada | **Técnicamente cerrado:** nada posterior a la retirada en los resultados; la semana de la retirada (incompleta) y cualquier semana con actividad posterior nunca son observaciones válidas. Quedan las decisiones D-B2 (registros por semana), D-B3 (datos previos) y D-B4, y el texto §2 |
+| D-2 Eliminación y evidencias | **Técnicamente cerrado:** eliminación completa; registro mínimo sin datos; flujo web **probado de extremo a extremo con la página real de la Landing** (doc 10 §4.1). Quedan publicar la página, el entorno de pruebas con Resend real, D-3 y la prueba del consentimiento (D-C1) |
 | D-3 Datos a Replicate | **Bloqueo propuesto** (§5) |
 | D-4 `health_notes` | Minimización propuesta (§5). `input_snapshot` duplica datos de salud en cada plan: pendiente de decidir si se deja de copiar o se borra al cerrar el estudio |
 | D-5 Cribado / D-6 Exclusión | Sin cambios (fuera de alcance) |
