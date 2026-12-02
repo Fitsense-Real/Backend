@@ -87,10 +87,12 @@ class RetiradaEInvestigacionIT extends RetiradaInvestigacionBase {
                 + "plan_version,scheduled_workouts,valid_workouts,completed_workouts,skipped_workouts,"
                 + "weighted_adherence_pct,frequency_adherence_pct,workout_adherence_pct,exercise_adherence_pct,"
                 + "total_training_minutes,average_session_rpe,consecutive_skips,dominant_skip_reason,risk_level,"
-                + "is_dropout,calculation_version,calculated_at,withdrawal_date,withdrawal_week,post_withdrawal_sessions",
+                + "is_dropout,calculation_version,calculated_at,withdrawal_date,withdrawal_week,post_withdrawal_sessions,"
+                + "primary_analysis_eligible",
                 antes.get(0), "columnas anteriores intactas y las nuevas al final");
         int estado = columna(antes, "study_status"), fecha = columna(antes, "withdrawal_date"),
-                semanaRet = columna(antes, "withdrawal_week"), tras = columna(antes, "post_withdrawal_sessions");
+                semanaRet = columna(antes, "withdrawal_week"), tras = columna(antes, "post_withdrawal_sessions"),
+                elegible = columna(antes, "primary_analysis_eligible");
         var filasAntes = filasDe(antes, codigo);
         assertEquals(2, filasAntes.size());
         for (var f : filasAntes) {
@@ -98,6 +100,7 @@ class RetiradaEInvestigacionIT extends RetiradaInvestigacionBase {
             assertEquals("", f[fecha]);
             assertEquals("false", f[semanaRet]);
             assertEquals("0", f[tras]);
+            assertEquals("true", f[elegible]);
         }
 
         // Una sesion de la semana vigente ANTES de retirarse; la retirada a mitad de semana
@@ -151,6 +154,9 @@ class RetiradaEInvestigacionIT extends RetiradaInvestigacionBase {
         assertEquals("true", filas.get(2)[semanaRet], "la semana de la retirada va marcada como incompleta");
         assertEquals("1", filas.get(2)[tras], "la sesion de uso personal tras la retirada queda identificada");
         assertEquals("0", filas.get(1)[tras]);
+        assertEquals("true", filas.get(0)[elegible]);
+        assertEquals("true", filas.get(1)[elegible]);
+        assertEquals("false", filas.get(2)[elegible], "la semana incompleta no es una observacion valida");
         assertTrue(salida.getAll().contains("exportId=" + exportId + " clasificacion=PSEUDONYMIZED_INDIVIDUAL_RECORDS"),
                 "la exportacion queda auditada con su identificador");
         assertTrue(salida.getAll().contains("ADMIN_EXPORT adminId=" + admin.userId() + " export=weekly-metrics"));
@@ -168,8 +174,8 @@ class RetiradaEInvestigacionIT extends RetiradaInvestigacionBase {
         var lista = ok(admin, get("/api/v1/admin/participants").param("studyStatus", "WITHDRAWN"));
         lista.get("items").forEach(x -> {
             if (x.get("participantId").asLong() == c.userId())
-                assertEquals(s.semanaVigente().toString(), x.get("lastWeekStartDate").asText(),
-                        "la ultima semana del listado es la de la retirada, no la posterior");
+                assertEquals(s.semanaVigente().minusWeeks(1).toString(), x.get("lastWeekStartDate").asText(),
+                        "la ultima semana del listado es la ultima valida: ni la posterior ni la incompleta");
         });
     }
 

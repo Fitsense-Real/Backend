@@ -223,7 +223,7 @@ public class AdminAnalyticsQueryService {
                   LEFT JOIN user_profiles p ON p.user_id = u.user_id
                   LEFT JOIN LATERAL (SELECT m.week_start_date, m.weighted_adherence_pct, m.risk_level, m.is_dropout
                                        FROM weekly_user_metrics m WHERE m.user_id = u.user_id
-                """ + investigacion.condicion() + """
+                """ + investigacion.condicionAgregados() + """
                                       ORDER BY m.week_start_date DESC LIMIT 1) l ON true
                 """ + where + " ORDER BY u.user_id LIMIT :limite OFFSET :desde", p,
                 (rs, i) -> new ParticipantSummaryResource(rs.getLong("user_id"),
@@ -269,7 +269,7 @@ public class AdminAnalyticsQueryService {
         if (codigo.isEmpty()) return Optional.empty();
 
         var p = new MapSqlParameterSource("id", participantId);
-        var where = new StringBuilder(" WHERE m.user_id = :id").append(investigacion.condicion());
+        var where = new StringBuilder(" WHERE m.user_id = :id").append(investigacion.condicionRegistros());
         if (from != null) where.append(" AND m.week_start_date >= :from");
         if (to != null) where.append(" AND m.week_start_date <= :to");
         p.addValue("from", from).addValue("to", to);
@@ -278,10 +278,12 @@ public class AdminAnalyticsQueryService {
                        m.completed_workouts, m.skipped_workouts, m.recorded_workouts,
                        m.weighted_adherence_pct, m.frequency_adherence_pct, m.workout_adherence_pct,
                        m.exercise_adherence_pct, m.registration_coverage_pct, m.consecutive_skips,
-                       m.dominant_skip_reason, m.risk_level, m.is_dropout
+                       m.dominant_skip_reason, m.risk_level, m.is_dropout,
+                       %s AS semana_de_retirada, %s AS tras_retirada, %s AS elegible
                   FROM weekly_user_metrics m
                   JOIN users u ON u.user_id = m.user_id
-                """ + where + " ORDER BY m.week_start_date", p,
+                """.formatted(SemanasDeInvestigacion.ES_SEMANA_DE_RETIRADA,
+                SemanasDeInvestigacion.SESIONES_TRAS_RETIRADA, SemanasDeInvestigacion.ELEGIBLE) + where + " ORDER BY m.week_start_date", p,
                 (rs, i) -> new ParticipantAdherenceResource.Week(
                         rs.getObject("week_start_date", LocalDate.class), rs.getInt("week_number"),
                         rs.getBoolean("has_active_plan"), rs.getInt("scheduled_workouts"),
@@ -290,7 +292,8 @@ public class AdminAnalyticsQueryService {
                         rs.getBigDecimal("frequency_adherence_pct"), rs.getBigDecimal("workout_adherence_pct"),
                         rs.getBigDecimal("exercise_adherence_pct"), rs.getBigDecimal("registration_coverage_pct"),
                         rs.getInt("consecutive_skips"), rs.getString("dominant_skip_reason"),
-                        rs.getString("risk_level"), rs.getBoolean("is_dropout")));
+                        rs.getString("risk_level"), rs.getBoolean("is_dropout"),
+                        rs.getBoolean("semana_de_retirada"), rs.getInt("tras_retirada"), rs.getBoolean("elegible")));
         return Optional.of(new ParticipantAdherenceResource(participantId, codigo.get(0).orElse(null),
                 from, to, semanas));
     }
@@ -298,7 +301,8 @@ public class AdminAnalyticsQueryService {
     // ---------------------------------------------------------------- apoyo
 
     private String where(AnalyticsFilters f, MapSqlParameterSource p) {
-        var w = new StringBuilder(" WHERE u.is_study_participant AND u.role = 'USER'").append(investigacion.condicion());
+        var w = new StringBuilder(" WHERE u.is_study_participant AND u.role = 'USER'")
+                .append(investigacion.condicionAgregados());
         if (f.from() != null) {
             w.append(" AND m.week_start_date >= :from");
             p.addValue("from", f.from());

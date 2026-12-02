@@ -40,10 +40,12 @@ import java.time.ZoneOffset;
  * Solo participantes ({@code is_study_participant}); los retirados se incluyen con {@code study_status=WITHDRAWN}
  * porque que hacer con sus datos previos es una decision pendiente (P-2 / D-B3).
  * <p>
- * <b>Retirada</b> ({@link SemanasDeInvestigacion}): las semanas posteriores a la retirada NUNCA se exportan; la semana de
- * la retirada se marca ({@code withdrawal_week}) con las sesiones iniciadas despues ({@code post_withdrawal_sessions})
- * o se excluye, segun {@code fitsense.research.withdrawal-week}. Las columnas nuevas van al final: los lectores
- * anteriores no cambian.
+ * <b>Retirada</b> ({@link SemanasDeInvestigacion}): las semanas posteriores a la retirada NUNCA se exportan. Cada fila
+ * dice si es la semana de la retirada ({@code withdrawal_week}), cuantas sesiones de su medicion empezaron tras la
+ * retirada ({@code post_withdrawal_sessions}) y si es una observacion valida para el analisis principal
+ * ({@code primary_analysis_eligible}). Con {@code FLAG} las filas no elegibles aparecen marcadas (auditoria y
+ * sensibilidad: el analisis principal debe filtrar {@code primary_analysis_eligible=true}); con {@code EXCLUDE} no
+ * aparecen. Las columnas nuevas van al final: los lectores anteriores no cambian.
  * <p>
  * <b>Clasificacion:</b> registros INDIVIDUALES SEUDONIMIZADOS ({@code X-Kora-Data-Classification}). {@code P-xxx} no
  * anonimiza: la serie semanal permite reidentificar en una cohorte pequena. No es un dato anonimo ni un agregado.
@@ -64,7 +66,7 @@ public class AdminExportController {
             + "skipped_workouts,weighted_adherence_pct,frequency_adherence_pct,workout_adherence_pct,"
             + "exercise_adherence_pct,total_training_minutes,average_session_rpe,consecutive_skips,"
             + "dominant_skip_reason,risk_level,is_dropout,calculation_version,calculated_at,"
-            + "withdrawal_date,withdrawal_week,post_withdrawal_sessions";
+            + "withdrawal_date,withdrawal_week,post_withdrawal_sessions,primary_analysis_eligible";
 
     /** Que contiene el archivo: registros individuales seudonimizados (no anonimos, no agregados). */
     static final String CLASIFICACION = "PSEUDONYMIZED_INDIVIDUAL_RECORDS";
@@ -98,7 +100,8 @@ public class AdminExportController {
                        m.exercise_adherence_pct, m.total_training_minutes, m.average_session_rpe,
                        m.consecutive_skips, m.dominant_skip_reason, m.risk_level, m.is_dropout,
                        m.calculation_version, m.calculated_at,
-                       %s AS withdrawal_date, %s AS withdrawal_week, %s AS post_withdrawal_sessions
+                       %s AS withdrawal_date, %s AS withdrawal_week, %s AS post_withdrawal_sessions,
+                       %s AS primary_analysis_eligible
                   FROM weekly_user_metrics m
                   JOIN users u ON u.user_id = m.user_id
                   LEFT JOIN weekly_training_plans w ON w.plan_id = m.plan_id
@@ -107,7 +110,8 @@ public class AdminExportController {
                    %s
                  ORDER BY u.participant_code, m.week_start_date
                 """.formatted(SemanasDeInvestigacion.FECHA_RETIRADA, SemanasDeInvestigacion.ES_SEMANA_DE_RETIRADA,
-                SemanasDeInvestigacion.SESIONES_TRAS_RETIRADA, investigacion.condicion()), p, rs -> {
+                SemanasDeInvestigacion.SESIONES_TRAS_RETIRADA, SemanasDeInvestigacion.ELEGIBLE,
+                investigacion.condicionRegistros()), p, rs -> {
             filas[0]++;
             int n = rs.getMetaData().getColumnCount();
             for (int c = 1; c <= n; c++) {
