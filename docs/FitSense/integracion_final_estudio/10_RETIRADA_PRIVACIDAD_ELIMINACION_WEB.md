@@ -59,7 +59,7 @@ Pruebas: `EliminacionWebIT` (6, SMTP) y `EliminacionWebLandingIT` (5: Resend, `#
 
 ```properties
 # Enlace con el token en el FRAGMENTO: el navegador no lo envía al servidor de la landing (ni en logs ni en Referer).
-FITSENSE_ACCOUNT_DELETION_WEB_LINK_TEMPLATE=https://koralabs.fit/eliminar-cuenta#token={token}
+FITSENSE_ACCOUNT_DELETION_WEB_LINK_TEMPLATE=https://koralabs.fit/eliminar-cuenta.html#token={token}
 FITSENSE_ACCOUNT_DELETION_WEB_TTL_MINUTES=30
 # Orígenes exactos, sin comodines (CorsOrigins los rechaza). Sin credenciales: no hay cookies.
 FITSENSE_CORS_ORIGINS=https://koralabs.fit,https://www.koralabs.fit
@@ -71,6 +71,15 @@ FITSENSE_MAIL_REPLY_TO=support@koralabs.fit
 FITSENSE_MAIL_API_KEY=<secreto>
 ```
 
+- **Ruta definitiva acordada con la Landing (rama `eliminar-cuenta`, Fitsense-Real/LandingPage#1):** `/eliminar-cuenta.html`. `vercel.json` no tiene `cleanUrls`, así que `/eliminar-cuenta` daría 404. Para pruebas locales: plantilla `http://localhost:5173/eliminar-cuenta.html#token={token}` (http solo se admite con localhost) y `FITSENSE_CORS_ORIGINS=http://localhost:5173`.
+- Comportamiento de la página según la Landing:
+  - consulta el estado con el `deletionId` de `/confirm` (como mucho 3 veces);
+  - trata el 400 de `/confirm` como «enlace no válido» sin distinguir la causa;
+  - con un 503 permite reintentar con el mismo enlace;
+  - valida que el token sea base64url;
+  - lo quita de la barra (`history.replaceState`);
+  - solo hace el POST al pulsar;
+  - no carga analítica.
 - El backend admite el fragmento: la plantilla solo exige `https` y `{token}`, y `EliminacionWebLandingIT` lo prueba.
 - **Alternativa con parámetro de consulta** (`?token={token}`), si la página no pudiera leer el fragmento: `<meta name="referrer" content="no-referrer">`, quitar el token de la barra con `history.replaceState` nada más leerlo, y sin analítica en esa página.
 - **Requisitos de la página:**

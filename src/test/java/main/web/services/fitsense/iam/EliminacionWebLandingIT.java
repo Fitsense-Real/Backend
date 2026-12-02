@@ -48,7 +48,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 
 /**
  * ELIMINACION WEB con la configuracion prevista para la landing: correo por Resend (servidor LOCAL que imita la API, sin
- * red ni creditos), enlace con el token en el FRAGMENTO ({@code https://koralabs.fit/eliminar-cuenta#token=…}, que el
+ * red ni creditos), enlace con el token en el FRAGMENTO ({@code https://koralabs.fit/eliminar-cuenta.html#token=…}, la ruta definitiva de la landing, que el
  * navegador no envia al servidor de la pagina) y CORS solo para {@code koralabs.fit} y {@code www.koralabs.fit}.
  * Completa {@code EliminacionWebIT} (SMTP): confirmacion cancelada, borrado pendiente y reanudacion, CORS y fugas del
  * token. Cuentas sinteticas, PostgreSQL desechable.
@@ -63,7 +63,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
         "fitsense.mail.from-name=Kora",
         "fitsense.mail.reply-to=support@koralabs.fit",
         "fitsense.mail.api-key=re_sintetica_SOLO_PRUEBAS_no_es_una_clave_real",
-        "fitsense.account-deletion.web.link-template=https://koralabs.fit/eliminar-cuenta#token={token}",
+        "fitsense.account-deletion.web.link-template=https://koralabs.fit/eliminar-cuenta.html#token={token}",
         "fitsense.cors.allowed-origins=https://koralabs.fit,https://www.koralabs.fit",
         "fitsense.public-rate-limit.max-per-window=1000",
         "fitsense.account-deletion.retry-initial-delay-ms=3600000"
@@ -108,7 +108,7 @@ class EliminacionWebLandingIT {
 
     static final String CLAVE = "Clave-web-123";
     static final AtomicInteger SEC = new AtomicInteger();
-    static final Pattern ENLACE = Pattern.compile("https://koralabs\\.fit/eliminar-cuenta#token=([A-Za-z0-9_-]{43})");
+    static final Pattern ENLACE = Pattern.compile("https://koralabs\\.fit/eliminar-cuenta\\.html#token=([A-Za-z0-9_-]{43})");
 
     @Autowired WebApplicationContext contexto;
     @Autowired JdbcTemplate jdbc;

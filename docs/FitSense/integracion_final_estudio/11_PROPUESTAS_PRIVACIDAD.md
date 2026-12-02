@@ -22,11 +22,11 @@
 >
 > **Retirarte del estudio** (desde la aplicación) detiene tu participación: no recibirás nuevos planes y la actividad que registres después ya no se usará en la investigación. Retirarte no borra tu cuenta. Los datos que registraste mientras participabas **[opción a: se conservan para la investigación, seudonimizados, según este consentimiento] / [opción b: dejan de usarse en la investigación]**.
 >
-> **Eliminar tu cuenta** (desde la aplicación o desde https://koralabs.fit/eliminar-cuenta) borra tu cuenta y todos tus datos de Kora de forma irreversible. No conservamos registros individuales tuyos después de eliminar la cuenta. Puede quedar una copia durante un tiempo limitado en las copias de seguridad, sin usarse y hasta que se sustituyan (`<N días, ver §3>`), y en los registros de nuestros proveedores durante sus plazos (§4).
+> **Eliminar tu cuenta** (desde la aplicación o desde https://koralabs.fit/eliminar-cuenta.html) borra tu cuenta y todos tus datos de Kora de forma irreversible. No conservamos registros individuales tuyos después de eliminar la cuenta. Puede quedar una copia durante un tiempo limitado en las copias de seguridad, sin usarse y hasta que se sustituyan (`<N días, ver §3>`), y en los registros de nuestros proveedores durante sus plazos (§4).
 
 **Privacidad, §8 (sustitución propuesta):**
 
-> **Conservación y eliminación de tus datos.** Conservamos tus datos mientras tu cuenta esté activa. Si te retiras del estudio, tu cuenta sigue activa y [opción a o b del consentimiento]. Puedes eliminar tu cuenta desde la aplicación o desde https://koralabs.fit/eliminar-cuenta: se eliminan tu cuenta y todos los datos asociados. Las copias de seguridad conservan los datos como mucho `<N días>`, sin usarse, hasta que se sustituyen. Los resultados ya publicados del estudio solo contienen estadísticas agregadas.
+> **Conservación y eliminación de tus datos.** Conservamos tus datos mientras tu cuenta esté activa. Si te retiras del estudio, tu cuenta sigue activa y [opción a o b del consentimiento]. Puedes eliminar tu cuenta desde la aplicación o desde https://koralabs.fit/eliminar-cuenta.html: se eliminan tu cuenta y todos los datos asociados. Las copias de seguridad conservan los datos como mucho `<N días>`, sin usarse, hasta que se sustituyen. Los resultados ya publicados del estudio solo contienen estadísticas agregadas.
 
 ## 3. D-3: copias de seguridad
 
