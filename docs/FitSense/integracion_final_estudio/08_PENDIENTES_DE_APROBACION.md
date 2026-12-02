@@ -40,7 +40,7 @@ Clasificación de la orden:
 | A-7 | Compilación de Mobile que lea `/legal-documents`, envíe las tres versiones y trate los códigos | **BLOQUEADO POR APROBACIÓN** (depende de A-3) | Mobile `2eb0920` (#37) ya lo implementa y su contrato se comprobó contra el backend (58/58, `09`). Falta publicar los tres documentos aprobados; mientras no estén, Mobile mantiene el registro cerrado | Equipo del estudio |
 | A-8 | Re-consentimiento si cambia la versión del consentimiento informado durante el estudio | **BLOQUEADO POR APROBACIÓN** | Decidir si las personas ya inscritas tienen que volver a aceptar. Hoy un consentimiento válido sigue valiendo con una versión posterior, y la participación solo se acepta al registrarse | Comité |
 | A-9 | Verificación de correo, contra la enumeración en el registro | **PENDIENTE** (P1-10) | Necesita una migración | Backend |
-| A-10 | D-1..D-7 del protocolo de datos: retirada, eliminación y evidencias, datos enviados a Replicate, `health_notes`, cribado de aptitud, criterios de exclusión, acceso seudonimizado | **BLOQUEADO POR APROBACIÓN** | `cierre_preproduccion/03_CONSENTIMIENTOS_Y_CONTRATOS.md` | Comité |
+| A-10 | D-1..D-7 del protocolo de datos: retirada, eliminación y evidencias, datos enviados a Replicate, `health_notes`, cribado de aptitud, criterios de exclusión, acceso seudonimizado | **PARCIAL:** D-1 y D-2 técnicamente cerrados (exportación sin semanas posteriores a la retirada, semana de la retirada marcada, eliminación web lista); el resto **BLOQUEADO POR APROBACIÓN** | Decisiones D-B1..D-B3, D-C1, D-UPC, D-IA y textos legales: `10_RETIRADA_PRIVACIDAD_ELIMINACION_WEB.md` §6 y `11_PROPUESTAS_PRIVACIDAD.md` | Comité y legal |
 
 ## B. Cierre semanal y medición
 
@@ -72,7 +72,7 @@ Clasificación de la orden:
 | D-1 | Servicio y base de preproducción aislados | **BLOQUEADO POR INFRAESTRUCTURA** | Autorización de despliegue; crearlos (`05` §1) | Operación |
 | D-2 | V66 en un entorno persistente | **V66 aplicada en Neon según confirmación del propietario** (29/11/2026); el agente no tiene acceso a Neon y no la verificó. Ensayada antes sobre una copia sintética (`05` §2) | En preproducción, cuando exista, tras una copia verificada | Operación |
 | D-2b | Migraciones al arrancar | **RESUELTO** (integrado: #105 y #106): perfil por defecto y `prod` solo validan y no arrancan con pendientes; `local-dev` migra solo y nunca contra Neon | — | — |
-| D-3 | Copias: cifrado, retención, acceso y eliminación | **BLOQUEADO POR APROBACIÓN** (P-14) | Aprobar la propuesta de `05` §3 y el almacén | Equipo |
+| D-3 | Copias: cifrado, retención, acceso y eliminación | **BLOQUEADO POR APROBACIÓN** (P-14) | D3-1..D3-5 en `11_PROPUESTAS_PRIVACIDAD.md` §3: confirmar en el panel de Neon la ventana y los snapshots, decidir cómo evitar reintroducir cuentas eliminadas y fijar el plazo que se comunica | Propietario y legal |
 | D-4 | `VALIDATE CONSTRAINT ck_pgo_lease` (P2-04) | **PENDIENTE** | Ejecutarlo en preproducción | Operación |
 | D-5 | Proyecto de Firebase de pruebas y push en un dispositivo real (P1-13) | **BLOQUEADO POR INFRAESTRUCTURA** | Proyecto y credenciales de pruebas | Equipo |
 | D-6 | Tope global de gasto de IA (P1-07) | **BLOQUEADO POR APROBACIÓN** | Presupuesto. Mientras tanto, IA apagada | Equipo |

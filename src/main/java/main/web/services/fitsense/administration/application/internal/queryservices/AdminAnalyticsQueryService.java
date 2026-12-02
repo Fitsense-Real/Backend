@@ -19,6 +19,7 @@ import java.util.*;
  * cada cifra es una columna de weekly_user_metrics (formulas en ADHERENCIA.md) o
  * una estadistica descriptiva de esa columna.
  * <p>
+ * Semanas: solo las de investigacion respecto a la retirada ({@link SemanasDeInvestigacion}).
  * Poblacion de la analitica: cuentas USER con {@code is_study_participant}, como
  * exige el comentario de la columna (V1). Las cuentas ADMIN y las de prueba del
  * equipo no entran. Los retirados si: sus semanas anteriores al retiro son datos
@@ -59,9 +60,12 @@ public class AdminAnalyticsQueryService {
             """;
 
     private final NamedParameterJdbcTemplate jdbc;
+    /** Que semanas son de investigacion respecto a la retirada (misma regla que la exportacion). */
+    private final SemanasDeInvestigacion investigacion;
 
-    public AdminAnalyticsQueryService(NamedParameterJdbcTemplate jdbc) {
+    public AdminAnalyticsQueryService(NamedParameterJdbcTemplate jdbc, SemanasDeInvestigacion investigacion) {
         this.jdbc = jdbc;
+        this.investigacion = investigacion;
     }
 
     // ---------------------------------------------------------------- analitica
@@ -219,6 +223,7 @@ public class AdminAnalyticsQueryService {
                   LEFT JOIN user_profiles p ON p.user_id = u.user_id
                   LEFT JOIN LATERAL (SELECT m.week_start_date, m.weighted_adherence_pct, m.risk_level, m.is_dropout
                                        FROM weekly_user_metrics m WHERE m.user_id = u.user_id
+                """ + investigacion.condicion() + """
                                       ORDER BY m.week_start_date DESC LIMIT 1) l ON true
                 """ + where + " ORDER BY u.user_id LIMIT :limite OFFSET :desde", p,
                 (rs, i) -> new ParticipantSummaryResource(rs.getLong("user_id"),
@@ -264,7 +269,7 @@ public class AdminAnalyticsQueryService {
         if (codigo.isEmpty()) return Optional.empty();
 
         var p = new MapSqlParameterSource("id", participantId);
-        var where = new StringBuilder(" WHERE m.user_id = :id");
+        var where = new StringBuilder(" WHERE m.user_id = :id").append(investigacion.condicion());
         if (from != null) where.append(" AND m.week_start_date >= :from");
         if (to != null) where.append(" AND m.week_start_date <= :to");
         p.addValue("from", from).addValue("to", to);
@@ -275,6 +280,7 @@ public class AdminAnalyticsQueryService {
                        m.exercise_adherence_pct, m.registration_coverage_pct, m.consecutive_skips,
                        m.dominant_skip_reason, m.risk_level, m.is_dropout
                   FROM weekly_user_metrics m
+                  JOIN users u ON u.user_id = m.user_id
                 """ + where + " ORDER BY m.week_start_date", p,
                 (rs, i) -> new ParticipantAdherenceResource.Week(
                         rs.getObject("week_start_date", LocalDate.class), rs.getInt("week_number"),
@@ -291,8 +297,8 @@ public class AdminAnalyticsQueryService {
 
     // ---------------------------------------------------------------- apoyo
 
-    private static String where(AnalyticsFilters f, MapSqlParameterSource p) {
-        var w = new StringBuilder(" WHERE u.is_study_participant AND u.role = 'USER'");
+    private String where(AnalyticsFilters f, MapSqlParameterSource p) {
+        var w = new StringBuilder(" WHERE u.is_study_participant AND u.role = 'USER'").append(investigacion.condicion());
         if (f.from() != null) {
             w.append(" AND m.week_start_date >= :from");
             p.addValue("from", f.from());

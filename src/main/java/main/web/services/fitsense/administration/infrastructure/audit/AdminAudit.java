@@ -28,6 +28,22 @@ public final class AdminAudit {
         AUDIT.info("ADMIN_EXPORT adminId={} export={} filas={}", adminId, que, filas);
     }
 
+    /**
+     * Exportacion con su identificador (va tambien en la cabecera {@code X-Kora-Export-Id} del archivo) y los parametros
+     * que la definen, para poder localizar despues que archivos pueden contener datos ya eliminados o retirados. La
+     * hora la pone el propio registro.
+     */
+    public static void exported(Long adminId, String que, int filas, java.util.UUID exportId, String clasificacion,
+                                String parametros) {
+        AUDIT.info("ADMIN_EXPORT adminId={} export={} filas={} exportId={} clasificacion={} {}", adminId, que, filas,
+                exportId, clasificacion, parametros);
+    }
+
+    /** Consulta de vigencia de una exportacion anterior (sin datos de personas). */
+    public static void exportStalenessChecked(Long adminId, String exportedAt) {
+        AUDIT.info("ADMIN_EXPORT_STALENESS adminId={} exportedAt={}", adminId, exportedAt);
+    }
+
     public static void denied(Long userId, String method, String path) {
         AUDIT.warn("ADMIN_ACCESS_DENIED userId={} method={} path={}", userId, method, path);
     }
