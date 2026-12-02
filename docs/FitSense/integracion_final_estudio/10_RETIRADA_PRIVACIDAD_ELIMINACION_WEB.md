@@ -148,6 +148,7 @@ FITSENSE_MAIL_API_KEY=<secreto>
 | `tests/integracion-real.test.js` sin cambios (TTL 5) | **7/7** |
 | Versión ajustada, con caducidad real (5 min) y límite por IP | **9/9** |
 | `tests/integracion-real-extra.test.js`: token inventado, formato de errores, token caducado, 503 con reintento del mismo enlace, 202 con estado por `deletionId` y reanudación, residuos y cuenta testigo | **6/6** |
+| Pasos 1–14 por la API real, sobre una base nueva: sobre todo el 12, el **JWT emitido antes del borrado** | **14/14**: 401 en `GET /users/me`, `GET /users/me/plan/current` y `POST /users/me/profile`; la otra cuenta sigue con 200 |
 
 **Base de datos tras los borrados:**
 - el correo de cada cuenta eliminada no aparece en ninguna de las 133 columnas de texto o JSON;
