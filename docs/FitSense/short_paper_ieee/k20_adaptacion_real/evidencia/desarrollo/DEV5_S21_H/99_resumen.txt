@@ -1,3 +1,0 @@
-usuarios=16
-llamadas_proveedor=0
-incidencias=1
