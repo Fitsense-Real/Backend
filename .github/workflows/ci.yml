@@ -10,7 +10,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main, generation]
+    branches: [main, generation, develop]
 
 permissions:
   contents: read
@@ -33,7 +33,7 @@ jobs:
           cache: maven
 
       - name: Compilacion, unitarias e integracion
-        run: mvn -B -ntp verify -Pintegration
+        run: ./mvnw -B -ntp verify -Pintegration
 
       - name: Informes de pruebas
         if: failure()
