@@ -2,6 +2,7 @@ package main.web.services.fitsense.administration.interfaces.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import main.web.services.fitsense.administration.application.internal.queryservices.SemanasDeInvestigacion;
 import main.web.services.fitsense.administration.infrastructure.audit.AdminAudit;
 import main.web.services.fitsense.iam.infrastructure.authorization.sfs.model.UserDetailsImpl;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -18,7 +19,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.Instant;
 import java.time.LocalDate;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.UUID;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 
@@ -33,8 +38,22 @@ import java.time.ZoneOffset;
  *   <li>el plan medido: su origen ({@code AI}, {@code RULE_ENGINE}, {@code CONSERVED}) y su version.</li>
  * </ul>
  * Solo participantes ({@code is_study_participant}); los retirados se incluyen con {@code study_status=WITHDRAWN}
- * porque que hacer con sus datos es una decision pendiente (P-2): quien analiza filtra. Cada exportacion queda en el
- * registro de auditoria ({@code ADMIN_EXPORT}).
+ * porque que hacer con sus datos previos es una decision pendiente (P-2 / D-B3).
+ * <p>
+ * <b>Retirada</b> ({@link SemanasDeInvestigacion}): las semanas posteriores a la retirada NUNCA se exportan. Cada fila
+ * dice si es la semana de la retirada ({@code withdrawal_week}), cuantas sesiones de su medicion empezaron tras la
+ * retirada ({@code post_withdrawal_sessions}) y si es una observacion valida para el analisis principal
+ * ({@code primary_analysis_eligible}). Con {@code FLAG} las filas no elegibles aparecen marcadas (auditoria y
+ * sensibilidad: el analisis principal debe filtrar {@code primary_analysis_eligible=true}); con {@code EXCLUDE} no
+ * aparecen. Las columnas nuevas van al final: los lectores anteriores no cambian.
+ * <p>
+ * <b>Clasificacion:</b> registros INDIVIDUALES SEUDONIMIZADOS ({@code X-Kora-Data-Classification}). {@code P-xxx} no
+ * anonimiza: la serie semanal permite reidentificar en una cohorte pequena. No es un dato anonimo ni un agregado.
+ * <p>
+ * Cada exportacion queda en el registro de auditoria ({@code ADMIN_EXPORT}, con administrador, hora, filas,
+ * identificador y parametros) y su identificador viaja en {@code X-Kora-Export-Id}.
+ * {@code GET /staleness?exportedAt=} dice si desde entonces hubo eliminaciones o retiradas que dejan el archivo
+ * desactualizado.
  */
 @RestController
 @RequestMapping(value = "/api/v1/admin/exports")
@@ -46,12 +65,18 @@ public class AdminExportController {
             + "plan_generation_source,plan_version,scheduled_workouts,valid_workouts,completed_workouts,"
             + "skipped_workouts,weighted_adherence_pct,frequency_adherence_pct,workout_adherence_pct,"
             + "exercise_adherence_pct,total_training_minutes,average_session_rpe,consecutive_skips,"
-            + "dominant_skip_reason,risk_level,is_dropout,calculation_version,calculated_at";
+            + "dominant_skip_reason,risk_level,is_dropout,calculation_version,calculated_at,"
+            + "withdrawal_date,withdrawal_week,post_withdrawal_sessions,primary_analysis_eligible";
+
+    /** Que contiene el archivo: registros individuales seudonimizados (no anonimos, no agregados). */
+    static final String CLASIFICACION = "PSEUDONYMIZED_INDIVIDUAL_RECORDS";
 
     private final NamedParameterJdbcTemplate jdbc;
+    private final SemanasDeInvestigacion investigacion;
 
-    public AdminExportController(NamedParameterJdbcTemplate jdbc) {
+    public AdminExportController(NamedParameterJdbcTemplate jdbc, SemanasDeInvestigacion investigacion) {
         this.jdbc = jdbc;
+        this.investigacion = investigacion;
     }
 
     @GetMapping(value = "/weekly-metrics", produces = "text/csv")
@@ -74,14 +99,19 @@ public class AdminExportController {
                        m.weighted_adherence_pct, m.frequency_adherence_pct, m.workout_adherence_pct,
                        m.exercise_adherence_pct, m.total_training_minutes, m.average_session_rpe,
                        m.consecutive_skips, m.dominant_skip_reason, m.risk_level, m.is_dropout,
-                       m.calculation_version, m.calculated_at
+                       m.calculation_version, m.calculated_at,
+                       %s AS withdrawal_date, %s AS withdrawal_week, %s AS post_withdrawal_sessions,
+                       %s AS primary_analysis_eligible
                   FROM weekly_user_metrics m
                   JOIN users u ON u.user_id = m.user_id
                   LEFT JOIN weekly_training_plans w ON w.plan_id = m.plan_id
                  WHERE u.is_study_participant AND u.role = 'USER'
                    AND m.week_start_date BETWEEN :desde AND :hasta
+                   %s
                  ORDER BY u.participant_code, m.week_start_date
-                """, p, rs -> {
+                """.formatted(SemanasDeInvestigacion.FECHA_RETIRADA, SemanasDeInvestigacion.ES_SEMANA_DE_RETIRADA,
+                SemanasDeInvestigacion.SESIONES_TRAS_RETIRADA, SemanasDeInvestigacion.ELEGIBLE,
+                investigacion.condicionRegistros()), p, rs -> {
             filas[0]++;
             int n = rs.getMetaData().getColumnCount();
             for (int c = 1; c <= n; c++) {
@@ -93,12 +123,47 @@ public class AdminExportController {
             }
             csv.append('\n');
         });
-        AdminAudit.exported(admin.getUserId(), "weekly-metrics", filas[0]);
+        var exportId = UUID.randomUUID();
+        AdminAudit.exported(admin.getUserId(), "weekly-metrics", filas[0], exportId, CLASIFICACION,
+                "desde=" + p.getValue("desde") + " hasta=" + p.getValue("hasta") + " semanaDeRetirada="
+                        + investigacion.semanaDeRetirada());
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"weekly_metrics.csv\"")
                 .header(HttpHeaders.CACHE_CONTROL, "no-store")
+                .header("X-Kora-Data-Classification", CLASIFICACION)
+                .header("X-Kora-Export-Id", exportId.toString())
+                .header("X-Kora-Withdrawal-Week", investigacion.semanaDeRetirada().name())
                 .contentType(new MediaType("text", "csv", java.nio.charset.StandardCharsets.UTF_8))
                 .body(csv.toString());
+    }
+
+    /**
+     * ¿Puede un archivo exportado en {@code exportedAt} contener datos que ya no deberian usarse? Cuenta, SIN DATOS DE
+     * PERSONAS, las eliminaciones de cuenta completadas y las retiradas posteriores. Con eliminaciones, el archivo
+     * contiene datos de cuentas eliminadas: hay que sustituirlo por una exportacion nueva y destruir el anterior. Con
+     * retiradas, hay que revisarlo segun la decision sobre los datos de los retirados (D-B3).
+     */
+    @GetMapping(value = "/staleness", produces = "application/json")
+    @Transactional(readOnly = true)
+    @Operation(summary = "Si una exportacion anterior quedo desactualizada por eliminaciones o retiradas (sin datos)")
+    public ResponseEntity<Map<String, Object>> vigencia(@AuthenticationPrincipal UserDetailsImpl admin,
+                                                        @RequestParam
+                                                        @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+                                                        OffsetDateTime exportedAt) {
+        var p = new MapSqlParameterSource("t", exportedAt);
+        long eliminaciones = jdbc.queryForObject("SELECT count(*) FROM account_deletions WHERE status = 'COMPLETADA'"
+                + " AND completed_at > :t", p, Long.class);
+        long retiradas = jdbc.queryForObject("SELECT count(*) FROM users WHERE is_study_participant AND role = 'USER'"
+                + " AND withdrawn_at > :t", p, Long.class);
+        AdminAudit.exportStalenessChecked(admin.getUserId(), exportedAt.toString());
+        var r = new LinkedHashMap<String, Object>();
+        r.put("exportedAt", exportedAt.withOffsetSameInstant(ZoneOffset.UTC).toInstant());
+        r.put("completedDeletionsSince", eliminaciones);
+        r.put("withdrawalsSince", retiradas);
+        r.put("mustReplace", eliminaciones > 0);
+        r.put("mustReview", retiradas > 0);
+        r.put("checkedAt", Instant.now());
+        return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, "no-store").body(r);
     }
 
     /** RFC 4180; ademas, un valor que empiece por = + - @ se prefija con ' (inyeccion de formulas en hojas). */
