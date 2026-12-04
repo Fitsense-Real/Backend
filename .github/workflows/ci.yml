@@ -1,10 +1,8 @@
-# Verificacion minima de cada PR: compilacion, unitarias e integracion sobre
-# PostgreSQL efimero (Testcontainers, con el Docker del runner).
+# Verificacion minima de cada PR y push: compila y empaqueta el jar que se
+# despliega. Esta rama solo contiene el codigo de despliegue (src/main); las
+# pruebas siguen en la rama generation.
 #
-# No toca Neon ni Replicate: no hay secretos en este workflow. Las pruebas que
-# los necesitan son opt-in (Replicate real, Neon, replica P2-D de pruebas) y se
-# omiten solas sin sus propiedades. La guardia BaseDeProduccionBloqueada del
-# perfil integration impide cualquier conexion a la base de produccion.
+# No toca Neon ni Replicate: no hay secretos en este workflow.
 name: CI
 
 on:
@@ -32,15 +30,5 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Compilacion, unitarias e integracion
-        run: ./mvnw -B -ntp verify -Pintegration
-
-      - name: Informes de pruebas
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: informes-de-pruebas
-          path: |
-            target/surefire-reports/
-            target/failsafe-reports/
-          retention-days: 7
+      - name: Compilacion y empaquetado
+        run: ./mvnw -B -ntp package
