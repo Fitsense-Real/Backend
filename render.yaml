@@ -1,0 +1,44 @@
+# Blueprint de Render del entorno develop (pruebas desplegadas): Backend de Kora con Neon (rama "staging").
+# No es produccion: produccion es Railway + PostgreSQL Railway (rama main, https://api.koralabs.fit).
+#
+# Los valores marcados sync: false se introducen en el panel de Render al crear el servicio y no se guardan aqui.
+# Ningun secreto ni credencial de produccion va en este archivo.
+services:
+  - type: web
+    name: kora-backend-staging
+    runtime: docker
+    repo: https://github.com/Fitsense-Real/Backend
+    branch: develop
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: ohio
+    healthCheckPath: /actuator/health
+    # Solo despliega commits de develop que pasan la CI de GitHub.
+    autoDeployTrigger: checksPass
+    envVars:
+      # Perfil de publicacion: base sin valores por omision, HTTPS obligatorio, sin Swagger, errores sin detalles y
+      # guardas de seguridad. Mismas reglas de negocio que produccion.
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: SERVER_PORT
+        value: "10000"
+      - key: TZ
+        value: UTC
+      # Sin llamadas de pago a Replicate en pruebas.
+      - key: FITSENSE_AI_ENABLED
+        value: "false"
+      # Neon, rama "staging", base kora_staging, conexion DIRECTA (host sin -pooler) y SSL:
+      #   jdbc:postgresql://<host-directo-de-staging>/kora_staging?sslmode=require
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      # JWT propio de pruebas, generado por Render (nunca el de produccion).
+      - key: JWT_SECRET
+        generateValue: true
+      # "true" solo en el primer despliegue sobre la base vacia (crea V1..V66); despues se borra.
+      - key: FITSENSE_FLYWAY_MIGRATE
+        sync: false
