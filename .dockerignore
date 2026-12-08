@@ -1,0 +1,7 @@
+.git
+.github
+target
+*.md
+Dockerfile
+.dockerignore
+render.yaml
