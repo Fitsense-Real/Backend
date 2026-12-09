@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import main.web.services.fitsense.RelojPruebas;
 import main.web.services.fitsense.orchestration.application.internal.WeeklyCycleService;
+import main.web.services.fitsense.planning.domain.model.valueobjects.PlanAdjustment;
+import main.web.services.fitsense.planning.interfaces.acl.PlanningContextFacade;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -68,6 +70,7 @@ class CicloCompletoHttpIT {
 
     @Autowired WebApplicationContext contexto;
     @Autowired WeeklyCycleService ciclo;
+    @Autowired PlanningContextFacade planning;
     @Autowired JdbcTemplate jdbc;
     MockMvc http;
 
@@ -355,7 +358,13 @@ class CicloCompletoHttpIT {
     void dolorYReincorporacion() throws Exception {
         var c = cuenta();
         perfil(c, "GAIN_MUSCLE", "GYM", GYM, true);
-        var p1 = generar(c);
+        // Semana fija. /plan/generate elige la primera semana con el reloj del sistema (el dia local del usuario) y la
+        // semilla del motor depende de esa semana: con ella cambiaba que ejercicios se repiten entre sesiones y, por
+        // tanto, que exclusiones registra el ciclo. Aqui se genera la primera semana de referencia por la fachada y se
+        // lee por la API, como el resto del escenario; /plan/generate por HTTP se cubre en los demas escenarios.
+        long primerPlan = planning.generateWeeklyPlan(c.userId(), RelojPruebas.SEMANA_REFERENCIA, PlanAdjustment.none(),
+                null, null).orElseThrow();
+        var p1 = ok(c, get("/api/v1/users/me/plan/{id}", primerPlan));
         var s = sesiones(p1);
         RelojPruebas.abrirVentanaDeEjecucion(jdbc, c.userId());
         omitir(c, s.get(0), "PAIN_OR_DISCOMFORT");
@@ -375,6 +384,16 @@ class CicloCompletoHttpIT {
         }
         entrenar(c, abiertas.get(1), 1.0);
         entrenar(c, abiertas.get(2), 1.0);
+        // Lo que entrenar() marca con dolor en las otras sesiones: los ejercicios bloqueados por la exclusion (un
+        // ejercicio de la sesion 1 que el plan repite, o una variante equivalente suya). El cierre semanal los registra
+        // como DOLOR_IDENTIFICADO.
+        var marcadosEnOtras = new java.util.TreeSet<String>();
+        for (int i = 1; i <= 2; i++) {
+            long w = abiertas.get(i).get("plannedWorkoutId").asLong();
+            abiertas.get(i).get("exercises").forEach(e -> {
+                if (e.hasNonNull("safetyBlockReason")) marcadosEnOtras.add(w + ":" + e.get("exerciseId").asLong());
+            });
+        }
 
         var exclusiones = ok(c, get("/api/v1/users/me/pain-exclusions"));
         assertTrue(exclusiones.size() > 0, "P-02: lo que dolio queda retirado");
@@ -437,12 +456,27 @@ class CicloCompletoHttpIT {
         assertEquals(404, como(c, post("/api/v1/users/me/pain-exclusions/{e}/identification", identificado)
                 .contentType(MediaType.APPLICATION_JSON).content("{\"confirmPain\":true}")).getResponse().getStatus(),
                 "ya confirmado: no hay nada sin identificar");
+        // Las exclusiones del dolor de la sesion 1 (lo que esta parte verifica) se separan de las que el cierre registro
+        // legitimamente desde otras sesiones; cada grupo se comprueba por su cuenta.
+        long sesion1 = s.get(0).get("plannedWorkoutId").asLong();
+        var deOtras = new java.util.TreeSet<String>();
         ok(c, get("/api/v1/users/me/pain-exclusions")).forEach(e -> {
             long id = e.get("exerciseId").asLong();
-            assertEquals(id == identificado, e.get("confirmed").asBoolean(), e.toString());
-            assertEquals(id == noRelacionado ? "REACTIVADA" : "ACTIVA", e.get("status").asText(),
-                    "solo se levanta el confirmado como no relacionado: " + e);
+            if (e.get("sourcePlannedWorkoutId").asLong() == sesion1) {
+                assertEquals(id == identificado, e.get("confirmed").asBoolean(), e.toString());
+                assertEquals(id == noRelacionado ? "REACTIVADA" : "ACTIVA", e.get("status").asText(),
+                        "solo se levanta el confirmado como no relacionado: " + e);
+            } else {
+                // Marcado con dolor en una sesion posterior: dolor identificado (confirmado) de un ejercicio que ya
+                // estaba excluido (directo o equivalente) por la sesion 1, que la identificacion de la sesion 1 no levanta.
+                assertEquals("DOLOR_IDENTIFICADO", e.get("reason").asText(), e.toString());
+                assertTrue(e.get("confirmed").asBoolean(), e.toString());
+                assertEquals("ACTIVA", e.get("status").asText(), e.toString());
+                assertTrue(efectivosAlOmitir.contains(id), "solo un ejercicio bloqueado se marca con dolor: " + e);
+                deOtras.add(e.get("sourcePlannedWorkoutId").asLong() + ":" + id);
+            }
         });
+        assertEquals(marcadosEnOtras, deOtras, "una exclusion por cada ejercicio marcado con dolor en otra sesion");
 
         // Reincorporacion: sin confirmar (confirmNoPain=false), 422 y sigue retirado; con confirmacion, se reactiva.
         long ex = retirados.get(0);
