@@ -1,5 +1,6 @@
 package main.web.services.fitsense.orchestation;
 
+import main.web.services.fitsense.RelojPruebas;
 import main.web.services.fitsense.execution.domain.model.commands.FinishWorkoutSessionCommand;
 import main.web.services.fitsense.execution.domain.model.commands.RecordSessionExerciseCommand;
 import main.web.services.fitsense.execution.domain.model.commands.StartWorkoutSessionCommand;
@@ -19,7 +20,6 @@ import main.web.services.fitsense.profiling.domain.model.valueobjects.GoalType;
 import main.web.services.fitsense.profiling.domain.model.valueobjects.TrainingLocation;
 import main.web.services.fitsense.profiling.domain.services.UserProfileCommandService;
 import main.web.services.fitsense.shared.domain.model.valueobjects.SkipReason;
-import main.web.services.fitsense.shared.domain.model.valueobjects.TrainingWeek;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -85,11 +85,15 @@ class CatalogoInactivoIT {
     @Autowired JdbcTemplate jdbc;
 
     static final AtomicInteger SECUENCIA = new AtomicInteger();
-    static final LocalDate S1 = TrainingWeek.containing(LocalDate.now()).startDate().plusWeeks(1);
+    // Semana fija (la de referencia de la suite): la semilla del motor de reglas depende de la semana, y con
+    // LocalDate.now() los ejercicios elegidos cambiaban cada lunes. Ver RelojPruebas.
+    static final LocalDate S1 = RelojPruebas.SEMANA_REFERENCIA;
     static final List<String> GIMNASIO = List.of("body weight", "dumbbell", "barbell", "cable", "leverage machine",
             "bench", "band", "stationary bike", "treadmill", "kettlebell", "ez barbell", "smith machine");
 
     final List<Long> desactivados = new ArrayList<>();
+    /** El participante del escenario en curso (JUnit crea una instancia por prueba). */
+    long usuario;
 
     @BeforeEach
     void iaSimulada() {
@@ -203,9 +207,12 @@ class CatalogoInactivoIT {
         long w1 = planning.generateWeeklyPlan(u, S1, PlanAdjustment.none(), null, null).orElseThrow();
         var ids = jdbc.queryForList("SELECT planned_workout_id FROM planned_workouts WHERE plan_id = ? ORDER BY scheduled_date",
                 Long.class, w1);
-        // El inactivo en una sesion que NO se va a senalar (la primera); la ultima se omite por fatiga.
-        var x = conEquivalentes(w1, 2, ids.get(0)).orElseThrow(() -> new IllegalStateException("premisa"));
+        // El inactivo en una sesion que NO se va a senalar (la primera o, si no tiene candidato, la segunda); la ultima
+        // se omite por fatiga.
+        var x = conEquivalentes(w1, 2, ids.get(0)).or(() -> conEquivalentes(w1, 2, ids.get(1)))
+                .orElseThrow(() -> new IllegalStateException("premisa"));
         desactivar(x.ejercicio());
+        RelojPruebas.abrirVentanaDeEjecucion(jdbc, u);
         hecho(u, ids.get(0));
         hecho(u, ids.get(1));
         planes.skip(UserDetailsImpl.build(usuarios.findById(u).orElseThrow()), ids.get(2),
@@ -280,12 +287,18 @@ class CatalogoInactivoIT {
         desactivados.add(id);
     }
 
-    /** Ningun plan con semana posterior a la medida contiene un ejercicio inactivo. */
+    /**
+     * Ningun plan del participante del escenario con semana posterior a la medida contiene un ejercicio inactivo.
+     * Solo sus planes: los de otros escenarios se publicaron cuando sus ejercicios estaban activos, y un ejercicio que
+     * este escenario desactiva despues puede estar en ellos sin que se haya publicado nada inactivo.
+     */
     void sinInactivosPublicados() {
+        assertTrue(usuario > 0, "sin participante del escenario");
         assertEquals(0, jdbc.queryForObject("SELECT count(*) FROM planned_workout_exercises pwe JOIN planned_workouts pw"
                 + " ON pw.planned_workout_id = pwe.planned_workout_id JOIN weekly_training_plans p ON p.plan_id = pw.plan_id"
-                + " JOIN exercises e ON e.exercise_id = pwe.exercise_id WHERE p.week_start_date > ? AND NOT e.is_active",
-                Integer.class, java.sql.Date.valueOf(S1)), "se publico un ejercicio inactivo");
+                + " JOIN exercises e ON e.exercise_id = pwe.exercise_id WHERE p.user_id = ? AND p.week_start_date > ?"
+                + " AND NOT e.is_active", Integer.class, usuario, java.sql.Date.valueOf(S1)),
+                "se publico un ejercicio inactivo");
     }
 
     long participante(GoalType objetivo, FitnessLevel nivel, int minutos) {
@@ -293,6 +306,7 @@ class CatalogoInactivoIT {
         jdbc.update("INSERT INTO users (email, password_hash, first_name, consent_granted_at, enrolled_at)"
                 + " VALUES (?, 'x', 'Prueba', now(), now())", email);
         long u = jdbc.queryForObject("SELECT user_id FROM users WHERE email = ?", Long.class, email);
+        usuario = u;
         perfiles.handle(new CreateUserProfileCommand(u, LocalDate.of(1992, 1, 15), BiologicalSex.FEMALE,
                 new BigDecimal("165"), new BigDecimal("70"), null, nivel, objetivo, "catalogo", TrainingLocation.GYM,
                 (short) 3, List.of((short) 1, (short) 3, (short) 5), (short) minutos, GIMNASIO,
@@ -312,6 +326,7 @@ class CatalogoInactivoIT {
     }
 
     void ejecutar(long u, long planId) {
+        RelojPruebas.abrirVentanaDeEjecucion(jdbc, u);
         jdbc.queryForList("SELECT planned_workout_id FROM planned_workouts WHERE plan_id = ? ORDER BY scheduled_date",
                 Long.class, planId).forEach(w -> hecho(u, w));
     }
