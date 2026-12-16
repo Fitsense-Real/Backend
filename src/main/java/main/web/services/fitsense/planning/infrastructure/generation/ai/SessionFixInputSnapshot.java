@@ -53,8 +53,14 @@ public record SessionFixInputSnapshot(
         @JsonProperty("safety_notes") String safetyNotes
 ) {
 
-    /** Subir esta version es obligatorio si cambia que campos viajan. */
-    public static final String VERSION = "FIX-IN-1.0";
+    /**
+     * Subir esta version es obligatorio si cambia que campos viajan.
+     * <p>
+     * FIX-IN-1.1 (16/12/2026): minimizacion M1. {@code user} ya no lleva
+     * {@code goal_text} ni {@code health_notes}. El texto de los prompts de
+     * adaptacion no las citaba, asi que sus versiones no cambian.
+     */
+    public static final String VERSION = "FIX-IN-1.1";
 
     /**
      * Los limites de una CORRECCION, no los de disenar una semana.
