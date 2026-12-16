@@ -33,6 +33,16 @@ jobs:
       - name: Compilacion y empaquetado
         run: ./mvnw -B -ntp package
 
+      # Railway (produccion, rama main) usa automaticamente un Dockerfile de la raiz y respeta un .dockerignore de la
+      # raiz; su builder nativo arranca Spring con -Dserver.port=$PORT. Nada de eso debe aparecer en la raiz.
+      - name: Despliegue de Railway sin Dockerfile en la raiz
+        run: |
+          for f in Dockerfile dockerfile .dockerignore railway.json railway.toml nixpacks.toml railpack.json Procfile; do
+            if [ -e "$f" ]; then echo "::error::$f en la raiz cambiaria el build de Railway (produccion)"; exit 1; fi
+          done
+          ruta=$(sed -n 's/^ *dockerfilePath: *//p' render.yaml)
+          [ "$ruta" = "./deploy/render/Dockerfile" ] && [ -f "$ruta" ] || { echo "::error::render.yaml dockerfilePath=$ruta"; exit 1; }
+
       # La imagen que despliega Render (entorno develop): se comprueba que el Dockerfile construye.
       - name: Imagen Docker
-        run: docker build -t kora-backend:ci .
+        run: docker build -f deploy/render/Dockerfile -t kora-backend:ci .
