@@ -76,7 +76,7 @@ Canales estructurados que existen:
 
 | Canal | Efecto |
 |---|---|
-| Edad | ≥ 60 sin impacto; ≥ 65 sin carga axial; ≥ 70 sin suelo (`SafetyProfile`) |
+| Edad y nivel | ≥ 60 años o nivel BEGINNER: sin impacto; ≥ 65: sin carga axial ni invertidos; ≥ 70: sin suelo (`SafetyProfile.forAgeAndLevel`) |
 | `allow_high_impact`, `allow_floor_exercises`, `allow_kneeling_exercises`, `allow_hanging_exercises`, `allow_overhead_exercises` | Exclusión del catálogo y `safety_notes` |
 | `blocked_exercise_ids` | Exclusión de ejercicios concretos |
 | Dolor registrado en sesión | `user_safety_exclusions` y filtrado de `available_exercises` |
@@ -89,7 +89,7 @@ Canales estructurados que existen:
 | Embarazo o posparto | Tumbado boca arriba, impacto, presión abdominal | Impacto y suelo, solo si el participante los desactiva | No hay marca ni bloqueo |
 | Enfermedad cardiovascular o hipertensión no controlada | Intensidad, isométricos, Valsalva | Nada | Sin tope de intensidad ni derivación |
 | Cirugía o lesión reciente en una zona (rodilla, hombro, lumbar, cadera) | Patrones y cargas de esa zona | Bloqueo ejercicio a ejercicio, dolor tras una sesión | Sin exclusión por región |
-| Osteoporosis o prótesis de cadera/rodilla | Carga axial, flexión de columna, rangos | Carga axial solo por edad ≥ 65 | Sin marca propia |
+| Osteoporosis o prótesis de cadera/rodilla | Carga axial, flexión de columna, rangos | Carga axial e invertidos solo por edad ≥ 65 | Sin marca propia (`excludeAxialLoad` y `excludeInversion` ya existen; falta un `allow_*` declarable) |
 | Mareo, vértigo, problemas de equilibrio | Transiciones y equilibrio | Suelo, si se desactiva | Sin marca |
 | Medicación que altera la respuesta (p. ej. betabloqueantes) | El RPE deja de ser fiable | Nada | Sin marca |
 
