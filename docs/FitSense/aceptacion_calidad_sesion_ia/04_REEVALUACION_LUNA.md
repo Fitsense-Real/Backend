@@ -72,13 +72,13 @@ Si D5 falla, la IA no corrige lo suficiente y la propuesta sería mantener `OBSE
 
 ```bash
 # A' = esta rama; B' = esta rama + #119, integracion LOCAL (no se publica)
-git worktree add /home/user/v28_a calidad/aceptacion-ia-calidad-dosis
-git worktree add -b local/v28-b /home/user/v28_b calidad/aceptacion-ia-calidad-dosis
-git -C /home/user/v28_b merge --no-edit origin/privacidad/m1-m3-contexto-ia-sin-texto-libre
+git worktree add ../v28_a calidad/aceptacion-ia-calidad-dosis
+git worktree add -b local/v28-b ../v28_b calidad/aceptacion-ia-calidad-dosis
+git -C ../v28_b merge --no-edit origin/privacidad/m1-m3-contexto-ia-sin-texto-libre
 ```
 
 ```bash
-A=/home/user/v28_a B=/home/user/v28_b R=<salida> MAXUSD=20 AUTORIZACION_GASTO=SI \
+A=../v28_a B=../v28_b R=<salida> MAXUSD=20 AUTORIZACION_GASTO=SI \
   bash docs/FitSense/aceptacion_calidad_sesion_ia/evidencia/correr_REEVAL_V28.sh
 ```
 
@@ -92,6 +92,22 @@ Después hay que pasar el oráculo v1.4 por ejecución, como en la etapa 1, y co
 
 El guion tiene un modo `SIMULACRO=1` que hace exactamente el recorrido de la reevaluación: los mismos grupos ABBA, perfiles, propiedades y compuertas. La diferencia es que lo hace contra el servidor de replay de la etapa 1, con el proxy de la JVM a un puerto muerto y sin credenciales. Sirve para comprobar el guion y el análisis de punta a punta antes de gastar. Resultado en §7.
 
-## 7. Resultado del simulacro
+## 7. Resultado del simulacro (17/12/2026, 15:59–16:09 UTC, sin coste)
 
-(Se completa con la salida del simulacro: ver la sección del mismo nombre más abajo.)
+`SIMULACRO=1` con A' = `f61af8a0` (esta rama) y B' = `3973c5d9` (integración local con #119). Los 8 grupos ABBA se completaron con BUILD SUCCESS y sin bloqueo de presupuesto. La versión fijada era la misma al inicio y al final. No hubo ningún `IA_ERROR_INESPERADO`.
+
+| Medida | Simulacro | Etapa 1 (línea base) |
+|---|---|---|
+| Generaciones de semana 1 | 40 | 40 |
+| Con algún rechazo V28 | **10**: exactamente las 10 celdas QINS | — |
+| De ellas, corregidas por la IA / publicadas por el motor de reglas | 0 / 10 (el replay no corrige: §5 del documento 02) | — |
+| Las otras 30 generaciones | **las 30 con el mismo origen e intentos que en la etapa 1** | — |
+| Sesiones `INSUFICIENTE` publicadas | **0** | 17 |
+| Correcciones infladas | 0 (no hubo correcciones) | — |
+| `goal_text` / `health_notes` en prompts del brazo B' | 0 | 0 |
+| Llamadas | 98 | 81 |
+| Cota | **USD 16,588** | USD 13,754 |
+
+El simulacro es, en coste, el **peor caso**: Luna no corrige nunca y cada celda QINS gasta sus 3 intentos. Su cota (16,59) queda dentro del tope de USD 20 que se propone, en línea con la estimación del §3 (14–17). Si Luna corrige en el primer reintento, el coste baja. Si aparecen celdas QINS nuevas por la variabilidad del modelo, las compuertas detienen la etapa antes de superar el tope.
+
+Evidencia en `evidencia/simulacro/`: presupuesto, configuración, versiones, análisis (`simulacro_v28.json`) y emparejamientos del replay por grupo.
