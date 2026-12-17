@@ -49,7 +49,7 @@ WHERE created_at > now() - interval '7 days'
 GROUP BY 1, 2, 3 ORDER BY 3, 1;
 ```
 
-Si la IA está activa y **todo** es `RULE_ENGINE` desde el 10–11/12/2026, el respaldo está actuando por la retirada.
+Si la IA está activa y **todo** es `RULE_ENGINE` desde el 10–11/12/2026, el respaldo está actuando por la retirada. (`CONSERVED`, añadido en V32, son semanas copiadas o conservadas: no cuentan como generación.) La propuesta detallada de observabilidad está en una PR aparte (`docs/FitSense/observabilidad_origen_planes/`).
 
 ## 4. Propuesta de supervisión (para un PR futuro; no implementada aquí)
 
