@@ -1,0 +1,17 @@
+['ADAPTACION', 'GENERACION']
+GENERACION: n=54 in mean=34900 p90=73872 max=89341 | out mean=7072 p90=9468 max=13545 || selec n=29 in mean=20032 out mean=6991
+ADAPTACION: n=20 in mean=33462 p90=56232 max=74350 | out mean=2513 p90=3452 max=4101 || selec n=12 in mean=21487 out mean=2603
+
+Por ejecucion de 10 perfiles (15 gen + 6 adapt): central | salida x2 | cota (p90 entrada + 16000 salida)
+gpt-5-mini (historico, Replicate)      0.42   0.67   1.06  | pareada x4:   1.69   2.66   4.24
+gpt-5.6-luna Replicate                 1.45   2.18   3.57  | pareada x4:   5.80   8.71  14.27
+gpt-5.6-luna OpenAI directa            0.29   0.44   0.71  | pareada x4:   1.16   1.74   2.85
+gpt-5.6-terra OpenAI directa           2.90   4.36   7.13  | pareada x4:  11.61  17.43  28.54
+gpt-4.1-mini Replicate                 0.48   0.68   1.16  | pareada x4:   1.93   2.71   4.63
+
+Participantes, 12 semanas, 1.74 gen + 0.25 adapt por participante-semana: N=20/30/40 (central) y N=30 salida x2
+gpt-5-mini (historico, Replicate)       10.4    15.5    20.7   N30x2=  24.8
+gpt-5.6-luna Replicate                  35.2    52.8    70.4   N30x2=  80.7
+gpt-5.6-luna OpenAI directa              7.0    10.6    14.1   N30x2=  16.1
+gpt-5.6-terra OpenAI directa            70.4   105.6   140.8   N30x2= 161.5
+gpt-4.1-mini Replicate                  11.6    17.4    23.2   N30x2=  24.8
