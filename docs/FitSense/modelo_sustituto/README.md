@@ -2,11 +2,16 @@
 
 **Origen:** retirada de `openai/gpt-5-mini` en Replicate, registrada como **incidente de disponibilidad del proveedor** ([01](01_INCIDENTE_RETIRADA_GPT5_MINI.md)). La reevaluación prevista de la PR #119 queda cerrada como **NO EJECUTABLE por retirada del modelo**. No es una evaluación aprobada.
 
-**Alcance y límites respetados:** solo documentación. No se cambiaron variables de staging ni de producción, ni el modelo por defecto, ni el código. **No se hizo ninguna llamada de pago** (solo `GET` gratuitos a la API de modelos de Replicate y sondas rechazadas antes de crear predicción; gasto USD 0). No se fusiona nada a `main`. PR independiente de la #119, que sigue siendo un cambio aparte de minimización de datos.
+**Alcance y límites respetados:** solo documentación. No se cambiaron variables de staging ni de producción, ni el modelo por defecto, ni el código. La auditoría inicial no hizo llamadas de pago. Después, con autorización expresa, se ejecutaron la etapa 0 (1 predicción, tope USD 1) y la etapa 1 (81 predicciones, cota USD 13,75 de un tope de 16), ambas con datos sintéticos en una base desechable. No se fusiona nada a `main`. PR independiente de la #119, que sigue siendo un cambio aparte de minimización de datos.
 
-## Recomendación
+## Recomendación definitiva (tras la etapa 1)
 
-**Sustituto principal: `openai/gpt-5.6-luna` en Replicate**, formato `direct`, `reasoning_effort=medium`, `verbosity=low`, `max_completion_tokens=16000`, **sujeto a superar la evaluación pareada** ([04](04_EVALUACION_PAREADA.md)).
+**Sustituto: `openai/gpt-5.6-luna` en Replicate, versión fijada `243bda86…`**, formato `direct`, `reasoning_effort=medium`, `verbosity=low`, `max_completion_tokens=16000`.
+
+- **Apto para migrar staging.** Cumple los cinco criterios duros y PR-1.8 es no inferior a PR-1.7 ([09](09_ETAPA1_RESULTADOS.md)).
+- **No activar la IA con participantes hasta cerrar la brecha QINS** (§ Etapa 1). Recomendado: un validador de contenido mínimo por sesión en el backend, con PR propia y corrida confirmatoria; es una decisión del equipo.
+
+Razones de la elección (de la auditoría inicial, confirmadas por las etapas 0 y 1):
 
 Razones:
 
@@ -26,6 +31,16 @@ Razones:
 
 Una predicción con O02 y PR-1.8 ([08](08_ETAPA0_RESULTADOS.md)): la cuenta puede ejecutar luna (versión `243bda86…`), *request* y *response* compatibles sin cambios, JSON válido al primer intento, plan publicado **desde la IA** (`generation_source=AI`, `model_name=gpt-5.6-luna`), oráculo 6/6 sin fallos, 20,2 s. **Ni `goal_text`, ni `health_notes`, ni otros textos libres** en el `input` real que recibió Replicate. No informa tokens: cota cargada USD 0,1226; coste real estimado ≈ 0,03–0,05.
 
+## Etapa 1 (17/12/2026): criterios duros OK, B no inferior; INCOMPLETA en 2 de 40 celdas
+
+PR-1.7 frente a PR-1.8, 10 perfiles de la cohorte O, 2 repeticiones ABBA, misma versión del modelo y oráculo v1.4 sin cambios ([09](09_ETAPA1_RESULTADOS.md)).
+
+- **Criterios duros:** A2, A5 y A10 al 100 % en ambos brazos. 0 `goal_text` y 0 `health_notes` en las 42 peticiones reales de PR-1.8, frente a 39 con `health_notes` en PR-1.7, el control. Llamada más lenta: 40,1 s.
+- **No inferioridad:** oráculo 96,7 % (B) frente a 96,3 % (A). Válidas al primer intento: 65 % frente a 67 %. Plan desde la IA: 20/20 frente a 18/18.
+- **Regresión frente a gpt-5-mini:** 10 de 38 celdas con una sesión delgada en la semana 1 (QINS: 2 ejercicios, 4–6 series), que los validadores aceptan. gpt-5-mini tenía 0. Oráculo 96,5 % frente a 99,3 %.
+- **INCOMPLETA:** el script bloqueó por su tope de llamadas la generación de O13 y O14 en R2_A. Salieron del motor de reglas, no cuentan como IA y no alteran los veredictos (sensibilidad en 09 §6.3). El script queda corregido.
+- **Coste:** cota USD 13,75 de 16. Mínimo real estimado 2,19; el real se confirma en la facturación de Replicate.
+
 ## Hallazgo operativo relevante
 
 Con la IA activa y el modelo retirado, **todos los planes salen del motor de reglas sin que ningún indicador lo muestre**: el respaldo cuenta como `COMPLETED` y el cortacircuitos solo alerta si está abierto en el instante del muestreo. Se proponen un indicador de origen IA/reglas, la alerta `IA_RESPALDO_SOSTENIDO`, una alerta inmediata ante 403/404/422 y una sonda diaria gratuita de disponibilidad del modelo ([06](06_FALLBACK_Y_SUPERVISION.md)). Hay una consulta SQL de solo lectura para comprobar staging hoy mismo.
@@ -42,11 +57,14 @@ Con la IA activa y el modelo retirado, **todos los planes salen del motor de reg
 | 06 | [Respaldo en staging y supervisión](06_FALLBACK_Y_SUPERVISION.md) | 7 |
 | 07 | [Plan de migración](07_PLAN_DE_MIGRACION.md) | Plan de migración y reversión |
 | 08 | [Etapa 0: resultados](08_ETAPA0_RESULTADOS.md) | Humo autorizado el 17/12/2026 |
-| — | [`evidencia/`](evidencia/) | Sondas, esquemas, script de evaluación (no ejecutado) y cálculo de presupuesto |
+| 09 | [Etapa 1: resultados y recomendación definitiva](09_ETAPA1_RESULTADOS.md) | Pareada autorizada el 17/12/2026 |
+| — | [`evidencia/`](evidencia/) | Sondas, esquemas, script de evaluación (corregido tras la etapa 1), cálculo de presupuesto y corridas de las etapas 0 y 1 |
 
 ## Decisiones que quedan para el equipo
 
-1. ~~Etapa 0~~ (hecha, satisfactoria). Autorizar por separado la etapa 1 (≤ USD 16 por cota del arnés; gasto real esperado ≈ 4,6–8,7).
-2. Verificar en las páginas oficiales los precios y el ciclo de vida marcados "por verificar".
-3. Decidir si se implementa la supervisión de [06](06_FALLBACK_Y_SUPERVISION.md) §4 antes de la validación con participantes (recomendado).
-4. Confirmar el valor real de `FITSENSE_AI_ENABLED` en staging y producción.
+1. ~~Etapas 0 y 1~~ (hechas). **Decidir cómo cerrar la brecha QINS** antes de participantes: validador mínimo por sesión (recomendado), refuerzo del prompt o terra. Cualquier corrida confirmatoria necesita su propia autorización de gasto.
+2. Autorizar la migración de staging a luna ([07](07_PLAN_DE_MIGRACION.md), pasos 3 y 4) y decidir la fusión de #119.
+3. Confirmar el coste real de las etapas en la facturación de Replicate.
+4. Verificar en las páginas oficiales el ciclo de vida marcado "por verificar".
+5. Decidir si se implementa la supervisión de [06](06_FALLBACK_Y_SUPERVISION.md) §4 o de #121 antes de la validación con participantes (recomendado).
+6. Confirmar el valor real de `FITSENSE_AI_ENABLED` en staging y producción.

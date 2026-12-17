@@ -1,0 +1,16 @@
+R1_A_G: [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+R1_A_G: [INFO] BUILD SUCCESS
+R1_A_P: [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+R1_A_P: [INFO] BUILD SUCCESS
+R1_B_G: [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+R1_B_G: [INFO] BUILD SUCCESS
+R1_B_P: [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+R1_B_P: [INFO] BUILD SUCCESS
+R2_A_G: [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+R2_A_G: [INFO] BUILD SUCCESS
+R2_A_P: [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+R2_A_P: [INFO] BUILD SUCCESS
+R2_B_G: [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+R2_B_G: [INFO] BUILD SUCCESS
+R2_B_P: [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+R2_B_P: [INFO] BUILD SUCCESS

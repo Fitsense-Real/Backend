@@ -12,7 +12,9 @@
 
 `ETAPA=0` en [`evidencia/correr_EVAL_PAREADA.sh`](evidencia/correr_EVAL_PAREADA.sh). Criterios en [04](04_EVALUACION_PAREADA.md). Si falla, se detiene y se informa.
 
-## Paso 2 — Etapa 1: evaluación pareada (autorización: ≤ USD 16 por cota)
+## Paso 2 — Etapa 1: evaluación pareada (autorización: ≤ USD 16 por cota) — HECHO el 17/12/2026 ([09](09_ETAPA1_RESULTADOS.md))
+
+Resultado: criterios duros OK, B no inferior, INCOMPLETA en 2 de 40 celdas sin efecto en los veredictos. Habilita los pasos 3 y 4 cuando se autoricen. **Antes del paso 5 y de activar la IA con participantes:** cerrar la brecha QINS (validador mínimo por sesión, recomendado, o refuerzo del prompt) con su propia PR y una corrida confirmatoria autorizada.
 
 Informe con la misma estructura que `migracion_gpt5_mini/04_PERFILES_Y_COMPARACION.md`, decisión según la tabla de [04](04_EVALUACION_PAREADA.md) §4, y evidencia comprimida en `evidencia/corridas/`.
 
@@ -26,7 +28,7 @@ Un PR pequeño a `generation`, independiente de #119:
 | `ReplicateProperties` | `URL_GPT5_MINI` → constante del modelo nuevo; comentarios |
 | `ConfiguracionEvaluadaTest` | Actualizar el valor fijado (hoy `gpt-5-mini`): es la prueba que obliga a que el cambio sea deliberado |
 | Pruebas con *stubs* que nombran gpt-5-mini (`ReplicateGpt5MiniDirectoTest`, `Gpt5MiniConO20IT`, `ReplicateFalso`…) | Solo si comprueban la URL por defecto; no se relaja ninguna aserción |
-| Documentación | `migracion_gpt5_mini/` se conserva tal cual (histórico). Nuevo `modelo_sustituto/08_RESULTADOS.md` |
+| Documentación | `migracion_gpt5_mini/` se conserva tal cual (histórico). Resultados en `modelo_sustituto/08_ETAPA0_RESULTADOS.md` y `09_ETAPA1_RESULTADOS.md` |
 
 Sin cambios en el formato de petición, el validador, el oráculo, el prompt ni las reglas de negocio. Regresión completa `verify -Pintegration` antes de pedir la revisión.
 

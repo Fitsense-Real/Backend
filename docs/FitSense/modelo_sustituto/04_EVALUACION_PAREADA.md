@@ -34,6 +34,8 @@ Si la etapa 0 falla, se repite con `openai/gpt-5.6-terra` solo con nueva autoriz
 
 ### Etapa 1 — comparación pareada
 
+> **EJECUTADA el 17/12/2026** ([09](09_ETAPA1_RESULTADOS.md)): criterios duros OK y B no inferior; INCOMPLETA en 2 de 40 celdas por el tope de llamadas del script; cota 13,75 de 16. Criterios y oráculo aplicados sin cambios.
+
 Cuatro ejecuciones (A1, B1, B2, A2) de los 10 perfiles. Tope global recomendado: **USD 16 por cota del arnés**. La etapa 0 confirmó que luna no informa tokens; la cota con los bytes reales de estos perfiles es 14,05, más un margen para reintentos. Gasto real esperado: ≈ USD 4,6–8,7.
 
 ## 2. Métricas registradas (por brazo y repetición)

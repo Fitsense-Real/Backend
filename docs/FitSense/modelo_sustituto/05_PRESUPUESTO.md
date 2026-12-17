@@ -29,7 +29,7 @@
 | Etapa | Tope del arnés | Gasto real esperado |
 |---|---|---|
 | 0 — humo (O02, PR-1.8) | USD 1,00 | **Hecha:** cota 0,1226; real estimado ≈ 0,03–0,05 |
-| 1 — pareada (10 perfiles × PR-1.7/PR-1.8 × 2, ABBA) | **USD 16** (14,05 + margen de reintentos) | ≈ 4,6 (tokens de los 10 perfiles) – 5,8 (media global) – 8,7 (salida ×2) |
+| 1 — pareada (10 perfiles × PR-1.7/PR-1.8 × 2, ABBA) | **USD 16** (14,05 + margen de reintentos) | **Hecha:** 81 predicciones, cota 13,754 (3,29 / 3,17 / 3,96 / 3,34); mínimo real 2,19; real estimado ≈ 4,6–8,7, por confirmar en la facturación ([09](09_ETAPA1_RESULTADOS.md) §2) |
 
 Compuertas del script ([`evidencia/correr_EVAL_PAREADA.sh`](evidencia/correr_EVAL_PAREADA.sh)): grupo G (8 perfiles) 3,20 y grupo P (O19, O20) 0,75 por ejecución.
 
