@@ -38,6 +38,7 @@ PR-1.7 frente a PR-1.8, 10 perfiles de la cohorte O, 2 repeticiones ABBA, misma 
 - **Criterios duros:** A2, A5 y A10 al 100 % en ambos brazos. 0 `goal_text` y 0 `health_notes` en las 42 peticiones reales de PR-1.8, frente a 39 con `health_notes` en PR-1.7, el control. Llamada más lenta: 40,1 s.
 - **No inferioridad:** oráculo 96,7 % (B) frente a 96,3 % (A). Válidas al primer intento: 65 % frente a 67 %. Plan desde la IA: 20/20 frente a 18/18.
 - **Regresión frente a gpt-5-mini:** 10 de 38 celdas con una sesión delgada en la semana 1 (QINS: 2 ejercicios, 4–6 series), que los validadores aceptan. gpt-5-mini tenía 0. Oráculo 96,5 % frente a 99,3 %.
+- **Causa de QINS auditada ([10](10_AUDITORIA_QINS.md)):** no hay error de cálculo. El backend clasifica esas sesiones como `INSUFICIENTE` (`CalidadDosis`), coincidiendo con el oráculo en 197/197 sesiones, pero no las rechaza. Desde que PLAN-REV-2.0 desactivó V20, la vía de la IA no tiene piso de contenido. Reactivar V20 no es la solución: rechazaría 47 de 60 sesiones de gpt-5-mini.
 - **INCOMPLETA:** el script bloqueó por su tope de llamadas la generación de O13 y O14 en R2_A. Salieron del motor de reglas, no cuentan como IA y no alteran los veredictos (sensibilidad en 09 §6.3). El script queda corregido.
 - **Coste:** cota USD 13,75 de 16. Mínimo real estimado 2,19; el real se confirma en la facturación de Replicate.
 
@@ -58,11 +59,12 @@ Con la IA activa y el modelo retirado, **todos los planes salen del motor de reg
 | 07 | [Plan de migración](07_PLAN_DE_MIGRACION.md) | Plan de migración y reversión |
 | 08 | [Etapa 0: resultados](08_ETAPA0_RESULTADOS.md) | Humo autorizado el 17/12/2026 |
 | 09 | [Etapa 1: resultados y recomendación definitiva](09_ETAPA1_RESULTADOS.md) | Pareada autorizada el 17/12/2026 |
+| 10 | [Auditoría de los casos A1/QINS](10_AUDITORIA_QINS.md) | Causa de las sesiones delgadas, antes de cualquier regla nueva |
 | — | [`evidencia/`](evidencia/) | Sondas, esquemas, script de evaluación (corregido tras la etapa 1), cálculo de presupuesto y corridas de las etapas 0 y 1 |
 
 ## Decisiones que quedan para el equipo
 
-1. ~~Etapas 0 y 1~~ (hechas). **Decidir cómo cerrar la brecha QINS** antes de participantes: validador mínimo por sesión (recomendado), refuerzo del prompt o terra. Cualquier corrida confirmatoria necesita su propia autorización de gasto.
+1. ~~Etapas 0 y 1~~ (hechas). **Decidir cómo cerrar la brecha QINS** antes de participantes, a la vista de [10](10_AUDITORIA_QINS.md): hacer que el rechazo use la clasificación `CalidadDosis` existente, comunicar el piso en el prompt de REV2 o evaluar terra. Las cifras de QINS están pendientes de validación profesional. Cualquier corrida confirmatoria necesita su propia autorización de gasto.
 2. Autorizar la migración de staging a luna ([07](07_PLAN_DE_MIGRACION.md), pasos 3 y 4) y decidir la fusión de #119.
 3. Confirmar el coste real de las etapas en la facturación de Replicate.
 4. Verificar en las páginas oficiales el ciclo de vida marcado "por verificar".

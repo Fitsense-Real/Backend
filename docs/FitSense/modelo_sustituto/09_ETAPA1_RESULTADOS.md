@@ -163,7 +163,8 @@ En ese caso, A tendría 14/20 válidas al primer intento (70 %) y 142/147 en el 
 | Latencia mediana por llamada: generación / adaptación | 81,1 s / 29,1 s | 24–26 s / 8–9 s | 23 s / 7–10 s |
 | Coste por llamada (orden de magnitud) | 1× | ≈ 3,4× | ≈ 3,4× |
 
-**Regresión de calidad de luna en A1.** En 10 de 38 celdas con IA (26 %), luna publica al menos una sesión «delgada» de la semana 1 (QINS): 2 ejercicios y 4–6 series en total, en sesiones de 45–60 minutos.
+**Regresión de calidad de luna en A1.** En 10 de 38 celdas con IA (26 %), luna publica al menos una sesión «delgada» de la semana 1 (QINS): 2 ejercicios y 4–6 series en total. Duran unos 11,6–17,8 minutos estimados, aunque los perfiles pidieron 40–60 minutos. En las 10 celdas hay 17 sesiones así.
+- **Causa auditada en [10](10_AUDITORIA_QINS.md):** no es un error de cálculo. Es un piso de contenido que en PLAN-REV-2.0 el backend solo clasifica (`CalidadDosis`) y el oráculo rechaza. La vía de la IA no tiene ningún piso desde que REV2 desactivó V20.
 - Los validadores del backend la aceptan porque no exigen un contenido mínimo por sesión.
 - El oráculo la marca FALLO con el mismo criterio que con gpt-5-mini, sin cambios.
 - No hay riesgo de seguridad (A10 100 %). Es un problema de suficiencia del entrenamiento: un participante recibiría sesiones con poco volumen.
@@ -192,6 +193,7 @@ Según la tabla de [04](04_EVALUACION_PAREADA.md) §4, el resultado entra en la 
    - Es más rápido que gpt-5-mini y mantiene D7 (mismo intermediario y mismo fabricante).
    - **Apto para migrar staging** ([07](07_PLAN_DE_MIGRACION.md), pasos 3 y 4) cuando se autorice.
 2. **No activar la IA con participantes reales hasta cerrar la brecha QINS.** Es una regresión medida frente a gpt-5-mini y un participante la notaría. Hace falta una decisión del equipo, porque toca una regla de negocio. Opciones, de más a menos recomendada:
+   - *(Precisión de [10](10_AUDITORIA_QINS.md): el umbral ya existe en el backend como clasificación `CalidadDosis`; falta decidir si rechaza. No se implementa nada hasta esa decisión y hasta validar profesionalmente las cifras.)*
    - **a) Validador mínimo de contenido por sesión en el backend** (p. ej., ≥ 3 ejercicios y ≥ 6 series por sesión, alineado con el criterio REV2 del oráculo).
      - Con él, el backend rechaza la propuesta delgada y el reintento existente pide otra. Si se agotan los intentos, actúa el respaldo de reglas.
      - Coste: con la tasa de QINS observada (≈ 1 de cada 4 planes), ≈ 15–20 % más de llamadas de generación.
