@@ -131,7 +131,37 @@ Canales estructurados que existen:
   y **no se pueden atribuir sin más a `PR-1.8` / `FIX-IN-1.1`**. Por eso `ConfiguracionEvaluadaTest`/`IT` lo dicen
   explícitamente.
 
-## 7. Reevaluación acotada (pendiente de autorización; no ejecutada)
+## 7. Reevaluación acotada: NO EJECUTABLE por retirada del modelo
+
+> **Estado (17/12/2026): NO EJECUTABLE. No es una evaluación aprobada.**
+>
+> **Autorización:** la reevaluación se autorizó el 16/12/2026 con estas condiciones:
+> - tope de USD 2;
+> - 10 perfiles × 2 en generación y 6 escenarios × 2 en adaptación;
+> - mismos criterios, validadores y oráculo que la evidencia histórica de `PR-1.7`.
+>
+> **Por qué no se ejecutó.** Antes de la primera llamada de la evaluación, Replicate respondió con estas sondas:
+> - `GET /v1/models/openai/gpt-5-mini` → **404**;
+> - `POST /v1/models/openai/gpt-5-mini/predictions`, con un prompt mínimo → **403** «You do not have permission to run model 'openai/gpt-5-mini'»;
+> - `openai/gpt-5-structured` con `model=gpt-5-mini` → **422** «This model has been deprecated and is no longer available… No replacement is selected automatically».
+>
+> **Gasto:** USD 0. Ninguna sonda creó una predicción.
+>
+> La cuenta es la misma que hizo las corridas G5M del 23/11/2026: lee sus predicciones. Las últimas predicciones `succeeded` de gpt-5-mini son del 10/12/2026.
+>
+> **Clasificación:** incidente de disponibilidad del proveedor. El incidente, las sondas y la selección de un modelo sustituto están en una PR independiente (`docs/FitSense/modelo_sustituto/`). **Esta PR no cambia de modelo.**
+>
+> **Evidencia de M1/M3 que sigue en pie:** es determinista (§5):
+> - prompts idénticos salvo las dos claves;
+> - centinelas;
+> - huella del motor de reglas sin cambios;
+> - regresión completa.
+>
+> **Lo que queda sin medir:** el efecto de M1 sobre la calidad de la IA. Se medirá con la evaluación pareada `PR-1.7` frente a `PR-1.8` sobre el modelo sustituto que se elija.
+>
+> **Evidencia histórica:** se conserva íntegra (GRA-R1/R2, CONF-IA, G5M), sin cambios.
+
+Plan original (conservado como referencia):
 
 - **Entradas:** sintéticas (`@pruebas.invalid`), las mismas del arnés K20 / campaña MVP.
 - **Muestra:**
