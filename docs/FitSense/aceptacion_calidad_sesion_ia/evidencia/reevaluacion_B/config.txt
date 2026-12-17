@@ -1,0 +1,1 @@
+A=7a4f4bcaedeeea044bdb7fb258af5092cd493651 B=7435e82ef70a3ddf4e0950bc70a61c631950f977 modelo=openai/gpt-5.6-luna V28=ENFORCE simulacro=0

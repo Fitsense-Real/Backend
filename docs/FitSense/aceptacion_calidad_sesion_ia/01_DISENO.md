@@ -28,7 +28,7 @@ Actúa **solo** en el paso de aceptación de la propuesta de la IA, dentro de `P
 2. llama al validador como siempre;
 3. en `ENFORCE`, junta los motivos del validador y los de V28 en una sola excepción. Así el reintento recibe todos a la vez;
 4. en `OBSERVE`, no rechaza: deja `CALIDAD_SESION_IA … modo=OBSERVE insuficientes=N (no rechaza)` en WARN;
-5. si la evaluación de V28 fallara por un error propio, se registra y decide el validador. Un defecto del criterio nuevo no puede cambiar el destino de una propuesta.
+5. **fallo cerrado** (verificación previa del 17/12/2026, [05](05_VERIFICACION_PREVIA.md)): si V28 no puede verificar la propuesta (error interno del criterio, borrador sin datos o mal formado, clasificación incompleta), en `ENFORCE` la propuesta **se rechaza** con el motivo `V28: no se pudo comprobar la calidad técnica…` y sigue el reintento de siempre. Si nunca se puede verificar, publica el motor de reglas. Un error interno no puede aceptar en silencio una sesión insuficiente. En `OBSERVE` solo se registra (`no_verificable=…`); el error interno, además, en ERROR.
 
 No actúa en:
 
@@ -43,9 +43,9 @@ Un rechazo de V28 es un `InvalidPlanDraftException`: **no cuenta para el cortaci
 
 | Excepción autorizada | Mecanismo | Registro |
 |---|---|---|
-| Políticas de reducción durante la adaptación | No aplica si el contexto trae una orden de reducción: volumen objetivo (`isActive`), adaptación localizada (`adapta`), minutos o días forzados, o cualquier tipo de ajuste distinto de `NONE` (`REDUCE_VOLUME`, `REDUCE_DURATION`, `REDUCE_DAYS`, `LOWER_DIFFICULTY`, `LOWER_LOAD`). Mismo criterio que V20 ya seguía con orden de volumen: manda la reducción. | `noAplica=ORDEN_DE_REDUCCION` |
-| Seguridad, dolor y restricciones físicas | **Excepción de disponibilidad por sesión**: si el conjunto elegible ofrece al enfoque de la sesión menos de 3 ejercicios de trabajo, la sesión se acepta aunque sea `INSUFICIENTE`. Ese conjunto ya viene filtrado por las exclusiones de seguridad (impacto, suelo, carga axial, rodillas, colgarse, por encima de la cabeza, inversión, suspensión), la memoria de dolor, los bloqueos, la edad y el material. Si no llega a 3, ninguna propuesta puede cumplir el mínimo sin saltarse una restricción. El cardio cuenta en cualquier enfoque, como en `CalidadDosis` (ningún validador lo ata a la zona). | INFO `CALIDAD_SESION_IA … exentas=[… (DISPONIBILIDAD)]` |
-| Propuesta mal formada | No se evalúa: la rechaza el validador con su motivo de siempre. | `noAplica=BORRADOR_MALFORMADO` |
+| Políticas de reducción durante la adaptación | No aplica si el contexto trae una orden de reducción: volumen objetivo **a la baja** (`isActive` con porcentaje negativo), adaptación localizada (`adapta`), minutos o días forzados, o cualquier tipo de ajuste distinto de `NONE` (`REDUCE_VOLUME`, `REDUCE_DURATION`, `REDUCE_DAYS`, `LOWER_DIFFICULTY`, `LOWER_LOAD`). Mismo criterio que V20 ya seguía con orden de volumen: manda la reducción. | `noAplica=ORDEN_DE_REDUCCION` |
+| Seguridad, dolor y restricciones físicas | **Excepción de disponibilidad por sesión**: si el conjunto elegible ofrece al enfoque de la sesión menos de 3 ejercicios de trabajo, la sesión se acepta aunque sea `INSUFICIENTE`. Ese conjunto ya viene filtrado por las exclusiones de seguridad (impacto, suelo, carga axial, rodillas, colgarse, por encima de la cabeza, inversión, suspensión), la memoria de dolor, los bloqueos, la edad y el material. Si no llega a 3 **y la sesión ya usa todos ellos**, ninguna propuesta puede cumplir el mínimo sin saltarse una restricción o inflar series. Si queda alguno elegible sin usar, no hay exención: se pide añadirlo. El cardio cuenta en cualquier enfoque, como en `CalidadDosis` (ningún validador lo ata a la zona). | INFO `CALIDAD_SESION_IA … exentas=[… (DISPONIBILIDAD)]` |
+| ~~Propuesta mal formada~~ | **No es una excepción** (corregido en la verificación previa): lo que no se puede evaluar se devuelve como `noEvaluable` y `ENFORCE` lo rechaza (fallo cerrado, §2.5). | WARN `no_verificable=BORRADOR_MALFORMADO (rechaza)` |
 
 No se añadió ninguna excepción «por criterio de la IA»: la IA no puede justificar una sesión corta por su cuenta. Las excepciones salen del contexto que el backend ya calculó.
 
