@@ -126,6 +126,10 @@ public class PlanGenerationPipeline {
                 AceptacionCalidadSesionIA.Modo.parse(calidadSesionIA));
         log.info("Aceptacion de propuestas de la IA: criterio de calidad de sesion (V28, CalidadDosis) en modo {}",
                 this.calidadSesionIA);
+        if (calidadSesionIA != null && !calidadSesionIA.isBlank()
+                && !calidadSesionIA.trim().equalsIgnoreCase(this.calidadSesionIA.name()))
+            log.warn("fitsense.ai.acceptance.session-quality tiene un valor no reconocido; se aplica OFF."
+                    + " Valores validos: OFF, OBSERVE, ENFORCE");
         log.info("Generacion con IA: presupuesto total {}, comprobacion previa de factibilidad {}",
                 presupuesto == null ? "desactivado (solo los limites por llamada)"
                         : presupuesto.toSeconds() + " s, sin empezar un intento con menos de "
@@ -374,27 +378,43 @@ public class PlanGenerationPipeline {
      * La validacion de siempre y, en la propuesta de la IA, el criterio V28. Con ENFORCE sus motivos se SUMAN a los
      * del validador en una sola {@link InvalidPlanDraftException}, para que el reintento los corrija todos a la vez
      * con el mecanismo existente (propuesta anterior y motivos acumulados). Con OBSERVE solo se registra.
+     * <p>
+     * FALLO CERRADO EN ENFORCE: si el criterio lanza o la propuesta no se puede evaluar
+     * ({@link AceptacionCalidadSesionIA.Evaluacion#noEvaluable()}), la propuesta se rechaza con
+     * {@link AceptacionCalidadSesionIA#MOTIVO_NO_VERIFICABLE}. Un error interno nunca acepta en silencio una sesion
+     * insuficiente: en el peor caso se agotan los intentos y publica el motor de reglas, que no la produce.
      */
     private void validarPropuestaIA(PlanDraft draft, PlanGenerationContext context, int durationToRepsDivisor,
                                     int attempt) {
-        AceptacionCalidadSesionIA.Evaluacion calidad = null;
+        var motivos = List.<String>of();
         if (calidadSesionIA != AceptacionCalidadSesionIA.Modo.OFF) {
+            AceptacionCalidadSesionIA.Evaluacion calidad = null;
+            String noVerificada;
             try {
                 calidad = AceptacionCalidadSesionIA.evaluar(draft, context, ESTIMADOR);
+                noVerificada = calidad.noEvaluable();
             } catch (RuntimeException e) {
-                // Un fallo del criterio nuevo no puede cambiar el destino de la propuesta: decide el validador.
-                log.warn("CALIDAD_SESION_IA user={} intento={} no evaluada: {}", context.userId(), attempt,
-                        e.toString());
+                noVerificada = "ERROR_INTERNO " + e.getClass().getSimpleName();
+                log.error("CALIDAD_SESION_IA user={} semana={} intento={} modo={} error interno del criterio: {}",
+                        context.userId(), context.weekNumber(), attempt, calidadSesionIA, e.toString());
             }
-        }
-        if (calidad != null && !calidad.exentas().isEmpty())
-            log.info("CALIDAD_SESION_IA user={} semana={} intento={} modo={} exentas={}", context.userId(),
-                    context.weekNumber(), attempt, calidadSesionIA, calidad.exentas());
-        var motivos = calidad == null ? List.<String>of() : calidad.problemas();
-        if (!motivos.isEmpty() && calidadSesionIA == AceptacionCalidadSesionIA.Modo.OBSERVE) {
-            log.warn("CALIDAD_SESION_IA user={} semana={} intento={} modo=OBSERVE insuficientes={} (no rechaza)",
-                    context.userId(), context.weekNumber(), attempt, motivos.size());
-            motivos = List.of();
+            if (calidad != null && !calidad.exentas().isEmpty())
+                log.info("CALIDAD_SESION_IA user={} semana={} intento={} modo={} exentas={}", context.userId(),
+                        context.weekNumber(), attempt, calidadSesionIA, calidad.exentas());
+            if (noVerificada != null) {
+                log.warn("CALIDAD_SESION_IA user={} semana={} intento={} modo={} no_verificable={} ({})",
+                        context.userId(), context.weekNumber(), attempt, calidadSesionIA, noVerificada,
+                        calidadSesionIA == AceptacionCalidadSesionIA.Modo.ENFORCE ? "rechaza" : "no rechaza");
+                motivos = List.of(AceptacionCalidadSesionIA.MOTIVO_NO_VERIFICABLE);
+            } else if (calidad.rechaza()) {
+                motivos = calidad.problemas();
+            }
+            if (!motivos.isEmpty() && calidadSesionIA == AceptacionCalidadSesionIA.Modo.OBSERVE) {
+                if (noVerificada == null)
+                    log.warn("CALIDAD_SESION_IA user={} semana={} intento={} modo=OBSERVE insuficientes={}"
+                            + " (no rechaza)", context.userId(), context.weekNumber(), attempt, motivos.size());
+                motivos = List.of();
+            }
         }
         try {
             validator.validate(draft, context, durationToRepsDivisor);

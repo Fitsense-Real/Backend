@@ -180,6 +180,96 @@ class PlanGenerationPipelineCalidadSesionIATest {
                 && m.contains("DISPONIBILIDAD")));
     }
 
+    // ------------------------------------------------------- fallo cerrado (ENFORCE)
+
+    /** Una propuesta sobre la que el criterio falla por dentro (simulado: leer sus sesiones lanza). */
+    private static PlanDraft queHaceFallarElCriterio() {
+        var d = spy(insuficiente());
+        doThrow(new IllegalStateException("fallo interno simulado")).when(d).workouts();
+        return d;
+    }
+
+    @Test
+    @DisplayName("ENFORCE: un error interno de V28 RECHAZA (no acepta en silencio) y el reintento corrige")
+    void enforceErrorInternoRechaza() {
+        respondeIA(queHaceFallarElCriterio(), completo(GenerationSource.AI));
+
+        var r = pipeline(Modo.ENFORCE).run(contexto(), 30);
+
+        assertEquals(GenerationSource.AI, r.draft().source());
+        assertEquals(2, r.attempts(), "la propuesta no verificada no se publico");
+        assertTrue(feedbacks(2).get(1).rejectionProblems().contains(AceptacionCalidadSesionIA.MOTIVO_NO_VERIFICABLE));
+        assertTrue(mensajes(Level.ERROR).stream().anyMatch(m -> m.startsWith("CALIDAD_SESION_IA")
+                && m.contains("error interno")));
+        assertEquals(0, breaker.fallosSeguidos(), "no es una caida del proveedor");
+    }
+
+    @Test
+    @DisplayName("ENFORCE: si V28 falla en todos los intentos, publica el motor de reglas, nunca la propuesta")
+    void enforceErrorInternoPersistenteVaAReglas() {
+        respondeIA(queHaceFallarElCriterio(), queHaceFallarElCriterio(), queHaceFallarElCriterio());
+
+        var r = pipeline(Modo.ENFORCE).run(contexto(), 30);
+
+        assertEquals(GenerationSource.RULE_ENGINE, r.draft().source());
+        verify(ia, times(3)).requestOutput(any(), any(), anyInt());
+        verify(reglas).generate(any(), anyList());
+    }
+
+    @Test
+    @DisplayName("ENFORCE: una propuesta no evaluable se rechaza aunque el validador la deje pasar")
+    void enforceNoEvaluableRechaza() {
+        var conHueco = new ArrayList<PlanDraft.DraftExercise>(List.of(fuerza(1L), fuerza(2L)));
+        conHueco.add(null);
+        var rota = new PlanDraft(GenerationSource.AI, "modelo", "plan de prueba", null, "prueba",
+                List.of(new PlanDraft.DraftWorkout(LUNES, WorkoutFocus.PUSH, "PUSH - Sesion 1", 45, conHueco)));
+        respondeIA(rota, completo(GenerationSource.AI));
+
+        var r = pipeline(Modo.ENFORCE).run(contexto(), 30);
+
+        assertEquals(2, r.attempts());
+        assertTrue(feedbacks(2).get(1).rejectionProblems().contains(AceptacionCalidadSesionIA.MOTIVO_NO_VERIFICABLE));
+        assertTrue(mensajes(Level.WARN).stream().anyMatch(m -> m.contains("no_verificable=BORRADOR_MALFORMADO")
+                && m.contains("(rechaza)")));
+    }
+
+    @Test
+    @DisplayName("ENFORCE: con < 3 elegibles pero uno sin usar, NO hay exencion: se pide anadirlo")
+    void enforceDisponibilidadParcialNoExime() {
+        respondeIA(plan(GenerationSource.AI, fuerza(1L)), completoDe2());
+        var r = pipeline(Modo.ENFORCE).run(contexto(PlanAdjustment.none(),
+                List.of(ej(1L, "HORIZONTAL_PUSH"), ej(2L, "HORIZONTAL_PUSH"))), 30);
+        assertEquals(2, r.attempts());
+        assertTrue(feedbacks(2).get(1).rejectionProblems().stream().anyMatch(p -> p.startsWith("V28: ")));
+    }
+
+    private static PlanDraft completoDe2() {
+        return plan(GenerationSource.AI, fuerza(1L), fuerza(2L));
+    }
+
+    @Test
+    @DisplayName("OBSERVE: un error interno solo se registra (no rechaza), como todo en OBSERVE")
+    void observeErrorInternoNoRechaza() {
+        var conHueco = new ArrayList<PlanDraft.DraftExercise>(List.of(fuerza(1L), fuerza(2L)));
+        conHueco.add(null);
+        var rota = new PlanDraft(GenerationSource.AI, "modelo", "plan de prueba", null, "prueba",
+                List.of(new PlanDraft.DraftWorkout(LUNES, WorkoutFocus.PUSH, "PUSH - Sesion 1", 45, conHueco)));
+        respondeIA(rota);
+        var r = pipeline(Modo.OBSERVE).run(contexto(), 30);
+        assertEquals(1, r.attempts());
+        assertTrue(mensajes(Level.WARN).stream().anyMatch(m -> m.contains("no_verificable=BORRADOR_MALFORMADO")
+                && m.contains("(no rechaza)")));
+    }
+
+    @Test
+    @DisplayName("un valor de modo mal escrito es OFF y se avisa con un WARN al arrancar")
+    void modoMalEscritoAvisa() {
+        var p = new PlanGenerationPipeline(ia, reglas, validador, normalizador, 0, 40, false, "ENFORCED");
+        assertTrue(mensajes(Level.WARN).stream().anyMatch(m -> m.contains("valor no reconocido")));
+        respondeIA(insuficiente());
+        assertEquals(1, p.run(contexto(), 30).attempts());
+    }
+
     // ------------------------------------------------------------- OBSERVE y OFF
 
     @Test

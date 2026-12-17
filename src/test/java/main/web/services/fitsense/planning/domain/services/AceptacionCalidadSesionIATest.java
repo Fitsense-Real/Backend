@@ -198,11 +198,49 @@ class AceptacionCalidadSesionIATest {
     }
 
     @Test
-    @DisplayName("un borrador mal formado no se evalua: lo rechaza el validador con su motivo")
-    void malFormadoNoAplica() {
+    @DisplayName("lo que no se puede evaluar NO es una excepcion: noEvaluable (ENFORCE rechaza), nunca noAplica")
+    void malFormadoNoEsExcepcion() {
         var rota = new PlanDraft.DraftWorkout(LUNES, WorkoutFocus.PUSH, "rota", 45, null);
-        assertEquals("BORRADOR_MALFORMADO", evaluar(plan(rota), rev2(CATALOGO)).noAplica());
-        assertEquals("SIN_DATOS", AceptacionCalidadSesionIA.evaluar(null, rev2(CATALOGO), ESTIMADOR).noAplica());
+        var e = evaluar(plan(rota), rev2(CATALOGO));
+        assertEquals("BORRADOR_MALFORMADO", e.noEvaluable());
+        assertNull(e.noAplica());
+
+        var conHueco = sesion(0, WorkoutFocus.PUSH, fuerza(1, 2), fuerza(2, 2));
+        conHueco.exercises().add(null);
+        assertEquals("BORRADOR_MALFORMADO", evaluar(plan(conHueco), rev2(CATALOGO)).noEvaluable());
+
+        var sesiones = new ArrayList<PlanDraft.DraftWorkout>();
+        sesiones.add(sesion(0, WorkoutFocus.PUSH, fuerza(1, 2), fuerza(2, 2)));
+        sesiones.add(null);
+        var conSesionNula = new PlanDraft(GenerationSource.AI, "modelo", "plan", null, "prueba", sesiones);
+        assertEquals("BORRADOR_MALFORMADO", evaluar(conSesionNula, rev2(CATALOGO)).noEvaluable(),
+                "una sesion nula no puede ocultar la insuficiente que la acompana");
+
+        var sinDatos = AceptacionCalidadSesionIA.evaluar(null, rev2(CATALOGO), ESTIMADOR);
+        assertEquals("SIN_DATOS", sinDatos.noEvaluable());
+        assertNull(sinDatos.noAplica());
+    }
+
+    @Test
+    @DisplayName("una semana de progresion (NONE, sin minutos ni dias forzados) SE evalua: no es una reduccion")
+    void progresionSeEvalua() {
+        var d = plan(sesion(0, WorkoutFocus.PUSH, fuerza(1, 2), fuerza(2, 2)));
+        var progresion = new PlanAdjustment(List.of(AdjustmentType.NONE), null, null, null,
+                10.0, 5.0, null, null, null, "progresion", null, null, List.of());
+        var e = evaluar(d, ctx(PlanningPolicy.REV2, progresion, CATALOGO));
+        assertNull(e.noAplica());
+        assertTrue(e.rechaza());
+
+        var volumenAlAlza = new PlanAdjustment(List.of(AdjustmentType.NONE), 50, 45, 55,
+                10.0, 0.0, null, null, null, null, null, null, List.of());
+        var e2 = evaluar(d, ctx(PlanningPolicy.REV2, volumenAlAlza, CATALOGO));
+        assertNull(e2.noAplica(), "un volumen objetivo al alza no es una reduccion");
+        assertTrue(e2.rechaza());
+
+        var soloDificultad = new PlanAdjustment(List.of(AdjustmentType.NONE), null, null, null,
+                0.0, 0.0, 3, null, null, null, null, null, List.of());
+        assertTrue(evaluar(d, ctx(PlanningPolicy.REV2, soloDificultad, CATALOGO)).rechaza(),
+                "un techo de dificultad sin orden de reduccion no exime");
     }
 
     // ------------------------------------------------- excepcion de disponibilidad
@@ -218,6 +256,19 @@ class AceptacionCalidadSesionIATest {
         assertEquals(1, e.exentas().size());
         assertTrue(e.exentas().get(0).contains("DISPONIBILIDAD"));
         assertEquals(2, CalidadDosis.trabajoElegible(rev2(elegibles), WorkoutFocus.PUSH));
+    }
+
+    @Test
+    @DisplayName("con < 3 elegibles pero alguno SIN USAR no esta exenta: puede anadirlo sin inflar series")
+    void disponibilidadSinUsarTodoNoExime() {
+        var elegibles = List.of(empuje(1), empuje(2), movilidad(10));
+        var e = evaluar(plan(sesion(0, WorkoutFocus.PUSH, fuerza(1, 3), movilidad10())), rev2(elegibles));
+        assertTrue(e.rechaza(), "queda el ejercicio 2 elegible y sin usar");
+        assertTrue(e.exentas().isEmpty());
+    }
+
+    private static PlanDraft.DraftExercise movilidad10() {
+        return tiempo(10, 1);
     }
 
     @Test

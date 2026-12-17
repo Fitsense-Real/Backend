@@ -35,10 +35,15 @@ import java.util.Objects;
  *       ({@code adapta}), minutos o dias forzados, o un tipo de ajuste distinto de NONE. Mismo motivo que V20 no se
  *       aplica con orden de volumen: el volumen manda.</li>
  *   <li>Por sesion, EXCEPCION DE DISPONIBILIDAD: si el conjunto elegible ofrece al enfoque de la sesion menos de
- *       {@link CalidadDosis#MIN_EJERCICIOS} ejercicios de trabajo. Ese conjunto ya excluye lo bloqueado, lo prohibido por
- *       seguridad, edad o restricciones declaradas, lo que dolio y lo que el material no permite: la sesion no puede
- *       cumplir el minimo sin saltarse una restriccion, asi que se acepta y se registra.</li>
+ *       {@link CalidadDosis#MIN_EJERCICIOS} ejercicios de trabajo Y la sesion ya usa todos ellos. Ese conjunto ya
+ *       excluye lo bloqueado, lo prohibido por seguridad, edad o restricciones declaradas, lo que dolio y lo que el
+ *       material no permite: la sesion no puede cumplir el minimo sin saltarse una restriccion o inflar series, asi
+ *       que se acepta y se registra. Si queda algun ejercicio de trabajo elegible sin usar, NO esta exenta.</li>
  * </ul>
+ * FALLO CERRADO (verificacion del 17/12/2026): lo que impide evaluar (sin datos, borrador mal formado, clasificacion
+ * incompleta) NO es una excepcion: se devuelve como {@link Evaluacion#noEvaluable()} y, en ENFORCE, el pipeline rechaza
+ * la propuesta igual que si fuera insuficiente (y lo mismo si este criterio lanza). Asi un error interno no puede
+ * dejar pasar en silencio una sesion insuficiente: en el peor caso publica el motor de reglas.
  * NO AUMENTA EL VOLUMEN ARTIFICIALMENTE: el minimo de ejercicios no se alcanza subiendo series, y el mensaje pide
  * anadir un ejercicio de trabajo del enfoque con la dosis de su clase, sin subir series ni repeticiones de los que ya
  * tiene ni alargar descansos. Los techos existentes (V4, V19, V24, V26) siguen rechazando cualquier exceso.
@@ -69,13 +74,26 @@ public final class AceptacionCalidadSesionIA {
     }
 
     /**
-     * @param problemas un motivo {@value #CODIGO} por sesion insuficiente no exenta
-     * @param exentas   sesiones insuficientes aceptadas por la excepcion de disponibilidad (para el registro)
-     * @param noAplica  por que no se evaluo (null si se evaluo)
+     * Motivo con el que ENFORCE rechaza una propuesta que no se pudo verificar (fallo cerrado). Se dirige a la IA:
+     * lo unico que ella puede corregir es entregar la semana completa y bien formada.
      */
-    public record Evaluacion(List<String> problemas, List<String> exentas, String noAplica) {
+    public static final String MOTIVO_NO_VERIFICABLE = CODIGO + ": no se pudo comprobar la calidad tecnica de las"
+            + " sesiones de esta propuesta. Devuelve la semana completa: cada sesion con su lista de ejercicios, sin"
+            + " entradas vacias y solo con ejercicios de available_exercises.";
+
+    /**
+     * @param problemas   un motivo {@value #CODIGO} por sesion insuficiente no exenta
+     * @param exentas     sesiones insuficientes aceptadas por la excepcion de disponibilidad (para el registro)
+     * @param noAplica    excepcion JUSTIFICADA por la que no se evalua (null si se evaluo o si no se pudo evaluar)
+     * @param noEvaluable por que NO SE PUDO evaluar (null si se pudo): no es una excepcion; ENFORCE rechaza
+     */
+    public record Evaluacion(List<String> problemas, List<String> exentas, String noAplica, String noEvaluable) {
         static Evaluacion noAplica(String motivo) {
-            return new Evaluacion(List.of(), List.of(), motivo);
+            return new Evaluacion(List.of(), List.of(), motivo, null);
+        }
+
+        static Evaluacion noEvaluable(String motivo) {
+            return new Evaluacion(List.of(), List.of(), null, motivo);
         }
 
         public boolean rechaza() {
@@ -88,20 +106,27 @@ public final class AceptacionCalidadSesionIA {
 
     public static Evaluacion evaluar(PlanDraft draft, PlanGenerationContext ctx, SessionDurationEstimator estimador) {
         if (draft == null || draft.workouts() == null || ctx == null || ctx.profile() == null
-                || ctx.availableExercises() == null) return Evaluacion.noAplica("SIN_DATOS");
+                || ctx.availableExercises() == null) return Evaluacion.noEvaluable("SIN_DATOS");
+        // Excepciones justificadas. La politica nunca es null en un contexto real (el constructor pone HISTORICA).
         if (ctx.policy() == null || ctx.policy().pisoV20()) return Evaluacion.noAplica("POLITICA_CON_PISO_V20");
+        // Solo hay tipos de reduccion: la progresion es NONE, y entonces el volumen objetivo y los minutos o dias
+        // forzados no viajan (WeeklyCycleService.toAdjustment, AdjustmentDecisionTable). Una semana de progresion SE
+        // evalua, y un volumen objetivo solo exime si es una reduccion.
         var ajuste = ctx.adjustment();
-        if (ajuste != null && (ajuste.isActive() || ajuste.adapta() || ajuste.forcedSessionMinutes() != null
+        if (ajuste != null && ((ajuste.isActive() && ajuste.targetVolumeChangePct() < 0) || ajuste.adapta() || ajuste.forcedSessionMinutes() != null
                 || ajuste.forcedDaysPerWeek() != null
                 || (ajuste.types() != null && ajuste.types().stream().anyMatch(t -> t != AdjustmentType.NONE))))
             return Evaluacion.noAplica("ORDEN_DE_REDUCCION");
 
-        var sesiones = draft.workouts().stream().filter(Objects::nonNull).toList();
-        // Un borrador mal formado lo rechaza el validador con su motivo de siempre: aqui no se evalua.
-        if (sesiones.stream().anyMatch(w -> w.exercises() == null || w.exercises().stream().anyMatch(Objects::isNull)))
-            return Evaluacion.noAplica("BORRADOR_MALFORMADO");
+        var sesiones = draft.workouts();
+        if (sesiones.stream().anyMatch(w -> w == null || w.exercises() == null
+                || w.exercises().stream().anyMatch(Objects::isNull)))
+            return Evaluacion.noEvaluable("BORRADOR_MALFORMADO");
         @SuppressWarnings("unchecked")
         var clases = (List<Map<String, Object>>) CalidadDosis.evaluar(ctx, sesiones, estimador).get("sesiones");
+        if (clases == null || clases.size() != sesiones.size() || clases.stream().anyMatch(
+                c -> c == null || !(c.get("clase") instanceof String) || !(c.get("ejercicios_trabajo") instanceof Number)))
+            return Evaluacion.noEvaluable("CLASIFICACION_INCOMPLETA");
         var problemas = new ArrayList<String>();
         var exentas = new ArrayList<String>();
         for (int i = 0; i < sesiones.size(); i++) {
@@ -109,8 +134,9 @@ public final class AceptacionCalidadSesionIA {
             if (!CalidadDosis.ClaseSesion.INSUFICIENTE.name().equals(clase.get("clase"))) continue;
             var w = sesiones.get(i);
             long elegibles = CalidadDosis.trabajoElegible(ctx, w.focus());
-            if (elegibles < CalidadDosis.MIN_EJERCICIOS) {
-                exentas.add("%s: %s con %d ejercicios de trabajo elegibles para %s (DISPONIBILIDAD)"
+            long usados = ((Number) clase.get("ejercicios_trabajo")).longValue();
+            if (elegibles < CalidadDosis.MIN_EJERCICIOS && usados >= elegibles) {
+                exentas.add("%s: %s con %d ejercicios de trabajo elegibles para %s, todos usados (DISPONIBILIDAD)"
                         .formatted(w.scheduledDate(), clase.get("clase"), elegibles, w.focus()));
                 continue;
             }
@@ -123,6 +149,6 @@ public final class AceptacionCalidadSesionIA {
                             clase.get("series_efectivas"), CalidadDosis.MIN_EJERCICIOS,
                             CalidadDosis.MIN_SERIES_EFECTIVAS, w.focus()));
         }
-        return new Evaluacion(List.copyOf(problemas), List.copyOf(exentas), null);
+        return new Evaluacion(List.copyOf(problemas), List.copyOf(exentas), null, null);
     }
 }
