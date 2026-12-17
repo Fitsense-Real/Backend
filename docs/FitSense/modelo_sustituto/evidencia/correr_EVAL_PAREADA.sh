@@ -5,7 +5,7 @@
 #
 # Uso:
 #   A=<worktree PR-1.7 (generation 7de50769)> B=<worktree PR-1.8 (cabeza de #119)> R=<carpeta salida> \
-#   MAXUSD=20 ETAPA=0|1 bash correr_EVAL_PAREADA.sh
+#   MAXUSD=16 ETAPA=0|1 bash correr_EVAL_PAREADA.sh
 #
 # ETAPA=0: humo (1 perfil fuera de la comparacion, O02, solo con A). Confirma permiso de ejecucion, que el modelo
 #          acepta reasoning_effort=medium/verbosity=low/max_completion_tokens=16000, si informa tokens, latencia y
@@ -13,14 +13,14 @@
 # ETAPA=1: 10 perfiles x {A,B} x 2 repeticiones en orden ABBA, misma version del modelo, mismo arnes, cohorte O,
 #          oraculo v1.4 y validadores. Si la version del modelo cambia durante la etapa, se detiene.
 set -u
-: "${A:?} ${B:?} ${R:?} ${ETAPA:?}"; MAXUSD=${MAXUSD:-20}
+: "${A:?} ${B:?} ${R:?} ${ETAPA:?}"; MAXUSD=${MAXUSD:-16}
 OWNER_MODEL=${OWNER_MODEL:-openai/gpt-5.6-luna}
 export FITSENSE_AI_BASE_URL="https://api.replicate.com/v1/models/$OWNER_MODEL/predictions"
 export FITSENSE_AI_MODEL="${OWNER_MODEL#*/}"
-# Tarifa de Replicate del modelo (USD por millon). VERIFICAR en replicate.com/pricing antes de ejecutar.
+# Tarifa oficial de Replicate para gpt-5.6-luna (USD por millon), confirmada por el equipo el 17/12/2026.
 TIN=${TIN:-1.00}; TOUT=${TOUT:-6.00}
 # Reserva por llamada (peor caso: p90 de entrada historico ~74k tokens + 16k de salida al tope).
-RESERVA=${RESERVA:-0.40}
+RESERVA=${RESERVA:-0.40}  # peor llamada historica de estos perfiles ~0,40 por cota
 OSHA=9b996825a6c146f156b7bd8d585a024cb1ccc44adf2054b11f1badb5de2b2106
 mkdir -p "$R"
 for W in "$A" "$B"; do test -z "$(git -C "$W" status --porcelain)" || { echo "DETENIDO: $W con cambios"; exit 1; }; done
@@ -71,8 +71,8 @@ else
   for rep in 1 2; do
     if [ $rep = 1 ]; then ORD="A B"; else ORD="B A"; fi
     for X in $ORD; do W=$([ $X = A ] && echo "$A" || echo "$B")
-      pagado "$W" R${rep}_${X}_G 3.40 $bo $(pf "$W") -Dfitsense.evaluacion.k20.solo=$G
-      pagado "$W" R${rep}_${X}_P 1.00 $bo $(pf "$W") -Dfitsense.evaluacion.k20.solo=O19,O20 $pp
+      pagado "$W" R${rep}_${X}_G 3.20 $bo $(pf "$W") -Dfitsense.evaluacion.k20.solo=$G
+      pagado "$W" R${rep}_${X}_P 0.75 $bo $(pf "$W") -Dfitsense.evaluacion.k20.solo=O19,O20 $pp
     done
   done
 fi

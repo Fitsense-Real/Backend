@@ -8,11 +8,11 @@
 2. Confirmar con quien gestiona Replicate que la cuenta no tiene restricciones para modelos de OpenAI: el 403 de gpt-5-mini venía de la retirada, no de la cuenta.
 3. Revisar o cancelar la predicción del 14/12/2026 que sigue en `processing`.
 
-## Paso 1 — Etapa 0 de la evaluación (autorización: ≤ USD 1 por cota)
+## Paso 1 — Etapa 0 de la evaluación (autorización: ≤ USD 1 por cota) — HECHO el 17/12/2026, satisfactorio ([08](08_ETAPA0_RESULTADOS.md))
 
 `ETAPA=0` en [`evidencia/correr_EVAL_PAREADA.sh`](evidencia/correr_EVAL_PAREADA.sh). Criterios en [04](04_EVALUACION_PAREADA.md). Si falla, se detiene y se informa.
 
-## Paso 2 — Etapa 1: evaluación pareada (autorización: ≤ USD 20 por cota)
+## Paso 2 — Etapa 1: evaluación pareada (autorización: ≤ USD 16 por cota)
 
 Informe con la misma estructura que `migracion_gpt5_mini/04_PERFILES_Y_COMPARACION.md`, decisión según la tabla de [04](04_EVALUACION_PAREADA.md) §4, y evidencia comprimida en `evidencia/corridas/`.
 

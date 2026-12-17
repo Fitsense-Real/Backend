@@ -8,7 +8,8 @@
   - Con solo los 10 perfiles de la evaluación las medias son menores (entrada ≈ 20 000). Se usa la media de todas las llamadas, la más conservadora.
 - **Supuesto clave:** luna usa una cantidad de tokens parecida a la de gpt-5-mini con razonamiento medio. "Salida ×2" cubre que razone más.
 - **Volumen por ejecución de los 10 perfiles:** 15 generaciones y 6 adaptaciones (G5M medium).
-- **Tarifas** (USD por millón, entrada / salida; de búsqueda, **por verificar**): gpt-5-mini 0,25 / 2,00 · luna en Replicate 1,00 / 6,00 · luna en OpenAI 0,20 / 1,20 · terra en OpenAI 2,00 / 12,00 · gpt-4.1-mini en Replicate 0,40 / 1,60.
+- **Tarifas** (USD por millón, entrada / salida): **luna en Replicate 1,00 / 6,00, precio oficial confirmado por el equipo el 17/12/2026**. Resto, de búsqueda y **por verificar**: gpt-5-mini 0,25 / 2,00 (histórico) · luna en OpenAI 0,20 / 1,20 · terra en OpenAI 2,00 / 12,00 · gpt-4.1-mini en Replicate 0,40 / 1,60.
+- **Etapa 0 (17/12/2026):** luna en Replicate **no informa tokens** ([08](08_ETAPA0_RESULTADOS.md)). El arnés acotará cada llamada por tope.
 - Cálculo reproducible: [`evidencia/calculo_presupuesto.py`](evidencia/calculo_presupuesto.py) → [`evidencia/calculo_presupuesto_salida.txt`](evidencia/calculo_presupuesto_salida.txt).
 
 ## 2. Pruebas
@@ -21,15 +22,16 @@
 | Pareada, terra en OpenAI directa | 11,61 | 17,43 | 28,54 |
 | Pareada, gpt-5-mini (referencia histórica) | 1,69 | 2,66 | 4,24 |
 
-**Cota del arnés.** Si el modelo no informa tokens, `ControlPresupuestoK20` carga cada predicción como **bytes de entrada + 256 + 16 000 de salida**. Cuenta bytes como tokens: unas 3,4 veces la entrada real. Con los ≈ 124 000 bytes por llamada que implica la cota de G5M (USD 2,6717 en 42 llamadas), sale ≈ 0,22 USD por llamada con luna, ≈ 4,6 USD por ejecución y **≈ 18,5 USD por la pareada**. Es un tope de seguridad, no el gasto esperado.
+**Cota del arnés (la que controla el tope, porque luna no informa tokens).** `ControlPresupuestoK20` carga cada predicción como (bytes de entrada + 256) × 1 USD/M + 16 000 × 6 USD/M. Recalculada con los bytes **reales por perfil** de G5M medium (mismos 10 perfiles, 15 generaciones + 6 adaptaciones): **USD 3,51 por ejecución y USD 14,05 la pareada**. Por perfil: O01 0,20 · O04 0,43 · O05 0,29 · O06 0,59 · O07 0,48 · O08 0,47 · O13 0,14 · O14 0,30 · O19 0,26 · O20 0,37. (Sustituye a la estimación de ≈ 18,5 de la versión anterior, que usaba la media de todos los perfiles.) Si luna necesita más reintentos que gpt-5-mini, la cota sube: se deja un 15 % de margen.
 
-**Autorización que se propone (no se pide ejecutarla aquí):**
+**Presupuesto actualizado para autorizar por separado:**
 
 | Etapa | Tope del arnés | Gasto real esperado |
 |---|---|---|
-| 0 — humo (O02, brazo A) | USD 1,00 | ≈ 0,15–0,30 |
-| 1 — pareada | USD 20 (cota) si no informa tokens · USD 10 (medido) si los informa | ≈ 6 (central) – 9 (salida ×2) |
-| **Total máximo** | **USD 21** | ≈ 6–9 |
+| 0 — humo (O02, PR-1.8) | USD 1,00 | **Hecha:** cota 0,1226; real estimado ≈ 0,03–0,05 |
+| 1 — pareada (10 perfiles × PR-1.7/PR-1.8 × 2, ABBA) | **USD 16** (14,05 + margen de reintentos) | ≈ 4,6 (tokens de los 10 perfiles) – 5,8 (media global) – 8,7 (salida ×2) |
+
+Compuertas del script ([`evidencia/correr_EVAL_PAREADA.sh`](evidencia/correr_EVAL_PAREADA.sh)): grupo G (8 perfiles) 3,20 y grupo P (O19, O20) 0,75 por ejecución.
 
 Si luna fallara y hubiera que evaluar terra en Replicate: unas 10 veces más (precio no encontrado). Necesitaría autorización aparte.
 

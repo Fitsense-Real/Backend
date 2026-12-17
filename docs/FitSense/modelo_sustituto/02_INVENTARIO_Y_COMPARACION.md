@@ -42,10 +42,10 @@ Un modelo que acepte **exactamente** esos cinco campos se cambia **solo con conf
 | Compatibilidad JSON | Mismo canal `system_prompt` + validación propia. *Structured outputs* nativos sin confirmar en Replicate (no se usan) | Ídem | Ídem | Ídem | Ídem | Ídem |
 | Límite de salida | Contexto ~1,05 M y salida máx. ~128 k [búsqueda, docs OpenAI]: los 16 000 actuales caben | Similar [por verificar] | Similar [por verificar] | ≥ 16 000 [por verificar] | **Def. 4096**; hay que subirlo y comprobar el máximo | 16 000 |
 | Privacidad / encargados | Igual que hoy: Replicate (EE. UU.) → OpenAI (EE. UU.) [INF]. **No cambia la lista de destinatarios de D7** | Igual | Igual | Igual | Igual | Replicate → OpenAI |
-| Latencia | **Desconocida**: se mide en la etapa 0. Riesgo con el timeout de 150 s | Probablemente mayor (modelo más grande) | Mayor | Desconocida | Probablemente baja (sin razonamiento) | Mediana 81,1 s (generación), 29,1 s (adaptación) en G5M |
-| Coste en Replicate (USD/M entrada / salida) | **1,00 / 6,00** [búsqueda; caché 0,10] | No encontrado. En OpenAI directa 2 / 12 → previsiblemente ×10 luna | En OpenAI directa 4 / 20 | No encontrado | 0,40 / 1,60 [agregador] | 0,25 / 2,00 |
+| Latencia | **20,2 s** en la etapa 0 (O02; con gpt-5-mini, 54,6 s) | Probablemente mayor (modelo más grande) | Mayor | Desconocida | Probablemente baja (sin razonamiento) | Mediana 81,1 s (generación), 29,1 s (adaptación) en G5M |
+| Coste en Replicate (USD/M entrada / salida) | **1,00 / 6,00** (oficial, confirmado 17/12/2026) | No encontrado. En OpenAI directa 2 / 12 → previsiblemente ×10 luna | En OpenAI directa 4 / 20 | No encontrado | 0,40 / 1,60 [agregador] | 0,25 / 2,00 |
 | Coste por ejecución de 10 perfiles (central / cota por tokens) | **1,45 / 3,57** | ≈ 14,5 / 36 si cuesta ×10 luna [no encontrado en Replicate] (en OpenAI directa: 2,90 / 7,13) | Mayor | — | 0,48 / 1,16 (salida de un modelo con razonamiento: sobreestimada) | 0,42 / 1,06 |
-| ¿Informa tokens? | Desconocido (gpt-5-mini no los informaba) → la etapa 0 lo comprueba | — | — | — | — | No (solo `predict_time`) |
+| ¿Informa tokens? | **No** (etapa 0): solo `predict_time` | — | — | — | — | No (solo `predict_time`) |
 
 Cálculo de costes: [05](05_PRESUPUESTO.md).
 

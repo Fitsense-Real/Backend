@@ -1,6 +1,6 @@
 # 04 — Evaluación pareada PR-1.7 vs PR-1.8 con el mismo modelo sustituto
 
-**Estado:** preparada, **NO ejecutada**. Necesita autorización expresa de gasto ([05](05_PRESUPUESTO.md)).
+**Estado:** etapa 0 **ejecutada y SATISFACTORIA** el 17/12/2026 ([08](08_ETAPA0_RESULTADOS.md)). Etapa 1 preparada y **NO ejecutada**: necesita autorización separada ([05](05_PRESUPUESTO.md)).
 
 **Objetivo:** medir, con el **mismo** modelo sustituto, si la minimización M1/M3 de la PR #119 (PR-1.8: sin `goal_text` ni `health_notes` en el contexto de IA) empeora la calidad de los planes frente a PR-1.7. Como `gpt-5-mini` ya no existe, la comparación con la serie histórica G5M solo **cualifica** el resultado: cambia el modelo y cambia el contexto a la vez. La comparación válida es la **pareada**.
 
@@ -34,7 +34,7 @@ Si la etapa 0 falla, se repite con `openai/gpt-5.6-terra` solo con nueva autoriz
 
 ### Etapa 1 — comparación pareada
 
-Cuatro ejecuciones (A1, B1, B2, A2) de los 10 perfiles. Tope global recomendado: **USD 20 por cota del arnés** si no se informan tokens (la cota cuenta los bytes de entrada como tokens, unas 3,4 veces más), o **USD 10 medidos** si se informan. Gasto real esperado: unos USD 6 (central), unos 9 (salida ×2).
+Cuatro ejecuciones (A1, B1, B2, A2) de los 10 perfiles. Tope global recomendado: **USD 16 por cota del arnés**. La etapa 0 confirmó que luna no informa tokens; la cota con los bytes reales de estos perfiles es 14,05, más un margen para reintentos. Gasto real esperado: ≈ USD 4,6–8,7.
 
 ## 2. Métricas registradas (por brazo y repetición)
 
