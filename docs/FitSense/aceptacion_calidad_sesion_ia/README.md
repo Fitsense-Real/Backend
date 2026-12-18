@@ -12,4 +12,5 @@ PR independiente, autorizada el 17/12/2026, tras la auditoría de los casos A1/Q
 | [04_REEVALUACION_LUNA.md](04_REEVALUACION_LUNA.md) | Reevaluación con gpt-5.6-luna preparada y NO ejecutada: diseño, presupuesto, criterios, guion y simulacro |
 | [05_VERIFICACION_PREVIA.md](05_VERIFICACION_PREVIA.md) | Comprobaciones previas a la evaluación B': CI, integración #119+#122, regresión combinada, excepciones justificadas y fallo cerrado |
 | [06_EVALUACION_B_LUNA.md](06_EVALUACION_B_LUNA.md) | Evaluación B' con gpt-5.6-luna (USD 11 autorizados, cota 7,36): QINS iniciales, correcciones de la IA, respaldo, oráculo, coste y latencia |
+| [07_AUDITORIA_O19_A7_O20_A6.md](07_AUDITORIA_O19_A7_O20_A6.md) | Auditoría de los dos FALLO de B' (O19 A7, O20 A6): causa en los criterios del oráculo y en la trazabilidad de la progresión, no en el modelo ni en V28; propuestas pendientes de aprobación |
 | `evidencia/` | Servidor de replay, guiones, resultados por celda, análisis y ejemplo de reintento |
