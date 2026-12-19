@@ -1,0 +1,59 @@
+A=7de50769e97be586b5ac858ba79e3a0aaeaba5b9 B=0ca8e1d26aee2aa0007e67a6556d70d309177d69 modelo=openai/gpt-5.6-luna tarifa=1.00/6.00
+VERSION inicial: 243bda861594aa4e66b6c63b1358456a94cb4b6abeeff108cb7484e9352c48d0 2026-12-17T05:14:20Z
+PRESUPUESTO antes de R1_A_G: cota=0.0 USD en 0 predicciones; disponible 16.0 (compuerta 3.20)
+RUN R1_A_G [INFO] BUILD SUCCESS usuarios=8 llamadas=15 incidencias=0
+llamadas_proveedor=15
+usd_medido=0.7406 (tarifa 1.0 / 6.0 USD por millon)
+bloqueo_presupuesto=ninguno
+modelo_ia: gpt-5.6-luna formato=direct endpoint=https://api.replicate.com/v1/models/openai/gpt-5.6-luna/predictions reasoning_effort=medium verbosity=low max_completion_tokens=16000
+CAPTURA /tmp/claude-0/-home-user-Backend/d09c390f-3587-5483-9919-ae018ac665fb/scratchpad/etapa1/R/R1_A_G predicciones 15 con_input 15
+PRESUPUESTO antes de R1_A_P: cota=0.7406 USD en 15 predicciones; disponible 15.2594 (compuerta 0.75)
+A=7de50769e97be586b5ac858ba79e3a0aaeaba5b9 B=0ca8e1d26aee2aa0007e67a6556d70d309177d69 modelo=openai/gpt-5.6-luna tarifa=1.00/6.00
+VERSION inicial: 243bda861594aa4e66b6c63b1358456a94cb4b6abeeff108cb7484e9352c48d0 2026-12-17T05:23:22Z
+YA EJECUTADO R1_A_G (se conserva, no se repite)
+YA EJECUTADO R1_A_P (se conserva, no se repite)
+PRESUPUESTO antes de R1_B_G: cota=3.2918 USD en 20 predicciones; disponible 12.7082 (compuerta 3.20)
+RUN R1_B_G [INFO] BUILD SUCCESS usuarios=8 llamadas=15 incidencias=0
+llamadas_proveedor=15
+usd_medido=2.5405 (tarifa 1.0 / 6.0 USD por millon)
+bloqueo_presupuesto=ninguno
+modelo_ia: gpt-5.6-luna formato=direct endpoint=https://api.replicate.com/v1/models/openai/gpt-5.6-luna/predictions reasoning_effort=medium verbosity=low max_completion_tokens=16000
+CAPTURA /tmp/claude-0/-home-user-Backend/d09c390f-3587-5483-9919-ae018ac665fb/scratchpad/etapa1/R/R1_B_G predicciones 15 con_input 15
+PRESUPUESTO antes de R1_B_P: cota=5.8308 USD en 35 predicciones; disponible 10.1692 (compuerta 0.75)
+RUN R1_B_P [INFO] BUILD SUCCESS usuarios=2 llamadas=4 incidencias=0
+llamadas_proveedor=4
+usd_medido=0.6262 (tarifa 1.0 / 6.0 USD por millon)
+bloqueo_presupuesto=ninguno
+modelo_ia: gpt-5.6-luna formato=direct endpoint=https://api.replicate.com/v1/models/openai/gpt-5.6-luna/predictions reasoning_effort=medium verbosity=low max_completion_tokens=16000
+CAPTURA /tmp/claude-0/-home-user-Backend/d09c390f-3587-5483-9919-ae018ac665fb/scratchpad/etapa1/R/R1_B_P predicciones 4 con_input 4
+PRESUPUESTO antes de R2_B_G: cota=6.4566 USD en 39 predicciones; disponible 9.5434 (compuerta 3.20)
+RUN R2_B_G [INFO] BUILD SUCCESS usuarios=8 llamadas=17 incidencias=0
+llamadas_proveedor=17
+usd_medido=2.9605 (tarifa 1.0 / 6.0 USD por millon)
+bloqueo_presupuesto=ninguno
+modelo_ia: gpt-5.6-luna formato=direct endpoint=https://api.replicate.com/v1/models/openai/gpt-5.6-luna/predictions reasoning_effort=medium verbosity=low max_completion_tokens=16000
+CAPTURA /tmp/claude-0/-home-user-Backend/d09c390f-3587-5483-9919-ae018ac665fb/scratchpad/etapa1/R/R2_B_G predicciones 17 con_input 17
+PRESUPUESTO antes de R2_B_P: cota=9.4153 USD en 56 predicciones; disponible 6.5847 (compuerta 0.75)
+RUN R2_B_P [INFO] BUILD SUCCESS usuarios=2 llamadas=6 incidencias=0
+llamadas_proveedor=6
+usd_medido=0.9992 (tarifa 1.0 / 6.0 USD por millon)
+bloqueo_presupuesto=ninguno
+modelo_ia: gpt-5.6-luna formato=direct endpoint=https://api.replicate.com/v1/models/openai/gpt-5.6-luna/predictions reasoning_effort=medium verbosity=low max_completion_tokens=16000
+CAPTURA /tmp/claude-0/-home-user-Backend/d09c390f-3587-5483-9919-ae018ac665fb/scratchpad/etapa1/R/R2_B_P predicciones 6 con_input 6
+PRESUPUESTO antes de R2_A_G: cota=10.4137 USD en 62 predicciones; disponible 5.5863 (compuerta 3.20)
+RUN R2_A_G [INFO] BUILD SUCCESS usuarios=8 llamadas=13 incidencias=0
+llamadas_proveedor=13
+usd_medido=2.3468 (tarifa 1.0 / 6.0 USD por millon)
+bloqueo_presupuesto=ninguno
+modelo_ia: gpt-5.6-luna formato=direct endpoint=https://api.replicate.com/v1/models/openai/gpt-5.6-luna/predictions reasoning_effort=medium verbosity=low max_completion_tokens=16000
+CAPTURA /tmp/claude-0/-home-user-Backend/d09c390f-3587-5483-9919-ae018ac665fb/scratchpad/etapa1/R/R2_A_G predicciones 13 con_input 13
+PRESUPUESTO antes de R2_A_P: cota=12.7589 USD en 75 predicciones; disponible 3.2411 (compuerta 0.75)
+RUN R2_A_P [INFO] BUILD SUCCESS usuarios=2 llamadas=6 incidencias=0
+llamadas_proveedor=6
+usd_medido=0.9963 (tarifa 1.0 / 6.0 USD por millon)
+bloqueo_presupuesto=ninguno
+modelo_ia: gpt-5.6-luna formato=direct endpoint=https://api.replicate.com/v1/models/openai/gpt-5.6-luna/predictions reasoning_effort=medium verbosity=low max_completion_tokens=16000
+CAPTURA /tmp/claude-0/-home-user-Backend/d09c390f-3587-5483-9919-ae018ac665fb/scratchpad/etapa1/R/R2_A_P predicciones 6 con_input 6
+VERSION final: 243bda861594aa4e66b6c63b1358456a94cb4b6abeeff108cb7484e9352c48d0 2026-12-17T05:47:22Z
+GASTO TOTAL (cota): 81 13.7545
+FIN_EVAL_PAREADA

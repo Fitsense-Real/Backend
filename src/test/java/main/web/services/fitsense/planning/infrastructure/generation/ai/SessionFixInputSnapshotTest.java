@@ -200,7 +200,7 @@ class SessionFixInputSnapshotTest {
         return new PlanInputSnapshot("GEN-IN-SCHEMA", "PRIN-1.0", "GEN-IN-1.6",
                 new PlanInputSnapshot.User(30, "M", new BigDecimal("175"),
                         new BigDecimal("75"), new BigDecimal("72"), "INTERMEDIATE",
-                        "GAIN_MUSCLE", "ganar musculo", null, List.of("body weight")),
+                        "GAIN_MUSCLE", List.of("body weight")),
                 constraints,
                 new PlanInputSnapshot.Adjustment(List.of("NONE"), null, null, null,
                         0.0, 0.0, 3, "baja adherencia", "LACK_OF_TIME",

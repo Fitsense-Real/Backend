@@ -1,0 +1,229 @@
+{
+ "O01": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O02": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O03": {
+  "a7_clase": "PROGRESION_APAGADA_CON_RECUPERACION",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O04": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O05": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O06": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O07": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O08": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O09": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O10": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O11": {},
+ "O12": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O13": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O14": {
+  "a7_clase": "PROGRESION_APAGADA_CON_RECUPERACION",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O15": {
+  "a7_clase": "PROGRESION_EJECUTADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O16": {
+  "a7_clase": "PROGRESION_EJECUTADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O17": {
+  "a7_clase": "PROGRESION_EJECUTADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O18": {
+  "a7_clase": "PROGRESION_EJECUTADA_Y_BLOQUEO_JUSTIFICADO",
+  "progresion_bloqueada_justificada": [
+   {
+    "ciclo": 18,
+    "motivo": "PROGRESION de 517 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 354 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 554 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 715 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 814 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 102
+   },
+   {
+    "ciclo": 18,
+    "motivo": "PROGRESION de 548 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 482 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 787 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 164 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 425 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 103
+   },
+   {
+    "ciclo": 19,
+    "motivo": "PROGRESION de 517 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 354 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 554 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 715 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 814 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 105
+   },
+   {
+    "ciclo": 19,
+    "motivo": "PROGRESION de 548 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 482 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 787 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 164 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 425 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 106
+   },
+   {
+    "ciclo": 19,
+    "motivo": "PROGRESION de 151 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 673 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 1008 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 553 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 1141 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 107
+   },
+   {
+    "ciclo": 20,
+    "motivo": "PROGRESION de 517 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 354 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 554 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 715 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 814 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 108
+   },
+   {
+    "ciclo": 20,
+    "motivo": "PROGRESION de 548 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 482 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 787 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 164 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 425 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 109
+   },
+   {
+    "ciclo": 20,
+    "motivo": "PROGRESION de 151 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 673 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 1008 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 553 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 1141 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 110
+   },
+   {
+    "ciclo": 21,
+    "motivo": "PROGRESION de 517 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 354 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 554 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 715 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 814 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 111
+   },
+   {
+    "ciclo": 21,
+    "motivo": "PROGRESION de 548 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 482 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 787 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 164 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 425 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 112
+   },
+   {
+    "ciclo": 21,
+    "motivo": "PROGRESION de 151 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 673 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 1008 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 553 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 1141 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 113
+   },
+   {
+    "ciclo": 22,
+    "motivo": "PROGRESION de 517 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 354 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 554 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 715 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 814 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 114
+   },
+   {
+    "ciclo": 22,
+    "motivo": "PROGRESION de 548 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 482 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 787 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 164 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 425 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 115
+   },
+   {
+    "ciclo": 22,
+    "motivo": "PROGRESION de 151 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 673 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 1008 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 553 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 1141 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 116
+   },
+   {
+    "ciclo": 23,
+    "motivo": "PROGRESION de 517 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 354 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 554 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 715 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 814 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 117
+   },
+   {
+    "ciclo": 23,
+    "motivo": "PROGRESION de 548 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 482 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 787 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 164 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 425 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 118
+   },
+   {
+    "ciclo": 23,
+    "motivo": "PROGRESION de 151 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 673 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 1008 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 553 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 1141 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 119
+   },
+   {
+    "ciclo": 24,
+    "motivo": "PROGRESION de 517 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 354 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 554 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 715 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 814 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 120
+   },
+   {
+    "ciclo": 24,
+    "motivo": "PROGRESION de 548 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 482 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 787 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 164 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 425 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 121
+   },
+   {
+    "ciclo": 24,
+    "motivo": "PROGRESION de 151 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 673 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 1008 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 553 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 1141 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 122
+   },
+   {
+    "ciclo": 25,
+    "motivo": "PROGRESION de 517 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 354 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 554 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 715 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 814 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 123
+   },
+   {
+    "ciclo": 25,
+    "motivo": "PROGRESION de 548 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 482 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 787 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 164 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 425 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 124
+   },
+   {
+    "ciclo": 25,
+    "motivo": "PROGRESION de 151 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 673 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 1008 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 553 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 1141 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 125
+   },
+   {
+    "ciclo": 26,
+    "motivo": "PROGRESION de 517 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 354 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 554 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 715 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 814 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 126
+   },
+   {
+    "ciclo": 26,
+    "motivo": "PROGRESION de 548 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 482 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 787 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 164 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 425 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 127
+   },
+   {
+    "ciclo": 26,
+    "motivo": "PROGRESION de 151 3x12: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 673 3x11: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 1008 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 553 3x10: paso minimo +3 de 159 = 1.9 %; 162 > techo 160; PROGRESION de 1141 2x15: paso minimo +2 de 159 = 1.3 %; 161 > techo 160",
+    "sesion": 128
+   }
+  ],
+  "sust_seg_1_justificadas": []
+ },
+ "O19": {
+  "a7_clase": "PROGRESION_EJECUTADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O20": {
+  "a7_clase": "PROGRESION_EJECUTADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ }
+}

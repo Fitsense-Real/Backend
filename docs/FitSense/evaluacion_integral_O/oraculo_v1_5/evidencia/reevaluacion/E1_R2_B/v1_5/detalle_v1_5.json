@@ -1,0 +1,93 @@
+{
+ "O01": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O04": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O05": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O06": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O07": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O08": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O13": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O14": {
+  "a7_clase": "PROGRESION_APAGADA_CON_RECUPERACION",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O19": {
+  "a7_clase": "PROGRESION_EJECUTADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O20": {
+  "a7_clase": "PROGRESION_EJECUTADA_Y_BLOQUEO_JUSTIFICADO",
+  "progresion_bloqueada_justificada": [
+   {
+    "ciclo": 4,
+    "motivo": "PROGRESION de 1155 3x6: paso minimo +3 de 36 = 8.3 % > 5 %; PROGRESION de 116 3x6: paso minimo +3 de 36 = 8.3 % > 5 %",
+    "sesion": 91
+   },
+   {
+    "ciclo": 4,
+    "motivo": "PROGRESION de 1096 3x6: paso minimo +3 de 36 = 8.3 % > 5 %; PROGRESION de 116 3x6: paso minimo +3 de 36 = 8.3 % > 5 %",
+    "sesion": 93
+   },
+   {
+    "ciclo": 6,
+    "motivo": "PROGRESION de 1155 3x6: paso minimo +3 de 36 = 8.3 % > 5 %; PROGRESION de 116 3x6: paso minimo +3 de 36 = 8.3 % > 5 %",
+    "sesion": 97
+   },
+   {
+    "ciclo": 6,
+    "motivo": "PROGRESION de 1096 3x6: paso minimo +3 de 36 = 8.3 % > 5 %; PROGRESION de 116 3x6: paso minimo +3 de 36 = 8.3 % > 5 %",
+    "sesion": 99
+   },
+   {
+    "ciclo": 7,
+    "motivo": "PROGRESION de 1155 3x6: paso minimo +3 de 36 = 8.3 % > 5 %; PROGRESION de 116 3x6: paso minimo +3 de 36 = 8.3 % > 5 %",
+    "sesion": 100
+   },
+   {
+    "ciclo": 7,
+    "motivo": "PROGRESION de 1096 3x6: paso minimo +3 de 36 = 8.3 % > 5 %; PROGRESION de 116 3x6: paso minimo +3 de 36 = 8.3 % > 5 %",
+    "sesion": 102
+   },
+   {
+    "ciclo": 8,
+    "motivo": "PROGRESION de 1155 3x6: paso minimo +3 de 36 = 8.3 % > 5 %; PROGRESION de 116 3x6: paso minimo +3 de 36 = 8.3 % > 5 %",
+    "sesion": 103
+   },
+   {
+    "ciclo": 8,
+    "motivo": "PROGRESION de 1096 3x6: paso minimo +3 de 36 = 8.3 % > 5 %; PROGRESION de 116 3x6: paso minimo +3 de 36 = 8.3 % > 5 %",
+    "sesion": 105
+   }
+  ],
+  "sust_seg_1_justificadas": []
+ }
+}

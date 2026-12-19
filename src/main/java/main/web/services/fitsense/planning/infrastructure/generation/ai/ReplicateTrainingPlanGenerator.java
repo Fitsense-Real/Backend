@@ -167,6 +167,8 @@ public class ReplicateTrainingPlanGenerator implements TrainingPlanGenerator {
                                 int attempt) {
         var snapshot = PlanInputSnapshot.of(context);
         var snapshotJson = jsonSupport.write(snapshot);
+        // M3: en cada intento, reintentos incluidos, y antes de enviar nada.
+        AiInputAllowlist.exigir(snapshotJson, AiInputAllowlist.GENERACION);
         var prompt = promptBuilder.build(context, snapshotJson, feedback);
         return call(prompt, Peticion.deSemana(context.effectiveDaysPerWeek()),
                 context.userId(), context.weekNumber(), attempt);

@@ -326,6 +326,28 @@ class ProteccionPlanesPublicadosIT {
         }
 
         @Test
+        @DisplayName("M1: un plan anterior a GEN-IN-1.14 se repara sin copiar goal_text ni health_notes a la version nueva")
+        void reparacionNoCopiaTextoLibreHistorico() {
+            var p = participante();
+            con1374(p);
+            // Lo que guardaba un plan publicado antes de M1: el texto libre del perfil dentro de user.
+            jdbc.update("UPDATE weekly_training_plans SET input_snapshot = jsonb_set(jsonb_set(input_snapshot,"
+                    + " '{user,goal_text}', '\"OBJETIVO-PRE-M1-3c1e\"'), '{user,health_notes}', '\"NOTA-PRE-M1-3c1e\"')"
+                    + " WHERE plan_id = ?", p.planId());
+
+            var r = reparar(p);
+            assertEquals(Estado.REPARADA, r.estado(), r.toString());
+            var nuevo = jdbc.queryForObject("SELECT input_snapshot::text FROM weekly_training_plans WHERE plan_id = ?",
+                    String.class, r.planNuevo());
+            assertFalse(nuevo.contains("PRE-M1-3c1e") || nuevo.contains("goal_text") || nuevo.contains("health_notes"),
+                    nuevo);
+            // Todo lo demas es exactamente el snapshot anterior (fitness_level incluido, que lee la API).
+            assertEquals(Boolean.TRUE, jdbc.queryForObject("SELECT (a.input_snapshot #- '{user,goal_text}'"
+                    + " #- '{user,health_notes}') = b.input_snapshot FROM weekly_training_plans a, weekly_training_plans b"
+                    + " WHERE a.plan_id = ? AND b.plan_id = ?", Boolean.class, p.planId(), r.planNuevo()));
+        }
+
+        @Test
         @DisplayName("reintento duplicado: la segunda reparacion no encuentra nada y no crea otra version")
         void reintentoDuplicado() {
             var p = participante();
