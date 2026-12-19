@@ -1,5 +1,6 @@
 package main.web.services.fitsense.iam.application.internal.consent;
 
+import main.web.services.fitsense.shared.infrastructure.config.EntornoDeDespliegue;
 import main.web.services.fitsense.iam.domain.exceptions.ConsentimientoRechazadoException;
 import main.web.services.fitsense.iam.domain.model.commands.WithdrawFromStudyCommand;
 import main.web.services.fitsense.iam.domain.services.UserCommandService;
@@ -115,7 +116,7 @@ public class ConsentimientoService {
                                  @Value("${fitsense.consent.enforce-on-signup:false}") boolean exigir,
                                  @Value("${fitsense.consent.privacy-record:ACEPTACION}") RegistroPrivacidad registro,
                                  @Value("${fitsense.study.plans-require-participation:true}") boolean planesExigenParticipacion,
-                                 Optional<Clock> clock) {
+                                 Optional<Clock> clock, EntornoDeDespliegue entorno) {
         this.jdbc = jdbc;
         this.usuarios = usuarios;
         this.documentos = documentos;
@@ -126,7 +127,7 @@ public class ConsentimientoService {
         this.registroPrivacidad = registro;
         this.planesExigenParticipacion = planesExigenParticipacion;
         this.clock = clock.orElse(Clock.systemUTC());
-        documentos.validar();
+        documentos.validar(entorno.tipo());
         for (var t : Tipo.values()) {
             if (!documentos.declarado(t)) continue;
             var anterior = t == Tipo.TERMS_OF_SERVICE ? versionCondiciones
