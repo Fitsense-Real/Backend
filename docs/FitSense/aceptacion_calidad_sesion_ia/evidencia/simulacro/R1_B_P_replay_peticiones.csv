@@ -1,0 +1,5 @@
+n,metodo,ruta,emparejamiento,id_servido,id_grabado,sha256_prompt,v28_en_prompt
+1,POST,/v1/models/openai/gpt-5.6-luna/predictions,EXACTO,rp0001v2d3crgfdxrzr0d2,v2d3crgfdxrzr0d2g9x8vbhr3m,319b66dcb8ac087ab8bfd58b044c78d42c04560d76e140da3115de91c6d49a7e,False
+2,POST,/v1/models/openai/gpt-5.6-luna/predictions,EXACTO,rp000212g1ddb1tdrzw0d2,12g1ddb1tdrzw0d2g9xa3dcrq8,ad6956c7bd6ee7a5137e2a1798dacdf410bc619202ae5512462d547fc4f5226f,False
+3,POST,/v1/models/openai/gpt-5.6-luna/predictions,EXACTO,rp0003w0br2xdj0hrzt0d2,w0br2xdj0hrzt0d2g9xbnbe46w,8f1d261a60d23a4e70aec304718a5307cc49823f576512a20da409246d65da45,False
+4,POST,/v1/models/openai/gpt-5.6-luna/predictions,EXACTO,rp00042cc4fw13d1rzy0d2,2cc4fw13d1rzy0d2g9xs3wmda4,b2f68e044c9b18d84f00c9d74249fa9205d2a989b779377c3cac021f41123820,False

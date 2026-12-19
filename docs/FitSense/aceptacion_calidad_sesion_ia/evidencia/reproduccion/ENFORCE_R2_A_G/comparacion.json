@@ -1,0 +1,347 @@
+{
+ "O07": {
+  "identico": false,
+  "campos": {
+   "origen": false,
+   "intentos": false,
+   "politica": true,
+   "sesiones": false
+  },
+  "grabado": {
+   "origen": "AI",
+   "intentos": "2",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "UPPER_BODY",
+     "minutos": "12",
+     "ejercicios": [
+      [
+       "1097",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "119",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 4
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "LOWER_BODY",
+     "minutos": "15",
+     "ejercicios": [
+      [
+       "1114",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "1118",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "294",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 6
+    },
+    {
+     "fecha": "2026-11-05",
+     "enfoque": "UPPER_BODY",
+     "minutos": "12",
+     "ejercicios": [
+      [
+       "136",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "114",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 4
+    },
+    {
+     "fecha": "2026-11-07",
+     "enfoque": "LOWER_BODY",
+     "minutos": "15",
+     "ejercicios": [
+      [
+       "1264",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "147",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "695",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 6
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 1 de IA rechazado para el usuario 5: [V24: el ejercicio 294 del 2026-11-04 no lleva la dosis de ninguna capacidad de INCREASE_STRENGTH. Usa exactamente una de: [HYPERTROPHY 2-3x13, descanso 90 s]., V24: el ejercicio 695 del 2026-11-07 no lleva la dosis de ninguna capacidad de INCREASE_STRENGTH. Usa exactamente una de: [HYPERTROPHY 2-3x13, descanso 90 s].]"
+    },
+    {
+     "intento": "2",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  },
+  "reproducido": {
+   "origen": "RULE_ENGINE",
+   "intentos": "4",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "UPPER_BODY",
+     "minutos": "19",
+     "ejercicios": [
+      [
+       "129",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "1156",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "1334",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "740",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 8
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "LOWER_BODY",
+     "minutos": "19",
+     "ejercicios": [
+      [
+       "1103",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "878",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "695",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ],
+      [
+       "501",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 8
+    },
+    {
+     "fecha": "2026-11-05",
+     "enfoque": "UPPER_BODY",
+     "minutos": "19",
+     "ejercicios": [
+      [
+       "1096",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "119",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "101",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "1206",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 8
+    },
+    {
+     "fecha": "2026-11-07",
+     "enfoque": "LOWER_BODY",
+     "minutos": "19",
+     "ejercicios": [
+      [
+       "125",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "1114",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "134",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ],
+      [
+       "1141",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 8
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 1 de IA rechazado para el usuario 1: [V24: el ejercicio 294 del 2026-11-04 no lleva la dosis de ninguna capacidad de INCREASE_STRENGTH. Usa exactamente una de: [HYPERTROPHY 2-3x13, descanso 90 s]., V24: el ejercicio 695 del 2026-11-07 no lleva la dosis de ninguna capacidad de INCREASE_STRENGTH. Usa exactamente una de: [HYPERTROPHY 2-3x13, descanso 90 s]., V28: el entrenamiento del 2026-11-02 tiene 2 ejercicios de trabajo y 4 series efectivas, y el minimo tecnico de calidad de una sesion es 3 ejercicios de trabajo y 6 series efectivas (movilidad, estiramientos y complementos no cuentan). Anade un ejercicio de trabajo del enfoque UPPER_BODY con la dosis de su clase y dentro de los techos. No subas series ni repeticiones de los que ya tiene ni alargues los descansos para llegar., V28: el entrenamiento del 2026-11-05 tiene 2 ejercicios de trabajo y 4 series efectivas, y el minimo tecnico de calidad de una sesion es 3 ejercicios de trabajo y 6 series efectivas (movilidad, estiramientos y complementos no cuentan). Anade un ejercicio de trabajo del enfoque UPPER_BODY con la dosis de su clase y dentro de los techos. No subas series ni repeticiones de los que ya tiene ni alargues los descansos para llegar.]"
+    },
+    {
+     "intento": "2",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 2 de IA rechazado para el usuario 1: [V28: el entrenamiento del 2026-11-02 tiene 2 ejercicios de trabajo y 4 series efectivas, y el minimo tecnico de calidad de una sesion es 3 ejercicios de trabajo y 6 series efectivas (movilidad, estiramientos y complementos no cuentan). Anade un ejercicio de trabajo del enfoque UPPER_BODY con la dosis de su clase y dentro de los techos. No subas series ni repeticiones de los que ya tiene ni alargues los descansos para llegar., V28: el entrenamiento del 2026-11-05 tiene 2 ejercicios de trabajo y 4 series efectivas, y el minimo tecnico de calidad de una sesion es 3 ejercicios de trabajo y 6 series efectivas (movilidad, estiramientos y complementos no cuentan). Anade un ejercicio de trabajo del enfoque UPPER_BODY con la dosis de su clase y dentro de los techos. No subas series ni repeticiones de los que ya tiene ni alargues los descansos para llegar.]"
+    },
+    {
+     "intento": "3",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 3 de IA rechazado para el usuario 1: [V28: el entrenamiento del 2026-11-02 tiene 2 ejercicios de trabajo y 4 series efectivas, y el minimo tecnico de calidad de una sesion es 3 ejercicios de trabajo y 6 series efectivas (movilidad, estiramientos y complementos no cuentan). Anade un ejercicio de trabajo del enfoque UPPER_BODY con la dosis de su clase y dentro de los techos. No subas series ni repeticiones de los que ya tiene ni alargues los descansos para llegar., V28: el entrenamiento del 2026-11-05 tiene 2 ejercicios de trabajo y 4 series efectivas, y el minimo tecnico de calidad de una sesion es 3 ejercicios de trabajo y 6 series efectivas (movilidad, estiramientos y complementos no cuentan). Anade un ejercicio de trabajo del enfoque UPPER_BODY con la dosis de su clase y dentro de los techos. No subas series ni repeticiones de los que ya tiene ni alargues los descansos para llegar.]"
+    }
+   ]
+  }
+ }
+}

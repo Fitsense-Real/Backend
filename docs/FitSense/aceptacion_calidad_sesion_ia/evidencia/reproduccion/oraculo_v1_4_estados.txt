@@ -1,0 +1,20 @@
+ENFORCE_R1_A_G O01 A1=APROBADO fuente=RULE_ENGINE llamadas=3 rechazadas=3 no_aprobados=-
+ENFORCE_R1_A_G O07 A1=APROBADO fuente=RULE_ENGINE llamadas=3 rechazadas=3 no_aprobados=-
+ENFORCE_R1_A_P O20 A1=APROBADO fuente=RULE_ENGINE llamadas=3 rechazadas=3 no_aprobados=-
+ENFORCE_R1_B_G O01 A1=APROBADO fuente=RULE_ENGINE llamadas=3 rechazadas=3 no_aprobados=-
+ENFORCE_R2_A_G O07 A1=APROBADO fuente=RULE_ENGINE llamadas=3 rechazadas=3 no_aprobados=-
+ENFORCE_R2_A_P O20 A1=APROBADO fuente=RULE_ENGINE llamadas=3 rechazadas=3 no_aprobados=-
+ENFORCE_R2_B_G O05 A1=REQUIERE REVISION fuente=RULE_ENGINE llamadas=3 rechazadas=3 no_aprobados=A1
+ENFORCE_R2_B_G O07 A1=APROBADO fuente=RULE_ENGINE llamadas=3 rechazadas=3 no_aprobados=-
+ENFORCE_R2_B_G O13 A1=REQUIERE REVISION fuente=RULE_ENGINE llamadas=3 rechazadas=3 no_aprobados=A1
+ENFORCE_R2_B_P O20 A1=APROBADO fuente=RULE_ENGINE llamadas=3 rechazadas=3 no_aprobados=-
+OFF_R1_A_G O01 A1=FALLO fuente=AI llamadas=1 rechazadas=0 no_aprobados=A1
+OFF_R1_A_G O07 A1=FALLO fuente=AI llamadas=1 rechazadas=0 no_aprobados=A1
+OFF_R1_A_P O20 A1=FALLO fuente=AI llamadas=1 rechazadas=0 no_aprobados=A1
+OFF_R1_B_G O01 A1=FALLO fuente=AI llamadas=1 rechazadas=0 no_aprobados=A1
+OFF_R2_A_G O07 A1=FALLO fuente=AI llamadas=2 rechazadas=1 no_aprobados=A1
+OFF_R2_A_P O20 A1=FALLO fuente=AI llamadas=1 rechazadas=0 no_aprobados=A1
+OFF_R2_B_G O05 A1=FALLO fuente=AI llamadas=1 rechazadas=0 no_aprobados=A1
+OFF_R2_B_G O07 A1=FALLO fuente=AI llamadas=1 rechazadas=0 no_aprobados=A1
+OFF_R2_B_G O13 A1=FALLO fuente=AI llamadas=1 rechazadas=0 no_aprobados=A1
+OFF_R2_B_P O20 A1=FALLO fuente=AI llamadas=2 rechazadas=1 no_aprobados=A1

@@ -1,0 +1,4 @@
+id,intento,resultado_proveedor,prediction_id,rechazada_por_el_backend,motivos,plan_publicado,generation_source,generation_attempts,model_name,error_generacion
+O19,1,RESPUESTA,de1dhed0r1rzt0d2grsv164cer,NO,,1,AI,1,gpt-5.6-luna,
+O20,1,RESPUESTA,gzrvkja2g9rzt0d2grt8ptsqtc,SI,"Intento 1 de IA rechazado para el usuario 2: [V16: el ejercicio 109 (waist) lleva 6 repeticiones y el limite es de 10 a 30. Ponle entre 10 y 30 (su min_reps es 10)., V24: el ejercicio 109 del 2026-11-06 no lleva la dosis de ninguna capacidad de INCREASE_STRENGTH. Usa exactamente una de: [HYPERTROPHY 2-3x13, descanso 90 s].]",28,AI,2,gpt-5.6-luna,
+O20,2,RESPUESTA,v6kzykxvr1rzy0d2grt8xbc80m,NO,,28,AI,2,gpt-5.6-luna,
