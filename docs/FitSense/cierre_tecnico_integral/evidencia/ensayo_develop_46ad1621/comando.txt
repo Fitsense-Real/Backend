@@ -1,0 +1,7 @@
+Ensayo local del jar de develop 46ad1621 (19/12/2026), sin red externa ni coste:
+  ../ensayo_staging/ensayo_staging_local.sh con IA_ENSAYO=false y, ademas, las variables nuevas de render.yaml:
+  FITSENSE_DEPLOYMENT_ENVIRONMENT=STAGING FITSENSE_MAIL_TRANSPORT=none FITSENSE_PASSWORD_RESET_DELIVERY=none
+  FITSENSE_PUSH_ENABLED=false
+Resultado: 16 llamadas, 0 fallos; Flyway V66 (69 aplicadas, 0 fallidas); plan RULE_ENGINE (IA_APAGADA);
+0 peticiones a Replicate; CORREO transporte=none; studyReconsent NOT_APPLICABLE; 0 correos o tokens en el registro.
+(ENTORNO_DESPLIEGUE no aparece: ese registro llega con #130, que aun no esta en develop.)
