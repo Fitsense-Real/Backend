@@ -88,9 +88,13 @@ public class PlanPromptBuilder {
      * motor de reglas; la hipertrofia solo despues. La semana debe tener los
      * cuatro slots con dosis de STRENGTH (V25), y la comprobacion final lo pide.
      * <p>
+     * PR-1.8 (16/12/2026): minimizacion M1. La regla del objetivo cita solo
+     * user.goal_type; user.goal_text ya no viaja (GEN-IN-1.14). Ninguna otra
+     * instruccion cambia.
+     * <p>
      * Cambiar cualquier texto de este archivo exige subir la version.
      */
-    public static final String VERSION = "PR-1.7";
+    public static final String VERSION = "PR-1.8";
 
     /** El bloque de capacidades. Publico para poder probar que solo aparece donde toca. */
     public static final String BLOQUE_CAPACIDADES = """
@@ -227,9 +231,9 @@ public class PlanPromptBuilder {
                 de cada grupo: NO tomes los primeros de la lista. Lee el body_part
                 de cada uno y elige a proposito.
 
-                Y elige pensando en el objetivo del participante (user.goal_type y
-                user.goal_text), no solo en lo que cabe: no es lo mismo preparar a
-                alguien que quiere perder peso que a quien busca fuerza maxima.
+                Y elige pensando en el objetivo del participante (user.goal_type),
+                no solo en lo que cabe: no es lo mismo preparar a alguien que
+                quiere perder peso que a quien busca fuerza maxima.
 
                 Un plan que el participante no puede hacer no es solo un plan
                 malo: produce un dato falso. Si no encaja con el, su adherencia
