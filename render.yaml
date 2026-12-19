@@ -9,7 +9,8 @@ services:
     runtime: docker
     repo: https://github.com/Fitsense-Real/Backend
     branch: develop
-    dockerfilePath: ./Dockerfile
+    # Ruta propia de Render: un Dockerfile en la raiz lo usaria tambien Railway (produccion) al promover a main.
+    dockerfilePath: ./deploy/render/Dockerfile
     dockerContext: .
     plan: free
     region: ohio
