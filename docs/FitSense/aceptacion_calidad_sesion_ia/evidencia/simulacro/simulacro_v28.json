@@ -1,0 +1,610 @@
+{
+ "totales": {
+  "generaciones": 40,
+  "con_v28": 10,
+  "corregidas_ia": 0,
+  "respaldo": 10,
+  "infladas": 0,
+  "insuficientes_ia": 0,
+  "insuficientes_total": 0,
+  "llamadas": 98
+ },
+ "generaciones": [
+  {
+   "ejecucion": "R1_A_G",
+   "perfil": "O01",
+   "origen": "RULE_ENGINE",
+   "intentos": "4",
+   "v28_por_intento": {
+    "1": [
+     "2026-11-02",
+     "2026-11-04",
+     "2026-11-06"
+    ],
+    "2": [
+     "2026-11-02",
+     "2026-11-04",
+     "2026-11-06"
+    ],
+    "3": [
+     "2026-11-02",
+     "2026-11-04",
+     "2026-11-06"
+    ]
+   },
+   "desenlace": "RESPALDO",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R1_A_G",
+   "perfil": "O04",
+   "origen": "AI",
+   "intentos": "1",
+   "v28_por_intento": {
+    "1": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R1_A_G",
+   "perfil": "O05",
+   "origen": "AI",
+   "intentos": "1",
+   "v28_por_intento": {
+    "1": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R1_A_G",
+   "perfil": "O06",
+   "origen": "AI",
+   "intentos": "1",
+   "v28_por_intento": {
+    "1": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R1_A_G",
+   "perfil": "O07",
+   "origen": "RULE_ENGINE",
+   "intentos": "4",
+   "v28_por_intento": {
+    "1": [
+     "2026-11-02",
+     "2026-11-05"
+    ],
+    "2": [
+     "2026-11-02",
+     "2026-11-05"
+    ],
+    "3": [
+     "2026-11-02",
+     "2026-11-05"
+    ]
+   },
+   "desenlace": "RESPALDO",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R1_A_G",
+   "perfil": "O08",
+   "origen": "AI",
+   "intentos": "2",
+   "v28_por_intento": {
+    "1": [],
+    "2": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R1_A_G",
+   "perfil": "O13",
+   "origen": "AI",
+   "intentos": "3",
+   "v28_por_intento": {
+    "1": [],
+    "2": [],
+    "3": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R1_A_G",
+   "perfil": "O14",
+   "origen": "AI",
+   "intentos": "1",
+   "v28_por_intento": {
+    "1": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R1_A_P",
+   "perfil": "O19",
+   "origen": "AI",
+   "intentos": "1",
+   "v28_por_intento": {
+    "1": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R1_A_P",
+   "perfil": "O20",
+   "origen": "RULE_ENGINE",
+   "intentos": "4",
+   "v28_por_intento": {
+    "1": [
+     "2026-11-06"
+    ],
+    "2": [
+     "2026-11-06"
+    ],
+    "3": [
+     "2026-11-06"
+    ]
+   },
+   "desenlace": "RESPALDO",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R1_B_G",
+   "perfil": "O01",
+   "origen": "RULE_ENGINE",
+   "intentos": "4",
+   "v28_por_intento": {
+    "1": [
+     "2026-11-04"
+    ],
+    "2": [
+     "2026-11-04"
+    ],
+    "3": [
+     "2026-11-04"
+    ]
+   },
+   "desenlace": "RESPALDO",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R1_B_G",
+   "perfil": "O04",
+   "origen": "AI",
+   "intentos": "1",
+   "v28_por_intento": {
+    "1": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R1_B_G",
+   "perfil": "O05",
+   "origen": "AI",
+   "intentos": "1",
+   "v28_por_intento": {
+    "1": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R1_B_G",
+   "perfil": "O06",
+   "origen": "AI",
+   "intentos": "2",
+   "v28_por_intento": {
+    "1": [],
+    "2": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R1_B_G",
+   "perfil": "O07",
+   "origen": "AI",
+   "intentos": "1",
+   "v28_por_intento": {
+    "1": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R1_B_G",
+   "perfil": "O08",
+   "origen": "AI",
+   "intentos": "1",
+   "v28_por_intento": {
+    "1": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R1_B_G",
+   "perfil": "O13",
+   "origen": "AI",
+   "intentos": "2",
+   "v28_por_intento": {
+    "1": [],
+    "2": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R1_B_G",
+   "perfil": "O14",
+   "origen": "AI",
+   "intentos": "2",
+   "v28_por_intento": {
+    "1": [],
+    "2": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R1_B_P",
+   "perfil": "O19",
+   "origen": "AI",
+   "intentos": "1",
+   "v28_por_intento": {
+    "1": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R1_B_P",
+   "perfil": "O20",
+   "origen": "AI",
+   "intentos": "1",
+   "v28_por_intento": {
+    "1": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_A_G",
+   "perfil": "O01",
+   "origen": "AI",
+   "intentos": "1",
+   "v28_por_intento": {
+    "1": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_A_G",
+   "perfil": "O04",
+   "origen": "AI",
+   "intentos": "2",
+   "v28_por_intento": {
+    "1": [],
+    "2": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_A_G",
+   "perfil": "O05",
+   "origen": "AI",
+   "intentos": "1",
+   "v28_por_intento": {
+    "1": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_A_G",
+   "perfil": "O06",
+   "origen": "AI",
+   "intentos": "2",
+   "v28_por_intento": {
+    "1": [],
+    "2": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_A_G",
+   "perfil": "O07",
+   "origen": "RULE_ENGINE",
+   "intentos": "4",
+   "v28_por_intento": {
+    "1": [
+     "2026-11-02",
+     "2026-11-05"
+    ],
+    "2": [
+     "2026-11-02",
+     "2026-11-05"
+    ],
+    "3": [
+     "2026-11-02",
+     "2026-11-05"
+    ]
+   },
+   "desenlace": "RESPALDO",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_A_G",
+   "perfil": "O08",
+   "origen": "AI",
+   "intentos": "2",
+   "v28_por_intento": {
+    "1": [],
+    "2": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_A_G",
+   "perfil": "O13",
+   "origen": "RULE_ENGINE",
+   "intentos": "2",
+   "v28_por_intento": {
+    "1": []
+   },
+   "desenlace": "RULE_ENGINE",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_A_G",
+   "perfil": "O14",
+   "origen": "RULE_ENGINE",
+   "intentos": "2",
+   "v28_por_intento": {
+    "1": []
+   },
+   "desenlace": "RULE_ENGINE",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_A_P",
+   "perfil": "O19",
+   "origen": "AI",
+   "intentos": "1",
+   "v28_por_intento": {
+    "1": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_A_P",
+   "perfil": "O20",
+   "origen": "RULE_ENGINE",
+   "intentos": "4",
+   "v28_por_intento": {
+    "1": [
+     "2026-11-04"
+    ],
+    "2": [
+     "2026-11-04"
+    ],
+    "3": [
+     "2026-11-04"
+    ]
+   },
+   "desenlace": "RESPALDO",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_B_G",
+   "perfil": "O01",
+   "origen": "AI",
+   "intentos": "3",
+   "v28_por_intento": {
+    "1": [],
+    "2": [],
+    "3": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_B_G",
+   "perfil": "O04",
+   "origen": "AI",
+   "intentos": "1",
+   "v28_por_intento": {
+    "1": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_B_G",
+   "perfil": "O05",
+   "origen": "RULE_ENGINE",
+   "intentos": "4",
+   "v28_por_intento": {
+    "1": [
+     "2026-11-07"
+    ],
+    "2": [
+     "2026-11-07"
+    ],
+    "3": [
+     "2026-11-07"
+    ]
+   },
+   "desenlace": "RESPALDO",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_B_G",
+   "perfil": "O06",
+   "origen": "AI",
+   "intentos": "2",
+   "v28_por_intento": {
+    "1": [],
+    "2": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_B_G",
+   "perfil": "O07",
+   "origen": "RULE_ENGINE",
+   "intentos": "4",
+   "v28_por_intento": {
+    "1": [
+     "2026-11-02",
+     "2026-11-05"
+    ],
+    "2": [
+     "2026-11-02",
+     "2026-11-05"
+    ],
+    "3": [
+     "2026-11-02",
+     "2026-11-05"
+    ]
+   },
+   "desenlace": "RESPALDO",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_B_G",
+   "perfil": "O08",
+   "origen": "AI",
+   "intentos": "3",
+   "v28_por_intento": {
+    "1": [],
+    "2": [],
+    "3": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_B_G",
+   "perfil": "O13",
+   "origen": "RULE_ENGINE",
+   "intentos": "4",
+   "v28_por_intento": {
+    "1": [
+     "2026-11-02",
+     "2026-11-06"
+    ],
+    "2": [
+     "2026-11-02",
+     "2026-11-06"
+    ],
+    "3": [
+     "2026-11-02",
+     "2026-11-06"
+    ]
+   },
+   "desenlace": "RESPALDO",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_B_G",
+   "perfil": "O14",
+   "origen": "AI",
+   "intentos": "1",
+   "v28_por_intento": {
+    "1": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_B_P",
+   "perfil": "O19",
+   "origen": "AI",
+   "intentos": "1",
+   "v28_por_intento": {
+    "1": []
+   },
+   "desenlace": "IA",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  },
+  {
+   "ejecucion": "R2_B_P",
+   "perfil": "O20",
+   "origen": "RULE_ENGINE",
+   "intentos": "4",
+   "v28_por_intento": {
+    "1": [
+     "2026-11-02",
+     "2026-11-04",
+     "2026-11-06"
+    ],
+    "2": [
+     "2026-11-02",
+     "2026-11-06"
+    ],
+    "3": [
+     "2026-11-02",
+     "2026-11-06"
+    ]
+   },
+   "desenlace": "RESPALDO",
+   "insuficientes_publicadas": 0,
+   "inflado": []
+  }
+ ]
+}

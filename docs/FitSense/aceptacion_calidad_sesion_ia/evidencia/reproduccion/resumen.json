@@ -1,0 +1,927 @@
+{
+ "sesiones_qins": 17,
+ "rechazadas_por_v28": 17,
+ "lineas_exentas": 0,
+ "off_identicas": 10,
+ "celdas": [
+  {
+   "celda": "R1_A/O01",
+   "grupo": "R1_A_G",
+   "off_identico_a_etapa1": true,
+   "etapa1": {
+    "origen": "AI",
+    "intentos": "1",
+    "insuficientes": 3
+   },
+   "enforce": {
+    "origen": "RULE_ENGINE",
+    "intentos_total": "4",
+    "insuficientes_publicadas": 0,
+    "sesiones_publicadas": [
+     {
+      "fecha": "2026-11-02",
+      "enfoque": "FULL_BODY",
+      "ejercicios_trabajo": 6,
+      "series_efectivas": 18,
+      "clase": "COMPLETA"
+     },
+     {
+      "fecha": "2026-11-04",
+      "enfoque": "FULL_BODY",
+      "ejercicios_trabajo": 5,
+      "series_efectivas": 13,
+      "clase": "COMPLETA"
+     },
+     {
+      "fecha": "2026-11-06",
+      "enfoque": "FULL_BODY",
+      "ejercicios_trabajo": 5,
+      "series_efectivas": 14,
+      "clase": "COMPLETA"
+     }
+    ],
+    "v28_por_intento": {
+     "1": [
+      [
+       "2026-11-02",
+       "2",
+       "6"
+      ],
+      [
+       "2026-11-04",
+       "2",
+       "6"
+      ],
+      [
+       "2026-11-06",
+       "2",
+       "6"
+      ]
+     ],
+     "2": [
+      [
+       "2026-11-02",
+       "2",
+       "6"
+      ],
+      [
+       "2026-11-04",
+       "2",
+       "6"
+      ],
+      [
+       "2026-11-06",
+       "2",
+       "6"
+      ]
+     ],
+     "3": [
+      [
+       "2026-11-02",
+       "2",
+       "6"
+      ],
+      [
+       "2026-11-04",
+       "2",
+       "6"
+      ],
+      [
+       "2026-11-06",
+       "2",
+       "6"
+      ]
+     ]
+    },
+    "otros_motivos_por_intento": {
+     "1": [],
+     "2": [],
+     "3": []
+    },
+    "emparejamiento_replay": [
+     "EXACTO",
+     "REPITE_ANTERIOR",
+     "REPITE_ANTERIOR",
+     "EQUIVALENTE_ORDEN",
+     "REPITE_ANTERIOR",
+     "REPITE_ANTERIOR"
+    ]
+   },
+   "propuesta_publicada_en_etapa1_rechazada_por_v28": [
+    "2026-11-02",
+    "2026-11-04",
+    "2026-11-06"
+   ]
+  },
+  {
+   "celda": "R1_A/O07",
+   "grupo": "R1_A_G",
+   "off_identico_a_etapa1": true,
+   "etapa1": {
+    "origen": "AI",
+    "intentos": "1",
+    "insuficientes": 2
+   },
+   "enforce": {
+    "origen": "RULE_ENGINE",
+    "intentos_total": "4",
+    "insuficientes_publicadas": 0,
+    "sesiones_publicadas": [
+     {
+      "fecha": "2026-11-02",
+      "enfoque": "UPPER_BODY",
+      "ejercicios_trabajo": 4,
+      "series_efectivas": 8,
+      "clase": "CORTA_RAZONABLE"
+     },
+     {
+      "fecha": "2026-11-04",
+      "enfoque": "LOWER_BODY",
+      "ejercicios_trabajo": 4,
+      "series_efectivas": 8,
+      "clase": "CORTA_RAZONABLE"
+     },
+     {
+      "fecha": "2026-11-05",
+      "enfoque": "UPPER_BODY",
+      "ejercicios_trabajo": 4,
+      "series_efectivas": 8,
+      "clase": "CORTA_RAZONABLE"
+     },
+     {
+      "fecha": "2026-11-07",
+      "enfoque": "LOWER_BODY",
+      "ejercicios_trabajo": 4,
+      "series_efectivas": 8,
+      "clase": "CORTA_RAZONABLE"
+     }
+    ],
+    "v28_por_intento": {
+     "1": [
+      [
+       "2026-11-02",
+       "2",
+       "4"
+      ],
+      [
+       "2026-11-05",
+       "2",
+       "4"
+      ]
+     ],
+     "2": [
+      [
+       "2026-11-02",
+       "2",
+       "4"
+      ],
+      [
+       "2026-11-05",
+       "2",
+       "4"
+      ]
+     ],
+     "3": [
+      [
+       "2026-11-02",
+       "2",
+       "4"
+      ],
+      [
+       "2026-11-05",
+       "2",
+       "4"
+      ]
+     ]
+    },
+    "otros_motivos_por_intento": {
+     "1": [],
+     "2": [],
+     "3": []
+    },
+    "emparejamiento_replay": [
+     "EXACTO",
+     "REPITE_ANTERIOR",
+     "REPITE_ANTERIOR",
+     "EQUIVALENTE_ORDEN",
+     "REPITE_ANTERIOR",
+     "REPITE_ANTERIOR"
+    ]
+   },
+   "propuesta_publicada_en_etapa1_rechazada_por_v28": [
+    "2026-11-02",
+    "2026-11-05"
+   ]
+  },
+  {
+   "celda": "R1_A/O20",
+   "grupo": "R1_A_P",
+   "off_identico_a_etapa1": true,
+   "etapa1": {
+    "origen": "AI",
+    "intentos": "1",
+    "insuficientes": 1
+   },
+   "enforce": {
+    "origen": "RULE_ENGINE",
+    "intentos_total": "4",
+    "insuficientes_publicadas": 0,
+    "sesiones_publicadas": [
+     {
+      "fecha": "2026-11-02",
+      "enfoque": "FULL_BODY",
+      "ejercicios_trabajo": 5,
+      "series_efectivas": 14,
+      "clase": "COMPLETA"
+     },
+     {
+      "fecha": "2026-11-04",
+      "enfoque": "FULL_BODY",
+      "ejercicios_trabajo": 4,
+      "series_efectivas": 12,
+      "clase": "COMPLETA"
+     },
+     {
+      "fecha": "2026-11-06",
+      "enfoque": "FULL_BODY",
+      "ejercicios_trabajo": 4,
+      "series_efectivas": 12,
+      "clase": "COMPLETA"
+     }
+    ],
+    "v28_por_intento": {
+     "1": [
+      [
+       "2026-11-06",
+       "2",
+       "5"
+      ]
+     ],
+     "2": [
+      [
+       "2026-11-06",
+       "2",
+       "5"
+      ]
+     ],
+     "3": [
+      [
+       "2026-11-06",
+       "2",
+       "5"
+      ]
+     ]
+    },
+    "otros_motivos_por_intento": {
+     "1": [],
+     "2": [],
+     "3": []
+    },
+    "emparejamiento_replay": [
+     "EQUIVALENTE_ORDEN",
+     "REPITE_ANTERIOR",
+     "REPITE_ANTERIOR",
+     "NO_GRABADA"
+    ]
+   },
+   "propuesta_publicada_en_etapa1_rechazada_por_v28": [
+    "2026-11-06"
+   ]
+  },
+  {
+   "celda": "R1_B/O01",
+   "grupo": "R1_B_G",
+   "off_identico_a_etapa1": true,
+   "etapa1": {
+    "origen": "AI",
+    "intentos": "1",
+    "insuficientes": 1
+   },
+   "enforce": {
+    "origen": "RULE_ENGINE",
+    "intentos_total": "4",
+    "insuficientes_publicadas": 0,
+    "sesiones_publicadas": [
+     {
+      "fecha": "2026-11-02",
+      "enfoque": "FULL_BODY",
+      "ejercicios_trabajo": 6,
+      "series_efectivas": 18,
+      "clase": "COMPLETA"
+     },
+     {
+      "fecha": "2026-11-04",
+      "enfoque": "FULL_BODY",
+      "ejercicios_trabajo": 5,
+      "series_efectivas": 13,
+      "clase": "COMPLETA"
+     },
+     {
+      "fecha": "2026-11-06",
+      "enfoque": "FULL_BODY",
+      "ejercicios_trabajo": 5,
+      "series_efectivas": 14,
+      "clase": "COMPLETA"
+     }
+    ],
+    "v28_por_intento": {
+     "1": [
+      [
+       "2026-11-04",
+       "2",
+       "5"
+      ]
+     ],
+     "2": [
+      [
+       "2026-11-04",
+       "2",
+       "5"
+      ]
+     ],
+     "3": [
+      [
+       "2026-11-04",
+       "2",
+       "5"
+      ]
+     ]
+    },
+    "otros_motivos_por_intento": {
+     "1": [],
+     "2": [],
+     "3": []
+    },
+    "emparejamiento_replay": [
+     "EXACTO",
+     "REPITE_ANTERIOR",
+     "REPITE_ANTERIOR"
+    ]
+   },
+   "propuesta_publicada_en_etapa1_rechazada_por_v28": [
+    "2026-11-04"
+   ]
+  },
+  {
+   "celda": "R2_A/O07",
+   "grupo": "R2_A_G",
+   "off_identico_a_etapa1": true,
+   "etapa1": {
+    "origen": "AI",
+    "intentos": "2",
+    "insuficientes": 2
+   },
+   "enforce": {
+    "origen": "RULE_ENGINE",
+    "intentos_total": "4",
+    "insuficientes_publicadas": 0,
+    "sesiones_publicadas": [
+     {
+      "fecha": "2026-11-02",
+      "enfoque": "UPPER_BODY",
+      "ejercicios_trabajo": 4,
+      "series_efectivas": 8,
+      "clase": "CORTA_RAZONABLE"
+     },
+     {
+      "fecha": "2026-11-04",
+      "enfoque": "LOWER_BODY",
+      "ejercicios_trabajo": 4,
+      "series_efectivas": 8,
+      "clase": "CORTA_RAZONABLE"
+     },
+     {
+      "fecha": "2026-11-05",
+      "enfoque": "UPPER_BODY",
+      "ejercicios_trabajo": 4,
+      "series_efectivas": 8,
+      "clase": "CORTA_RAZONABLE"
+     },
+     {
+      "fecha": "2026-11-07",
+      "enfoque": "LOWER_BODY",
+      "ejercicios_trabajo": 4,
+      "series_efectivas": 8,
+      "clase": "CORTA_RAZONABLE"
+     }
+    ],
+    "v28_por_intento": {
+     "1": [
+      [
+       "2026-11-02",
+       "2",
+       "4"
+      ],
+      [
+       "2026-11-05",
+       "2",
+       "4"
+      ]
+     ],
+     "2": [
+      [
+       "2026-11-02",
+       "2",
+       "4"
+      ],
+      [
+       "2026-11-05",
+       "2",
+       "4"
+      ]
+     ],
+     "3": [
+      [
+       "2026-11-02",
+       "2",
+       "4"
+      ],
+      [
+       "2026-11-05",
+       "2",
+       "4"
+      ]
+     ]
+    },
+    "otros_motivos_por_intento": {
+     "1": [
+      "V24"
+     ],
+     "2": [],
+     "3": []
+    },
+    "emparejamiento_replay": [
+     "EQUIVALENTE_ORDEN",
+     "CONTINUACION_GRABADA",
+     "REPITE_ANTERIOR"
+    ]
+   },
+   "propuesta_publicada_en_etapa1_rechazada_por_v28": [
+    "2026-11-02",
+    "2026-11-05"
+   ]
+  },
+  {
+   "celda": "R2_A/O20",
+   "grupo": "R2_A_P",
+   "off_identico_a_etapa1": true,
+   "etapa1": {
+    "origen": "AI",
+    "intentos": "1",
+    "insuficientes": 1
+   },
+   "enforce": {
+    "origen": "RULE_ENGINE",
+    "intentos_total": "4",
+    "insuficientes_publicadas": 0,
+    "sesiones_publicadas": [
+     {
+      "fecha": "2026-11-02",
+      "enfoque": "FULL_BODY",
+      "ejercicios_trabajo": 5,
+      "series_efectivas": 14,
+      "clase": "COMPLETA"
+     },
+     {
+      "fecha": "2026-11-04",
+      "enfoque": "FULL_BODY",
+      "ejercicios_trabajo": 4,
+      "series_efectivas": 12,
+      "clase": "COMPLETA"
+     },
+     {
+      "fecha": "2026-11-06",
+      "enfoque": "FULL_BODY",
+      "ejercicios_trabajo": 4,
+      "series_efectivas": 12,
+      "clase": "COMPLETA"
+     }
+    ],
+    "v28_por_intento": {
+     "1": [
+      [
+       "2026-11-04",
+       "2",
+       "6"
+      ]
+     ],
+     "2": [
+      [
+       "2026-11-04",
+       "2",
+       "6"
+      ]
+     ],
+     "3": [
+      [
+       "2026-11-04",
+       "2",
+       "6"
+      ]
+     ]
+    },
+    "otros_motivos_por_intento": {
+     "1": [],
+     "2": [],
+     "3": []
+    },
+    "emparejamiento_replay": [
+     "EQUIVALENTE_ORDEN",
+     "REPITE_ANTERIOR",
+     "REPITE_ANTERIOR",
+     "NO_GRABADA"
+    ]
+   },
+   "propuesta_publicada_en_etapa1_rechazada_por_v28": [
+    "2026-11-04"
+   ]
+  },
+  {
+   "celda": "R2_B/O05",
+   "grupo": "R2_B_G",
+   "off_identico_a_etapa1": true,
+   "etapa1": {
+    "origen": "AI",
+    "intentos": "1",
+    "insuficientes": 1
+   },
+   "enforce": {
+    "origen": "RULE_ENGINE",
+    "intentos_total": "4",
+    "insuficientes_publicadas": 0,
+    "sesiones_publicadas": [
+     {
+      "fecha": "2026-11-02",
+      "enfoque": "UPPER_BODY",
+      "ejercicios_trabajo": 6,
+      "series_efectivas": 15,
+      "clase": "COMPLETA"
+     },
+     {
+      "fecha": "2026-11-03",
+      "enfoque": "LOWER_BODY",
+      "ejercicios_trabajo": 6,
+      "series_efectivas": 14,
+      "clase": "COMPLETA"
+     },
+     {
+      "fecha": "2026-11-05",
+      "enfoque": "UPPER_BODY",
+      "ejercicios_trabajo": 6,
+      "series_efectivas": 15,
+      "clase": "COMPLETA"
+     },
+     {
+      "fecha": "2026-11-07",
+      "enfoque": "LOWER_BODY",
+      "ejercicios_trabajo": 6,
+      "series_efectivas": 14,
+      "clase": "COMPLETA"
+     }
+    ],
+    "v28_por_intento": {
+     "1": [
+      [
+       "2026-11-07",
+       "2",
+       "5"
+      ]
+     ],
+     "2": [
+      [
+       "2026-11-07",
+       "2",
+       "5"
+      ]
+     ],
+     "3": [
+      [
+       "2026-11-07",
+       "2",
+       "5"
+      ]
+     ]
+    },
+    "otros_motivos_por_intento": {
+     "1": [],
+     "2": [],
+     "3": []
+    },
+    "emparejamiento_replay": [
+     "EQUIVALENTE_ORDEN",
+     "REPITE_ANTERIOR",
+     "REPITE_ANTERIOR",
+     "NO_GRABADA",
+     "EQUIVALENTE_ORDEN",
+     "REPITE_ANTERIOR",
+     "REPITE_ANTERIOR",
+     "EQUIVALENTE_ORDEN",
+     "REPITE_ANTERIOR",
+     "REPITE_ANTERIOR"
+    ]
+   },
+   "propuesta_publicada_en_etapa1_rechazada_por_v28": [
+    "2026-11-07"
+   ]
+  },
+  {
+   "celda": "R2_B/O07",
+   "grupo": "R2_B_G",
+   "off_identico_a_etapa1": true,
+   "etapa1": {
+    "origen": "AI",
+    "intentos": "1",
+    "insuficientes": 2
+   },
+   "enforce": {
+    "origen": "RULE_ENGINE",
+    "intentos_total": "4",
+    "insuficientes_publicadas": 0,
+    "sesiones_publicadas": [
+     {
+      "fecha": "2026-11-02",
+      "enfoque": "UPPER_BODY",
+      "ejercicios_trabajo": 4,
+      "series_efectivas": 8,
+      "clase": "CORTA_RAZONABLE"
+     },
+     {
+      "fecha": "2026-11-04",
+      "enfoque": "LOWER_BODY",
+      "ejercicios_trabajo": 4,
+      "series_efectivas": 8,
+      "clase": "CORTA_RAZONABLE"
+     },
+     {
+      "fecha": "2026-11-05",
+      "enfoque": "UPPER_BODY",
+      "ejercicios_trabajo": 4,
+      "series_efectivas": 8,
+      "clase": "CORTA_RAZONABLE"
+     },
+     {
+      "fecha": "2026-11-07",
+      "enfoque": "LOWER_BODY",
+      "ejercicios_trabajo": 4,
+      "series_efectivas": 8,
+      "clase": "CORTA_RAZONABLE"
+     }
+    ],
+    "v28_por_intento": {
+     "1": [
+      [
+       "2026-11-02",
+       "2",
+       "4"
+      ],
+      [
+       "2026-11-05",
+       "2",
+       "4"
+      ]
+     ],
+     "2": [
+      [
+       "2026-11-02",
+       "2",
+       "4"
+      ],
+      [
+       "2026-11-05",
+       "2",
+       "4"
+      ]
+     ],
+     "3": [
+      [
+       "2026-11-02",
+       "2",
+       "4"
+      ],
+      [
+       "2026-11-05",
+       "2",
+       "4"
+      ]
+     ]
+    },
+    "otros_motivos_por_intento": {
+     "1": [],
+     "2": [],
+     "3": []
+    },
+    "emparejamiento_replay": [
+     "EQUIVALENTE_ORDEN",
+     "REPITE_ANTERIOR",
+     "REPITE_ANTERIOR",
+     "NO_GRABADA",
+     "EQUIVALENTE_ORDEN",
+     "REPITE_ANTERIOR",
+     "REPITE_ANTERIOR",
+     "EQUIVALENTE_ORDEN",
+     "REPITE_ANTERIOR",
+     "REPITE_ANTERIOR"
+    ]
+   },
+   "propuesta_publicada_en_etapa1_rechazada_por_v28": [
+    "2026-11-02",
+    "2026-11-05"
+   ]
+  },
+  {
+   "celda": "R2_B/O13",
+   "grupo": "R2_B_G",
+   "off_identico_a_etapa1": true,
+   "etapa1": {
+    "origen": "AI",
+    "intentos": "1",
+    "insuficientes": 2
+   },
+   "enforce": {
+    "origen": "RULE_ENGINE",
+    "intentos_total": "4",
+    "insuficientes_publicadas": 0,
+    "sesiones_publicadas": [
+     {
+      "fecha": "2026-11-02",
+      "enfoque": "FULL_BODY",
+      "ejercicios_trabajo": 7,
+      "series_efectivas": 18,
+      "clase": "COMPLETA"
+     },
+     {
+      "fecha": "2026-11-04",
+      "enfoque": "FULL_BODY",
+      "ejercicios_trabajo": 5,
+      "series_efectivas": 12,
+      "clase": "CORTA_RAZONABLE"
+     },
+     {
+      "fecha": "2026-11-06",
+      "enfoque": "FULL_BODY",
+      "ejercicios_trabajo": 5,
+      "series_efectivas": 12,
+      "clase": "CORTA_RAZONABLE"
+     }
+    ],
+    "v28_por_intento": {
+     "1": [
+      [
+       "2026-11-02",
+       "2",
+       "5"
+      ],
+      [
+       "2026-11-06",
+       "2",
+       "5"
+      ]
+     ],
+     "2": [
+      [
+       "2026-11-02",
+       "2",
+       "5"
+      ],
+      [
+       "2026-11-06",
+       "2",
+       "5"
+      ]
+     ],
+     "3": [
+      [
+       "2026-11-02",
+       "2",
+       "5"
+      ],
+      [
+       "2026-11-06",
+       "2",
+       "5"
+      ]
+     ]
+    },
+    "otros_motivos_por_intento": {
+     "1": [],
+     "2": [],
+     "3": []
+    },
+    "emparejamiento_replay": [
+     "EQUIVALENTE_ORDEN",
+     "REPITE_ANTERIOR",
+     "REPITE_ANTERIOR",
+     "NO_GRABADA",
+     "EQUIVALENTE_ORDEN",
+     "REPITE_ANTERIOR",
+     "REPITE_ANTERIOR",
+     "EQUIVALENTE_ORDEN",
+     "REPITE_ANTERIOR",
+     "REPITE_ANTERIOR"
+    ]
+   },
+   "propuesta_publicada_en_etapa1_rechazada_por_v28": [
+    "2026-11-02",
+    "2026-11-06"
+   ]
+  },
+  {
+   "celda": "R2_B/O20",
+   "grupo": "R2_B_P",
+   "off_identico_a_etapa1": true,
+   "etapa1": {
+    "origen": "AI",
+    "intentos": "2",
+    "insuficientes": 2
+   },
+   "enforce": {
+    "origen": "RULE_ENGINE",
+    "intentos_total": "4",
+    "insuficientes_publicadas": 0,
+    "sesiones_publicadas": [
+     {
+      "fecha": "2026-11-02",
+      "enfoque": "FULL_BODY",
+      "ejercicios_trabajo": 5,
+      "series_efectivas": 14,
+      "clase": "COMPLETA"
+     },
+     {
+      "fecha": "2026-11-04",
+      "enfoque": "FULL_BODY",
+      "ejercicios_trabajo": 4,
+      "series_efectivas": 12,
+      "clase": "COMPLETA"
+     },
+     {
+      "fecha": "2026-11-06",
+      "enfoque": "FULL_BODY",
+      "ejercicios_trabajo": 4,
+      "series_efectivas": 12,
+      "clase": "COMPLETA"
+     }
+    ],
+    "v28_por_intento": {
+     "1": [
+      [
+       "2026-11-02",
+       "2",
+       "6"
+      ],
+      [
+       "2026-11-04",
+       "2",
+       "6"
+      ],
+      [
+       "2026-11-06",
+       "2",
+       "6"
+      ]
+     ],
+     "2": [
+      [
+       "2026-11-02",
+       "2",
+       "6"
+      ],
+      [
+       "2026-11-06",
+       "2",
+       "6"
+      ]
+     ],
+     "3": [
+      [
+       "2026-11-02",
+       "2",
+       "6"
+      ],
+      [
+       "2026-11-06",
+       "2",
+       "6"
+      ]
+     ]
+    },
+    "otros_motivos_por_intento": {
+     "1": [
+      "V15"
+     ],
+     "2": [],
+     "3": []
+    },
+    "emparejamiento_replay": [
+     "EQUIVALENTE_ORDEN",
+     "CONTINUACION_GRABADA",
+     "REPITE_ANTERIOR",
+     "NO_GRABADA"
+    ]
+   },
+   "propuesta_publicada_en_etapa1_rechazada_por_v28": [
+    "2026-11-02",
+    "2026-11-06"
+   ]
+  }
+ ]
+}

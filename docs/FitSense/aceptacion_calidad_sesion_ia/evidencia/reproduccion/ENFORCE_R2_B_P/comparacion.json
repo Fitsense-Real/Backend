@@ -1,0 +1,279 @@
+{
+ "O20": {
+  "identico": false,
+  "campos": {
+   "origen": false,
+   "intentos": false,
+   "politica": true,
+   "sesiones": false
+  },
+  "grabado": {
+   "origen": "AI",
+   "intentos": "2",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "FULL_BODY",
+     "minutos": "18",
+     "ejercicios": [
+      [
+       "1155",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "116",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 6
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "FULL_BODY",
+     "minutos": "22",
+     "ejercicios": [
+      [
+       "1263",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "147",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1256",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 8
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "FULL_BODY",
+     "minutos": "18",
+     "ejercicios": [
+      [
+       "1096",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "114",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 6
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 1 de IA rechazado para el usuario 2: [V15: el entrenamiento del 2026-11-04 tiene enfoque FULL_BODY y solo trabaja [upper legs]. Debe cubrir al menos 2 grupos distintos de: [chest, back, upper legs, shoulders, waist].]"
+    },
+    {
+     "intento": "2",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  },
+  "reproducido": {
+   "origen": "RULE_ENGINE",
+   "intentos": "4",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "FULL_BODY",
+     "minutos": "35",
+     "ejercicios": [
+      [
+       "144",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1073",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1179",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "119",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "745",
+       "SETS_REPS",
+       "2",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 5,
+     "series_efectivas": 14
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "FULL_BODY",
+     "minutos": "32",
+     "ejercicios": [
+      [
+       "933",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "143",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "877",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "702",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 12
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "FULL_BODY",
+     "minutos": "32",
+     "ejercicios": [
+      [
+       "1098",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "673",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "714",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "739",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 12
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 1 de IA rechazado para el usuario 1: [V15: el entrenamiento del 2026-11-04 tiene enfoque FULL_BODY y solo trabaja [upper legs]. Debe cubrir al menos 2 grupos distintos de: [chest, back, upper legs, shoulders, waist]., V28: el entrenamiento del 2026-11-02 tiene 2 ejercicios de trabajo y 6 series efectivas, y el minimo tecnico de calidad de una sesion es 3 ejercicios de trabajo y 6 series efectivas (movilidad, estiramientos y complementos no cuentan). Anade un ejercicio de trabajo del enfoque FULL_BODY con la dosis de su clase y dentro de los techos. No subas series ni repeticiones de los que ya tiene ni alargues los descansos para llegar., V28: el entrenamiento del 2026-11-04 tiene 2 ejercicios de trabajo y 6 series efectivas, y el minimo tecnico de calidad de una sesion es 3 ejercicios de trabajo y 6 series efectivas (movilidad, estiramientos y complementos no cuentan). Anade un ejercicio de trabajo del enfoque FULL_BODY con la dosis de su clase y dentro de los techos. No subas series ni repeticiones de los que ya tiene ni alargues los descansos para llegar., V28: el entrenamiento del 2026-11-06 tiene 2 ejercicios de trabajo y 6 series efectivas, y el minimo tecnico de calidad de una sesion es 3 ejercicios de trabajo y 6 series efectivas (movilidad, estiramientos y complementos no cuentan). Anade un ejercicio de trabajo del enfoque FULL_BODY con la dosis de su clase y dentro de los techos. No subas series ni repeticiones de los que ya tiene ni alargues los descansos para llegar.]"
+    },
+    {
+     "intento": "2",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 2 de IA rechazado para el usuario 1: [V28: el entrenamiento del 2026-11-02 tiene 2 ejercicios de trabajo y 6 series efectivas, y el minimo tecnico de calidad de una sesion es 3 ejercicios de trabajo y 6 series efectivas (movilidad, estiramientos y complementos no cuentan). Anade un ejercicio de trabajo del enfoque FULL_BODY con la dosis de su clase y dentro de los techos. No subas series ni repeticiones de los que ya tiene ni alargues los descansos para llegar., V28: el entrenamiento del 2026-11-06 tiene 2 ejercicios de trabajo y 6 series efectivas, y el minimo tecnico de calidad de una sesion es 3 ejercicios de trabajo y 6 series efectivas (movilidad, estiramientos y complementos no cuentan). Anade un ejercicio de trabajo del enfoque FULL_BODY con la dosis de su clase y dentro de los techos. No subas series ni repeticiones de los que ya tiene ni alargues los descansos para llegar.]"
+    },
+    {
+     "intento": "3",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 3 de IA rechazado para el usuario 1: [V28: el entrenamiento del 2026-11-02 tiene 2 ejercicios de trabajo y 6 series efectivas, y el minimo tecnico de calidad de una sesion es 3 ejercicios de trabajo y 6 series efectivas (movilidad, estiramientos y complementos no cuentan). Anade un ejercicio de trabajo del enfoque FULL_BODY con la dosis de su clase y dentro de los techos. No subas series ni repeticiones de los que ya tiene ni alargues los descansos para llegar., V28: el entrenamiento del 2026-11-06 tiene 2 ejercicios de trabajo y 6 series efectivas, y el minimo tecnico de calidad de una sesion es 3 ejercicios de trabajo y 6 series efectivas (movilidad, estiramientos y complementos no cuentan). Anade un ejercicio de trabajo del enfoque FULL_BODY con la dosis de su clase y dentro de los techos. No subas series ni repeticiones de los que ya tiene ni alargues los descansos para llegar.]"
+    }
+   ]
+  }
+ }
+}

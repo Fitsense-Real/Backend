@@ -1,0 +1,7 @@
+id,ciclo,tipo,sesion_origen,exercise_id,antes,despues,volumen_antes,volumen_despues,volumen_base_oraculo,techo_oraculo,techo_backend,volumen_base_backend,estado_reserva,condiciones,problemas
+O19,3,PROGRESION,7,1097,"{""descanso"": 150, ""reps"": 6, ""segundos"": null, ""series"": 3}","{""descanso"": 150, ""reps"": 7, ""segundos"": null, ""series"": 3}",60,63,60,66,66,60,,S=100.00 O=100.00,-
+O19,4,PROGRESION,12,1138,"{""descanso"": 150, ""reps"": 6, ""segundos"": null, ""series"": 3}","{""descanso"": 150, ""reps"": 7, ""segundos"": null, ""series"": 3}",60,63,60,66,66,60,,S=100.00 O=100.00,-
+O19,5,PROGRESION,13,1097,"{""descanso"": 150, ""reps"": 7, ""segundos"": null, ""series"": 3}","{""descanso"": 150, ""reps"": 8, ""segundos"": null, ""series"": 3}",63,66,60,66,66,60,,S=100.00 O=100.00,-
+O19,6,PROGRESION,18,1138,"{""descanso"": 150, ""reps"": 7, ""segundos"": null, ""series"": 3}","{""descanso"": 150, ""reps"": 8, ""segundos"": null, ""series"": 3}",63,66,60,66,66,60,,S=100.00 O=100.00,-
+O20,3,PROGRESION,88,503,"{""descanso"": 90, ""reps"": 13, ""segundos"": null, ""series"": 2}","{""descanso"": 90, ""reps"": 14, ""segundos"": null, ""series"": 2}",62,64,62,68,68,62,,S=100.00 O=100.00,-
+O20,5,PROGRESION,94,503,"{""descanso"": 90, ""reps"": 14, ""segundos"": null, ""series"": 2}","{""descanso"": 90, ""reps"": 15, ""segundos"": null, ""series"": 2}",64,66,62,68,68,62,,S=100.00 O=100.00,-

@@ -1,0 +1,6 @@
+etiqueta,tipo,intento,prediction_id,tokens_entrada,tokens_salida,predict_time_s,ms,usd,usd_acumulado,estado
+O19/generacion,GENERACION,1,de1dhed0r1rzt0d2grsv164cer,-1,-1,-1.0,19497,0.129504,0.129504,COTA_POR_TOPE
+O19/ciclo1,ADAPTACION,1,vvttre7k11rzy0d2grsvsyfvz0,-1,-1,7.476121,9244,0.128113,0.257617,COTA_POR_TOPE
+O20/generacion,GENERACION,1,gzrvkja2g9rzt0d2grt8ptsqtc,-1,-1,29.919252,30926,0.185089,0.442706,COTA_POR_TOPE
+O20/generacion,GENERACION,2,v6kzykxvr1rzy0d2grt8xbc80m,-1,-1,-1.0,20580,0.191897,0.634603,COTA_POR_TOPE
+O20/ciclo1,ADAPTACION,1,zhprxerhr1rzt0d2grtr3xdab4,-1,-1,16.910953,17648,0.183811,0.818414,COTA_POR_TOPE

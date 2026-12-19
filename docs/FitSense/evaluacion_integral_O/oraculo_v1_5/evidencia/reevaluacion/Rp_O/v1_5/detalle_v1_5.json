@@ -1,0 +1,311 @@
+{
+ "O01": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O02": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O03": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O04": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O05": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O06": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O07": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O08": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O09": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O10": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O11": {},
+ "O12": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O13": {
+  "a7_clase": "PROGRESION_APAGADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O14": {
+  "a7_clase": "PROGRESION_APAGADA_CON_RECUPERACION",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O15": {
+  "a7_clase": "PROGRESION_EJECUTADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O16": {
+  "a7_clase": "PROGRESION_EJECUTADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O17": {
+  "a7_clase": "PROGRESION_EJECUTADA",
+  "progresion_bloqueada_justificada": [],
+  "sust_seg_1_justificadas": []
+ },
+ "O18": {
+  "a7_clase": "PROGRESION_EJECUTADA_Y_BLOQUEO_JUSTIFICADO",
+  "progresion_bloqueada_justificada": [
+   {
+    "ciclo": 21,
+    "motivo": "PROGRESION de 1334 3x12: paso minimo +3 de 192 = 1.6 %; 195 > techo 193; PROGRESION de 1032 3x12: paso minimo +3 de 192 = 1.6 %; 195 > techo 193; PROGRESION de 327 3x10: paso minimo +3 de 192 = 1.6 %; 195 > techo 193; PROGRESION de 725 3x10: paso minimo +3 de 192 = 1.6 %; 195 > techo 193; PROGRESION de 477 2x15: paso minimo +2 de 192 = 1.0 %; 194 > techo 193; PROGRESION de 273 3x10: paso minimo +3 de 192 = 1.6 %; 195 > techo 193",
+    "sesion": 112
+   }
+  ],
+  "sust_seg_1_justificadas": []
+ },
+ "O19": {
+  "a7_clase": "PROGRESION_EJECUTADA_Y_BLOQUEO_JUSTIFICADO",
+  "progresion_bloqueada_justificada": [
+   {
+    "ciclo": 7,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 138
+   },
+   {
+    "ciclo": 8,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 141
+   },
+   {
+    "ciclo": 8,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1114 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 143
+   },
+   {
+    "ciclo": 9,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 144
+   },
+   {
+    "ciclo": 9,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1114 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 146
+   },
+   {
+    "ciclo": 10,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 147
+   },
+   {
+    "ciclo": 10,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1114 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 149
+   },
+   {
+    "ciclo": 11,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 150
+   },
+   {
+    "ciclo": 11,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1114 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 152
+   },
+   {
+    "ciclo": 12,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 153
+   },
+   {
+    "ciclo": 12,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1114 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 155
+   },
+   {
+    "ciclo": 13,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 156
+   },
+   {
+    "ciclo": 13,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1114 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 158
+   },
+   {
+    "ciclo": 14,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 159
+   },
+   {
+    "ciclo": 14,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1114 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 161
+   },
+   {
+    "ciclo": 15,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 162
+   },
+   {
+    "ciclo": 15,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1114 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 164
+   },
+   {
+    "ciclo": 16,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 165
+   },
+   {
+    "ciclo": 16,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1114 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 167
+   },
+   {
+    "ciclo": 17,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 168
+   },
+   {
+    "ciclo": 17,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1114 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 170
+   },
+   {
+    "ciclo": 18,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 171
+   },
+   {
+    "ciclo": 18,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1114 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 173
+   },
+   {
+    "ciclo": 19,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 174
+   },
+   {
+    "ciclo": 19,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1114 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 176
+   },
+   {
+    "ciclo": 20,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 177
+   },
+   {
+    "ciclo": 20,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1114 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 179
+   },
+   {
+    "ciclo": 21,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 180
+   },
+   {
+    "ciclo": 21,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1114 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 182
+   },
+   {
+    "ciclo": 22,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 183
+   },
+   {
+    "ciclo": 22,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1114 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 185
+   },
+   {
+    "ciclo": 23,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 186
+   },
+   {
+    "ciclo": 23,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1114 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 188
+   },
+   {
+    "ciclo": 24,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 189
+   },
+   {
+    "ciclo": 24,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1114 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 191
+   },
+   {
+    "ciclo": 25,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 192
+   },
+   {
+    "ciclo": 25,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1114 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 194
+   },
+   {
+    "ciclo": 26,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1263 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 195
+   },
+   {
+    "ciclo": 26,
+    "motivo": "PROGRESION de 494 3x8: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 775 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85; PROGRESION de 1114 3x6: paso minimo +3 de 84 = 3.6 %; 87 > techo 85",
+    "sesion": 197
+   }
+  ],
+  "sust_seg_1_justificadas": []
+ },
+ "O20": {
+  "a7_clase": "PROGRESION_EJECUTADA_Y_BLOQUEO_JUSTIFICADO",
+  "progresion_bloqueada_justificada": [
+   {
+    "ciclo": 8,
+    "motivo": "PROGRESION de 1111 3x8: paso minimo +3 de 78 = 3.8 %; 81 > techo 79; PROGRESION de 143 3x6: paso minimo +3 de 78 = 3.8 %; 81 > techo 79; PROGRESION de 142 3x6: paso minimo +3 de 78 = 3.8 %; 81 > techo 79; PROGRESION de 739 3x6: paso minimo +3 de 78 = 3.8 %; 81 > techo 79",
+    "sesion": 223
+   },
+   {
+    "ciclo": 8,
+    "motivo": "PROGRESION de 1179 3x6: paso minimo +3 de 54 = 5.6 % > 5 %; PROGRESION de 673 3x6: paso minimo +3 de 54 = 5.6 % > 5 %; PROGRESION de 714 3x6: paso minimo +3 de 54 = 5.6 % > 5 %",
+    "sesion": 224
+   }
+  ],
+  "sust_seg_1_justificadas": []
+ }
+}

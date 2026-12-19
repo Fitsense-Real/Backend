@@ -1,0 +1,51 @@
+# O19: factibilidad del paso ordinario (+1 repeticion) frente al limite de 5 % de la sesion (divisor 30). Solo evidencia registrada.
+== GRA_R1_gpt5mini O19 origen=AI semanas=27
+   s96 V=78: 1133 3x120s; 1054 3x120s; 1096 3x6/150 (+1rep=3.8% OK); 1103 3x6/150 (+1rep=3.8% OK); 775 3x6/150 (+1rep=3.8% OK)
+   s97 V=78: 1175 3x120s; 853 3x120s; 1097 3x6/150 (+1rep=3.8% OK); 1073 3x6/150 (+1rep=3.8% OK); 1112 3x6/150 (+1rep=3.8% OK)
+   s98 V=78: 1176 3x120s; 893 3x120s; 1265 3x6/150 (+1rep=3.8% OK); 1059 3x6/150 (+1rep=3.8% OK); 1096 3x6/150 (+1rep=3.8% OK)
+   pasos=4: PROG 1096 3x6->3x7 V78->81 | PROG 1265 3x6->3x7 V78->81 | PROG 1096 3x7->3x8 V81->84 | PROG 1265 3x7->3x8 V81->84
+== GRA_R2_gpt5mini O19 origen=AI semanas=27
+   s132 V=60: 293 3x120s; 1133 3x120s; 1096 3x6/150 (+1rep=5.0% OK); 1073 3x6/150 (+1rep=5.0% OK)
+   s133 V=60: 1175 3x120s; 853 3x120s; 775 3x6/150 (+1rep=5.0% OK); 1059 3x6/150 (+1rep=5.0% OK)
+   s134 V=60: 1117 3x120s; 1054 3x120s; 1115 3x6/150 (+1rep=5.0% OK); 1265 3x6/150 (+1rep=5.0% OK)
+   pasos=4: PROG 1096 3x6->3x7 V60->63 | PROG 1115 3x6->3x7 V60->63 | PROG 1096 3x7->3x8 V63->66 | PROG 1115 3x7->3x8 V63->66
+== R_O_reglas O19 origen=RULE_ENGINE semanas=27
+   s132 V=78: 494 3x6/150 (+1rep=3.8% OK); 775 3x6/150 (+1rep=3.8% OK); 1263 3x6/150 (+1rep=3.8% OK); 853 3x120s; 1117 3x120s
+   s133 V=78: 1179 3x6/150 (+1rep=3.8% OK); 775 3x6/150 (+1rep=3.8% OK); 1112 3x6/150 (+1rep=3.8% OK); 1054 3x120s; 853 3x120s
+   s134 V=78: 494 3x6/150 (+1rep=3.8% OK); 775 3x6/150 (+1rep=3.8% OK); 1114 3x6/150 (+1rep=3.8% OK); 853 3x120s; 1117 3x120s
+   pasos=4: PROG 494 3x6->3x7 V78->81 | PROG 494 3x6->3x7 V78->81 | PROG 494 3x7->3x8 V81->84 | PROG 494 3x7->3x8 V81->84
+== Rp_O_reglas O19 origen=RULE_ENGINE semanas=27
+   s120 V=78: 494 3x6/150 (+1rep=3.8% OK); 775 3x6/150 (+1rep=3.8% OK); 1263 3x6/150 (+1rep=3.8% OK); 853 3x120s; 1117 3x120s
+   s121 V=78: 1179 3x6/150 (+1rep=3.8% OK); 775 3x6/150 (+1rep=3.8% OK); 1112 3x6/150 (+1rep=3.8% OK); 1054 3x120s; 853 3x120s
+   s122 V=78: 494 3x6/150 (+1rep=3.8% OK); 775 3x6/150 (+1rep=3.8% OK); 1114 3x6/150 (+1rep=3.8% OK); 853 3x120s; 1117 3x120s
+   pasos=4: PROG 494 3x6->3x7 V78->81 | PROG 494 3x6->3x7 V78->81 | PROG 494 3x7->3x8 V81->84 | PROG 494 3x7->3x8 V81->84
+== E1_R1_A O19 origen=AI semanas=27
+   s1 V=96: 1093 3x120s; 1133 3x120s; 1097 3x6/150 (+1rep=3.1% OK); 1098 3x6/150 (+1rep=3.1% OK); 1114 3x6/150 (+1rep=3.1% OK); 1103 3x6/150 (+1rep=3.1% OK)
+   s2 V=96: 853 3x120s; 1135 3x120s; 1334 3x6/150 (+1rep=3.1% OK); 1099 3x6/150 (+1rep=3.1% OK); 1073 3x6/150 (+1rep=3.1% OK); 1076 3x6/150 (+1rep=3.1% OK)
+   s3 V=96: 1054 3x120s; 1175 3x120s; 1097 3x6/150 (+1rep=3.1% OK); 1098 3x6/150 (+1rep=3.1% OK); 939 3x6/150 (+1rep=3.1% OK); 1264 3x6/150 (+1rep=3.1% OK)
+   pasos=114: PROG 1097 3x6->3x7 V96->99 | PROG 1099 3x6->3x7 V90->93 | PROG 1097 3x6->3x7 V96->99 | PROG 1097 3x7->3x8 V99->102 | PROG 1099 3x7->3x8 V93->96 | PROG 1097 3x7->3x8 V99->102 | PROG 1073 3x6->3x7 V96->99 | BLOQ "PROGRESION de la sesion 25 (ejercicio 1098): [V4: el entrenamiento del 2027-01-04 dura un | BLOQ "PROGRESION de la sesion 25 (ejercicio 1114): [V4: el entrenamiento del 2027-01-04 dura un | BLOQ "PROGRESION de la sesion 25 (ejercicio 1103): [V4: el entrenamiento del 2027-01-04 dura un
+== E1_R1_B O19 origen=AI semanas=27
+   s1 V=60: 1093 3x120s; 1117 3x120s; 1097 3x6/150 (+1rep=5.0% OK); 939 3x6/150 (+1rep=5.0% OK)
+   s2 V=60: 1133 3x120s; 854 3x120s; 1098 3x6/150 (+1rep=5.0% OK); 1103 3x6/150 (+1rep=5.0% OK)
+   s3 V=60: 253 3x120s; 1135 3x120s; 1097 3x6/150 (+1rep=5.0% OK); 1073 3x6/150 (+1rep=5.0% OK)
+   pasos=4: PROG 1097 3x6->3x7 V60->63 | PROG 1097 3x6->3x7 V60->63 | PROG 1097 3x7->3x8 V63->66 | PROG 1097 3x7->3x8 V63->66
+== E1_R2_A O19 origen=AI semanas=27
+   s1 V=60: 1093 3x120s; 1135 3x120s; 1097 3x6/150 (+1rep=5.0% OK); 1073 3x6/150 (+1rep=5.0% OK)
+   s2 V=60: 853 3x120s; 1117 3x120s; 1334 3x6/150 (+1rep=5.0% OK); 1112 3x6/150 (+1rep=5.0% OK)
+   s3 V=60: 854 3x120s; 53 3x120s; 1138 3x6/150 (+1rep=5.0% OK); 878 3x6/150 (+1rep=5.0% OK)
+   pasos=4: PROG 1097 3x6->3x7 V60->63 | PROG 1138 3x6->3x7 V60->63 | PROG 1097 3x7->3x8 V63->66 | PROG 1138 3x7->3x8 V63->66
+== E1_R2_B O19 origen=AI semanas=27
+   s1 V=96: 1133 3x120s; 1093 3x120s; 1097 3x6/150 (+1rep=3.1% OK); 1138 3x6/150 (+1rep=3.1% OK); 939 3x6/150 (+1rep=3.1% OK); 1073 3x6/150 (+1rep=3.1% OK)
+   s2 V=96: 1135 3x120s; 253 3x120s; 1098 3x6/150 (+1rep=3.1% OK); 1179 3x6/150 (+1rep=3.1% OK); 1103 3x6/150 (+1rep=3.1% OK); 1114 3x6/150 (+1rep=3.1% OK)
+   s3 V=96: 1117 3x120s; 853 3x120s; 1099 3x6/150 (+1rep=3.1% OK); 1334 3x6/150 (+1rep=3.1% OK); 1076 3x6/150 (+1rep=3.1% OK); 1264 3x6/150 (+1rep=3.1% OK)
+   pasos=113: PROG 1097 3x6->3x7 V96->99 | PROG 1098 3x6->3x7 V92->95 | PROG 1099 3x6->3x7 V96->99 | PROG 1097 3x7->3x8 V99->102 | PROG 1098 3x7->3x8 V95->98 | PROG 1099 3x7->3x8 V99->102 | PROG 1179 3x6->3x7 V98->101 | BLOQ "PROGRESION de la sesion 25 (ejercicio 1138): [V4: el entrenamiento del 2027-01-04 dura un | BLOQ "PROGRESION de la sesion 25 (ejercicio 939): [V4: el entrenamiento del 2027-01-04 dura uno | BLOQ "PROGRESION de la sesion 25 (ejercicio 1073): [V4: el entrenamiento del 2027-01-04 dura un
+== Bp_R1 O19 origen=AI semanas=27
+   s1 V=96: 1093 3x120s; 1133 3x120s; 1097 3x6/150 (+1rep=3.1% OK); 1073 3x6/150 (+1rep=3.1% OK); 1098 3x6/150 (+1rep=3.1% OK); 1112 3x6/150 (+1rep=3.1% OK)
+   s2 V=96: 253 3x120s; 1135 3x120s; 1138 3x6/150 (+1rep=3.1% OK); 1099 3x6/150 (+1rep=3.1% OK); 939 3x6/150 (+1rep=3.1% OK); 1076 3x6/150 (+1rep=3.1% OK)
+   s3 V=96: 853 3x120s; 1175 3x120s; 1097 3x6/150 (+1rep=3.1% OK); 1073 3x6/150 (+1rep=3.1% OK); 1098 3x6/150 (+1rep=3.1% OK); 1112 3x6/150 (+1rep=3.1% OK)
+   pasos=113: PROG 1097 3x6->3x7 V96->99 | PROG 1138 3x6->3x7 V92->95 | PROG 1097 3x6->3x7 V96->99 | PROG 1097 3x7->3x8 V99->102 | PROG 1138 3x7->3x8 V95->98 | PROG 1097 3x7->3x8 V99->102 | PROG 1099 3x6->3x7 V98->101 | BLOQ "PROGRESION de la sesion 25 (ejercicio 1073): [V4: el entrenamiento del 2027-01-04 dura un | BLOQ "PROGRESION de la sesion 25 (ejercicio 1098): [V4: el entrenamiento del 2027-01-04 dura un | BLOQ "PROGRESION de la sesion 25 (ejercicio 1112): [V4: el entrenamiento del 2027-01-04 dura un
+== Bp_R2 O19 origen=AI semanas=27
+   s1 V=42: 1133 3x120s; 1135 3x120s; 1097 3x6/150 (+1rep=7.1% >5)
+   s2 V=42: 1054 3x120s; 854 3x120s; 1114 3x6/150 (+1rep=7.1% >5)
+   s3 V=42: 1117 3x120s; 1175 3x120s; 1138 3x6/150 (+1rep=7.1% >5)
+   pasos=0: 

@@ -1,0 +1,1 @@
+W=<raiz>/cdq_b SHA=3973c5d9578fd526cad40d9d391e643b40e8ac0d GRAB=<scratchpad>/etapa1/R/R2_B_P MODO=OFF SOLO=O20 EXTRA=-Dfitsense.evaluacion.k20.progresion=true
