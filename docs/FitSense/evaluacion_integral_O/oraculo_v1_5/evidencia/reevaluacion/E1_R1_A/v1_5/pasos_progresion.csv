@@ -1,0 +1,15 @@
+id,ciclo,tipo,sesion_origen,exercise_id,antes,despues,volumen_antes,volumen_despues,volumen_base_oraculo,techo_oraculo,techo_backend,volumen_base_backend,estado_reserva,condiciones,problemas
+O14,4,RECUPERACION,143,1054,"{""descanso"": 60, ""reps"": null, ""segundos"": 90, ""series"": 2}","{""descanso"": 60, ""reps"": null, ""segundos"": 90, ""series"": 3}",63,66,66,72,72,66,,,-
+O19,3,PROGRESION,7,1097,"{""descanso"": 150, ""reps"": 6, ""segundos"": null, ""series"": 3}","{""descanso"": 150, ""reps"": 7, ""segundos"": null, ""series"": 3}",96,99,96,105,105,96,,S=100.00 O=100.00,-
+O19,4,PROGRESION,11,1099,"{""descanso"": 150, ""reps"": 6, ""segundos"": null, ""series"": 3}","{""descanso"": 150, ""reps"": 7, ""segundos"": null, ""series"": 3}",90,93,96,105,105,96,,S=100.00 O=100.00,-
+O19,5,PROGRESION,15,1097,"{""descanso"": 150, ""reps"": 6, ""segundos"": null, ""series"": 3}","{""descanso"": 150, ""reps"": 7, ""segundos"": null, ""series"": 3}",96,99,96,105,105,96,,S=100.00 O=100.00,-
+O19,6,PROGRESION,16,1097,"{""descanso"": 150, ""reps"": 7, ""segundos"": null, ""series"": 3}","{""descanso"": 150, ""reps"": 8, ""segundos"": null, ""series"": 3}",99,102,96,105,105,96,,S=100.00 O=100.00,-
+O19,7,PROGRESION,20,1099,"{""descanso"": 150, ""reps"": 7, ""segundos"": null, ""series"": 3}","{""descanso"": 150, ""reps"": 8, ""segundos"": null, ""series"": 3}",93,96,96,105,105,96,,S=100.00 O=100.00,-
+O19,8,PROGRESION,24,1097,"{""descanso"": 150, ""reps"": 7, ""segundos"": null, ""series"": 3}","{""descanso"": 150, ""reps"": 8, ""segundos"": null, ""series"": 3}",99,102,96,105,105,96,,S=100.00 O=100.00,-
+O19,9,PROGRESION,26,1073,"{""descanso"": 150, ""reps"": 6, ""segundos"": null, ""series"": 3}","{""descanso"": 150, ""reps"": 7, ""segundos"": null, ""series"": 3}",96,99,96,105,105,96,,S=100.00 O=100.00,-
+O19,11,PROGRESION,32,1073,"{""descanso"": 150, ""reps"": 7, ""segundos"": null, ""series"": 3}","{""descanso"": 150, ""reps"": 8, ""segundos"": null, ""series"": 3}",99,102,96,105,105,96,,S=100.00 O=100.00,-
+O19,13,PROGRESION,38,1076,"{""descanso"": 150, ""reps"": 6, ""segundos"": null, ""series"": 3}","{""descanso"": 150, ""reps"": 7, ""segundos"": null, ""series"": 3}",102,105,96,105,105,96,,S=100.00 O=100.00,-
+O20,3,PROGRESION,88,1256,"{""descanso"": 90, ""reps"": 13, ""segundos"": null, ""series"": 2}","{""descanso"": 90, ""reps"": 14, ""segundos"": null, ""series"": 2}",62,64,62,68,68,62,,S=100.00 O=100.00,-
+O20,4,PROGRESION,92,1182,"{""descanso"": 90, ""reps"": 13, ""segundos"": null, ""series"": 2}","{""descanso"": 90, ""reps"": 14, ""segundos"": null, ""series"": 2}",62,64,62,68,68,62,,S=100.00 O=100.00,-
+O20,5,PROGRESION,94,1256,"{""descanso"": 90, ""reps"": 14, ""segundos"": null, ""series"": 2}","{""descanso"": 90, ""reps"": 15, ""segundos"": null, ""series"": 2}",64,66,62,68,68,62,,S=100.00 O=100.00,-
+O20,6,PROGRESION,98,1182,"{""descanso"": 90, ""reps"": 14, ""segundos"": null, ""series"": 2}","{""descanso"": 90, ""reps"": 15, ""segundos"": null, ""series"": 2}",64,66,62,68,68,62,,S=100.00 O=100.00,-

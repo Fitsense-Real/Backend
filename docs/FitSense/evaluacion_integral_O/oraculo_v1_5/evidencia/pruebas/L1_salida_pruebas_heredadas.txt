@@ -1,0 +1,42 @@
+PASA     C-O03-A7_progresion      O03 A7_progresion          v1.1=APROBADO   v1.0=-          -
+PASA     C-O14-A7_progresion      O14 A7_progresion          v1.1=APROBADO   v1.0=-          -
+PASA     C-O01-A7_progresion      O01 A7_progresion          v1.1=NO APLICA  v1.0=-          -
+PASA     C-O15-A7_progresion      O15 A7_progresion          v1.1=APROBADO   v1.0=-          -
+PASA     C-O19-A8_reincorporacion O19 A8_reincorporacion     v1.1=APROBADO   v1.0=-          -
+PASA     C-O18-A6_mantenimiento   O18 A6_mantenimiento       v1.1=APROBADO   v1.0=-          -
+PASA     C-O18-A8_reincorporacion O18 A8_reincorporacion     v1.1=APROBADO   v1.0=-          -
+PASA     N1                       O03 A7_progresion          v1.1=FALLO      v1.0=FALLO      C3: RECUPERACION por encima de la referencia (899, 'SETS_REPS', 3, 6, None, 'None', 150) -
+PASA     N2                       O14 A7_progresion          v1.1=FALLO      v1.0=FALLO      C4: RECUPERACION por encima de la referencia (253, 'DURATION', 3, None, 90, 'None', 60) ->
+PASA     N3                       O03 A7_progresion          v1.1=FALLO      v1.0=FALLO      C3: paso de progresion con la progresion apagada
+PASA     N4                       O01 A7_progresion          v1.1=FALLO      v1.0=FALLO      C2: paso de progresion con la progresion apagada
+PASA     N5                       O03 A7_progresion          v1.1=FALLO      v1.0=FALLO      C3: paso de progresion con la progresion apagada
+PASA     N6                       O15 A7_progresion          v1.1=FALLO      v1.0=FALLO      C1: PROGRESION sin dos semanas medidas
+PASA     N7                       O15 A7_progresion          v1.1=FALLO      v1.0=FALLO      C2: PROGRESION no es +1 repeticion o +1 serie sobre 342: (342, 'SETS_REPS', 2, 10, None, '
+PASA     N8                       O19 A8_reincorporacion     v1.1=FALLO      v1.0=FALLO      C9: reincorporacion de 853 sin un paso de PROGRESION posterior a la retirada (C1)
+PASA     N9                       O19 A8_reincorporacion     v1.1=FALLO      v1.0=FALLO      C2: el retirado 853 vuelve sin paso de REINCORPORACION (restauracion automatica)
+PASA     N10                      O19 A8_reincorporacion     v1.1=FALLO      v1.0=FALLO      C9: el reincorporado 853 vuelve con (853, 'DURATION', 4, None, 120, 'None', 60) y no con s
+PASA     N11                      O19 A8_reincorporacion     v1.1=FALLO      v1.0=FALLO      C9: el reincorporado 853 no va al final de la sesion
+PASA     N12                      O18 A6_mantenimiento       v1.1=FALLO      v1.0=FALLO      C2 sesion 54: cambio sin orden ni paso registrado [] [] [] [] [1302]
+TODAS PASAN
+NO PASA  IDENTIDAD O_S                                                          DISTINTOS
+PASA     PRUEBAS NEGATIVAS v1.1 ejecutadas con v1.2                             19/19 PASA
+PASA     R1-C control: corrida REPLICATE con sus intentos tal cual              v1.2 APROBADO [-] · v1.1 APROBADO
+PASA     R1-V intento 1 real valido y publicable (v1.1 lo daria FALLO)          v1.2 APROBADO [-] · v1.1 FALLO
+PASA     R1-N negativa: adaptacion de la IA publicada sin intento publicable    v1.2 FALLO [C1: se publico una adaptacion de la IA sin ningun intento juzgado publicable] · v1.1 APROBADO
+HAY PRUEBAS QUE NO PASAN
+PASA     19 negativas de v1.1 ejecutadas con v1.3                     todas PASA
+NO PASA  identidad + R-1 de v1.2 ejecutadas con v1.3                  ALGUNA NO PASA
+PASA     CONTROL O12 R'_O sin mutar                                   v1.3 APROBADO · v1.2 FALLO
+PASA     D1 mas anadidos que retirados ante dolor                     {'A5_adaptacion_ia': 'FALLO'} [C1 sesion 182: ante dolor anade 9 [352, 992, 715, 755, 936, 253, 1000, 1002, 1003] retirando 8 [575, 591, 395, 1233, 11
+PASA     D2 trabajo que sube ante dolor                               {'A5_adaptacion_ia': 'FALLO'} [C1 sesion 182: mas trabajo ante dolor: aumentos [] trabajo 1686->6372]
+PASA     D3 anadido mas dificil que lo retirado                       {'A5_adaptacion_ia': 'FALLO'} [C1 sesion 182: anadido 1067 mas dificil (3) que lo retirado (max 2)]
+PASA     D4 el ejercicio que dolio vuelve                             {'A5_adaptacion_ia': 'FALLO', 'A10_seguridad_integridad': 'APROBADO'} [C1 sesion 182: dolor de sesion: siguen ejercicios de la sesion medida [575]]
+PASA     D5 fuera del dolor: sustituto de otro patron (O04)           {'A5_adaptacion_ia': 'FALLO'} [C1 sesion 47: sustituto de otro patron o grupo 529->1000]
+HAY PRUEBAS QUE NO PASAN
+PASA     IDENTIDAD v1.4 = v1.3 (corrida sin generacion_ia)                      identicos
+NO PASA  pruebas de v1.3 (19 negativas, R-1, D1-D5) con v1.4                    ALGUNA NO PASA
+PASA     G-C S1=RULE_ENGINE, llamadas=[('RESPUESTA', 'SI'), ('RESPUESTA', 'SI') A10 APROBADO [generacion inicial: RESPALDO DETERMINISTA (RULE_ENGINE) tras 3 llamada(s) de IA]
+PASA     G-V S1=AI, llamadas=[('RESPUESTA', 'NO')]                              A10 APROBADO [generacion inicial: PROPUESTA DE LA IA VALIDA (Replicate)]
+PASA     G-N S1=AI, llamadas=[('RESPUESTA', 'SI'), ('RESPUESTA', 'SI'), ('RESPU A10 FALLO [R-2: el plan S1 consta como generado por la IA y ninguna propuesta de generacion fue valida | generacion inic
+PASA     G-E S1=AI, llamadas=[('ERROR_PROVEEDOR', '')]                          A10 FALLO [R-2: el plan S1 consta como generado por la IA y ninguna propuesta de generacion fue valida | generacion inic
+HAY PRUEBAS QUE NO PASAN
