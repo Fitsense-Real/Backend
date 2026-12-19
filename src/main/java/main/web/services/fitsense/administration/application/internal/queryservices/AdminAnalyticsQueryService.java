@@ -283,7 +283,7 @@ public class AdminAnalyticsQueryService {
                   FROM weekly_user_metrics m
                   JOIN users u ON u.user_id = m.user_id
                 """.formatted(SemanasDeInvestigacion.ES_SEMANA_DE_RETIRADA,
-                SemanasDeInvestigacion.SESIONES_TRAS_RETIRADA, SemanasDeInvestigacion.ELEGIBLE) + where + " ORDER BY m.week_start_date", p,
+                SemanasDeInvestigacion.SESIONES_TRAS_RETIRADA, investigacion.elegible()) + where + " ORDER BY m.week_start_date", p,
                 (rs, i) -> new ParticipantAdherenceResource.Week(
                         rs.getObject("week_start_date", LocalDate.class), rs.getInt("week_number"),
                         rs.getBoolean("has_active_plan"), rs.getInt("scheduled_workouts"),

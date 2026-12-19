@@ -197,7 +197,7 @@ public class PlanGenerationOperationService {
                     GenerationFailureClassifier.TEXTO_PERFIL_INCOMPLETO);
         if (!iam.isEligibleForPlanGeneration(userId))
             throw new main.web.services.fitsense.planning.domain.exceptions.ParticipacionNoVigenteException(
-                    GenerationFailureClassifier.TEXTO_NO_GENERABLE);
+                    GenerationFailureClassifier.TEXTO_NO_GENERABLE, iam.motivoNoElegible(userId));
     }
 
     /** Solo el dueno la ve; para cualquier otro usuario no existe (404). */
