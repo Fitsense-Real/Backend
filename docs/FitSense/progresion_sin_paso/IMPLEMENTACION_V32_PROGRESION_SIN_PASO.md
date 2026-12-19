@@ -43,7 +43,14 @@ Ningún validador, prompt ni regla lee el campo nuevo.
 | **Equivalencia** | Se ejecutaron las mismas 6 ITs de progresión (34 pruebas) sobre `generation` 7de50769 sin el cambio y sobre la rama: `ProgresionIT`, `ProgresionReservaIT`, `ProgresionFactibilidadIT`, `RedisenoFatigaGmIT`, `ReparacionLinajeIT` y `O12DolorProgresionEncendidaIT`. Se compararon las 150 líneas de decisión: candidatos (`PROGRESION_CANDIDATOS`), pasos publicados (`PROGRESION usuario … sesion …`), bloqueos (`PROGRESION_BLOQUEADA`) y los volúmenes que imprime `ProgresionIT`. | **Idénticas** (SHA-256 `53748ff2…6f2b21` en los dos archivos de `evidencia/`) |
 | Regresión | `./mvnw verify -Pintegration` completa (ver la PR). | — |
 
-La equivalencia con los perfiles del bloque P de `EvaluacionK20IT`, que propone §3, se ejecuta cuando la rama ya incluye #122, porque el arnés llega con esa PR.
+**Equivalencia con el bloque P de `EvaluacionK20IT`** (O15–O20, progresión encendida, modos `DETERMINISTA` y `SIMULADA`, gratuitos y sin red). Se ejecutó el 19/12/2026 sobre `generation` 028141cc, que ya incluye #122, y sobre la rama. Se comparan **todas** las tablas exportadas tras normalizar las marcas de tiempo y los UUID, y tras quitar `progresion_sin_paso` de `conservation_report` (`evidencia/k20_bloque_P/`):
+
+| Modo | Filas comparadas | SHA-256 normalizado (base = rama) | `progresion_sin_paso` en la rama |
+|---|---|---|---|
+| DETERMINISTA | 6625 | `d781e14b6754…` = `d781e14b6754…` | 111 entradas en 60 informes: `SIN_CANDIDATO` 70 y `NO_PRIORITARIO` 41. Por ejercicio: `NO_SETS_REPS` 162, `SUPERA_TECHO` 102, `RANGO_AGOTADO` 85 y `PASO_SUPERA_LIMITE` 17 |
+| SIMULADA | 5532 | `82e6ed709f91…` = `82e6ed709f91…` | 44 entradas en 37 informes: `NO_PRIORITARIO` 41 y `SIN_CANDIDATO` 3 |
+
+Los planes, las sesiones, las adaptaciones y las métricas son **idénticos**. Lo único nuevo es el registro.
 
 ## 4. Lo que no hace
 
