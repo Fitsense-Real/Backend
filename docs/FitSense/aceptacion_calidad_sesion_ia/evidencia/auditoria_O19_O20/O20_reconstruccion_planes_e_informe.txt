@@ -1,0 +1,79 @@
+# O20 (Bp R2): plan anterior (28) y plan publicado (29)
+plan 28 w 82 2026-11-02 FULL_BODY src  status COMPLETED skip 
+    1263 pe=244 split squats                           quads          pat=KNEE_DOMINANT    dif=1 sets=3 reps=6 dur= rest=150
+     147 pe=245 band stiff leg deadlift                glutes         pat=HIP_HINGE        dif=1 sets=3 reps=6 dur= rest=150
+    1096 pe=246 push-up                                pectorals      pat=HORIZONTAL_PUSH  dif=1 sets=3 reps=6 dur= rest=150
+     116 pe=247 band fixed back underhand pulldown     lats           pat=VERTICAL_PULL    dif=1 sets=3 reps=6 dur= rest=150
+      99 pe=248 band front raise                       delts          pat=SHOULDER_RAISE   dif=1 sets=2 reps=10 dur= rest=90
+     503 pe=249 dead bug                               abs            pat=CORE_STABILITY   dif=1 sets=2 reps=13 dur= rest=90
+plan 28 w 83 2026-11-04 FULL_BODY src  status COMPLETED skip 
+     740 pe=250 dumbbell seated shoulder press (parall delts          pat=VERTICAL_PUSH    dif=1 sets=3 reps=6 dur= rest=150
+     781 pe=251 dumbbell upright row (back pov)        delts          pat=HORIZONTAL_PULL  dif=2 sets=3 reps=6 dur= rest=150
+     705 pe=252 dumbbell seated alternate shoulder     delts          pat=VERTICAL_PUSH    dif=1 sets=3 reps=6 dur= rest=150
+    1256 pe=253 spine twist                            abs            pat=TRUNK_ROTATION_LATERAL_FLEXION dif=1 sets=2 reps=13 dur= rest=90
+    1182 pe=254 shoulder tap                           abs            pat=CORE_STABILITY   dif=1 sets=2 reps=13 dur= rest=90
+     141 pe=255 band vertical pallof press             abs            pat=CORE_STABILITY   dif=1 sets=2 reps=13 dur= rest=90
+plan 28 w 84 2026-11-06 FULL_BODY src  status COMPLETED skip 
+     755 pe=256 dumbbell squat                         glutes         pat=KNEE_DOMINANT    dif=2 sets=3 reps=6 dur= rest=150
+     122 pe=257 band hip lift                          glutes         pat=HIP_EXTENSION    dif=1 sets=3 reps=6 dur= rest=150
+     109 pe=258 band kneeling twisting crunch          abs            pat=TRUNK_ROTATION_LATERAL_FLEXION dif=1 sets=2 reps=13 dur= rest=90
+     114 pe=259 band close-grip pulldown               lats           pat=VERTICAL_PULL    dif=1 sets=3 reps=6 dur= rest=150
+     141 pe=260 band vertical pallof press             abs            pat=CORE_STABILITY   dif=1 sets=2 reps=13 dur= rest=90
+    1182 pe=261 shoulder tap                           abs            pat=CORE_STABILITY   dif=1 sets=2 reps=13 dur= rest=90
+plan 29 w 85 2026-11-09 FULL_BODY src 82 status COMPLETED skip 
+    1263 pe=262 split squats                           quads          pat=KNEE_DOMINANT    dif=1 sets=3 reps=6 dur= rest=150
+     147 pe=263 band stiff leg deadlift                glutes         pat=HIP_HINGE        dif=1 sets=3 reps=6 dur= rest=150
+    1096 pe=264 push-up                                pectorals      pat=HORIZONTAL_PUSH  dif=1 sets=3 reps=6 dur= rest=150
+     116 pe=265 band fixed back underhand pulldown     lats           pat=VERTICAL_PULL    dif=1 sets=3 reps=6 dur= rest=150
+      99 pe=266 band front raise                       delts          pat=SHOULDER_RAISE   dif=1 sets=2 reps=10 dur= rest=90
+     503 pe=267 dead bug                               abs            pat=CORE_STABILITY   dif=1 sets=2 reps=13 dur= rest=90
+plan 29 w 86 2026-11-11 FULL_BODY src 83 status COMPLETED skip 
+     740 pe=268 dumbbell seated shoulder press (parall delts          pat=VERTICAL_PUSH    dif=1 sets=3 reps=6 dur= rest=150
+     781 pe=269 dumbbell upright row (back pov)        delts          pat=HORIZONTAL_PULL  dif=2 sets=3 reps=6 dur= rest=150
+     705 pe=270 dumbbell seated alternate shoulder     delts          pat=VERTICAL_PUSH    dif=1 sets=3 reps=6 dur= rest=150
+    1256 pe=271 spine twist                            abs            pat=TRUNK_ROTATION_LATERAL_FLEXION dif=1 sets=2 reps=13 dur= rest=90
+     107 pe=272 band horizontal pallof press           abs            pat=CORE_STABILITY   dif=1 sets=2 reps=13 dur= rest=90
+     141 pe=273 band vertical pallof press             abs            pat=CORE_STABILITY   dif=1 sets=2 reps=13 dur= rest=90
+plan 29 w 87 2026-11-13 FULL_BODY src 84 status COMPLETED skip 
+     755 pe=274 dumbbell squat                         glutes         pat=KNEE_DOMINANT    dif=2 sets=3 reps=6 dur= rest=150
+     122 pe=275 band hip lift                          glutes         pat=HIP_EXTENSION    dif=1 sets=3 reps=6 dur= rest=150
+     109 pe=276 band kneeling twisting crunch          abs            pat=TRUNK_ROTATION_LATERAL_FLEXION dif=1 sets=2 reps=13 dur= rest=90
+     114 pe=277 band close-grip pulldown               lats           pat=VERTICAL_PULL    dif=1 sets=3 reps=6 dur= rest=150
+     141 pe=278 band vertical pallof press             abs            pat=CORE_STABILITY   dif=1 sets=2 reps=13 dur= rest=90
+
+# plan_adaptation_attempts de O20 ciclo 1 (informe de conservacion V32)
+{'attempt_id': '27', 'user_id': '2', 'weekly_metric_id': '27', 'source_plan_id': '28', 'new_week_start_date': '2026-11-09', 'resulting_plan_id': '29', 'decision': 'ADAPT_LOCALIZED', 'status': 'APLICADA', 'generation_source': 'AI', 'ai_calls': '1', 'targeted_sessions': '{84}', 'targeted_interventions': '{SEGURIDAD_ANTE_DOLOR}', 'applied_sessions': '{84}', 'no_effect_sessions': '{}', 'conserved_sessions': '{82,83}', 'rejection_reason': '', 'observed_adherence_pct': '97.22', 'registration_coverage_pct': '100.00', 'created_at': '2026-12-17 22:52:52.018401+00', 'progressed_sessions': '{}', 'adaptation_rule_version': 'ADAPT-2', 'reason_codes': ''}
+{
+ "pasos": [],
+ "avisos": [],
+ "problems": [],
+ "aplicadas": [
+  84
+ ],
+ "sin_efecto": [],
+ "conservadas": [
+  82,
+  83
+ ],
+ "progresadas": [],
+ "sustituciones": [
+  {
+   "fecha": "2026-11-11",
+   "regla": "SUST-SEG-1",
+   "motivo": "dolor_registrado",
+   "puesto": 107,
+   "quitado": 1182,
+   "dosis_nueva": "2x13 descanso 90",
+   "sesion_origen": 83,
+   "dosis_anterior": "2x13 descanso 90",
+   "patron_quitado": "CORE_STABILITY"
+  }
+ ],
+ "pasos_bloqueados": [],
+ "correcciones_del_backend": [
+  "DURACION: la sesion 84 declaraba 33 min y su contenido dura 32; se publica 32 (la calcula el backend)."
+ ],
+ "fechas_con_duracion_reducible": []
+}
+# user_safety_exclusions
+{'exclusion_id': '1', 'user_id': '2', 'exercise_id': '1182', 'reason': 'DOLOR_IDENTIFICADO', 'source_plan_id': '28', 'source_planned_workout_id': '84', 'source_planned_exercise_id': '261', 'event_date': '2026-11-06', 'recorded_by': 'CICLO_SEMANAL', 'recorded_at': '2026-12-17 22:52:33.680997+00', 'status': 'ACTIVA', 'reactivated_at': '', 'reactivation_reason': '', 'reactivation_evidence': '', 'identified_at': '', 'identification_evidence': ''}

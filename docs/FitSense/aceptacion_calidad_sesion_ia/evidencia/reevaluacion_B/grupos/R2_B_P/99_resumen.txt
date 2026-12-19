@@ -1,0 +1,5 @@
+usuarios=2
+llamadas_proveedor=5
+incidencias=0
+usd_medido=0.8184 (tarifa 1.0 / 6.0 USD por millon)
+bloqueo_presupuesto=ninguno

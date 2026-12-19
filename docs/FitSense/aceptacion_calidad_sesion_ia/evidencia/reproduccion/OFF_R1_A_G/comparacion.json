@@ -1,0 +1,508 @@
+{
+ "O01": {
+  "identico": true,
+  "campos": {
+   "origen": true,
+   "intentos": true,
+   "politica": true,
+   "sesiones": true
+  },
+  "grabado": {
+   "origen": "AI",
+   "intentos": "1",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "FULL_BODY",
+     "minutos": "15",
+     "ejercicios": [
+      [
+       "1017",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "991",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 6
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "FULL_BODY",
+     "minutos": "15",
+     "ejercicios": [
+      [
+       "75",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "135",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 6
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "FULL_BODY",
+     "minutos": "15",
+     "ejercicios": [
+      [
+       "1157",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "739",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 6
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  },
+  "reproducido": {
+   "origen": "AI",
+   "intentos": "1",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "FULL_BODY",
+     "minutos": "15",
+     "ejercicios": [
+      [
+       "1017",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "991",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 6
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "FULL_BODY",
+     "minutos": "15",
+     "ejercicios": [
+      [
+       "75",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "135",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 6
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "FULL_BODY",
+     "minutos": "15",
+     "ejercicios": [
+      [
+       "1157",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "739",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 6
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  }
+ },
+ "O07": {
+  "identico": true,
+  "campos": {
+   "origen": true,
+   "intentos": true,
+   "politica": true,
+   "sesiones": true
+  },
+  "grabado": {
+   "origen": "AI",
+   "intentos": "1",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "UPPER_BODY",
+     "minutos": "12",
+     "ejercicios": [
+      [
+       "1097",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "119",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 4
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "LOWER_BODY",
+     "minutos": "19",
+     "ejercicios": [
+      [
+       "1114",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "1118",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "294",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ],
+      [
+       "503",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 8
+    },
+    {
+     "fecha": "2026-11-05",
+     "enfoque": "UPPER_BODY",
+     "minutos": "12",
+     "ejercicios": [
+      [
+       "739",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "114",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 4
+    },
+    {
+     "fecha": "2026-11-07",
+     "enfoque": "LOWER_BODY",
+     "minutos": "19",
+     "ejercicios": [
+      [
+       "1263",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "147",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "695",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ],
+      [
+       "141",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 8
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  },
+  "reproducido": {
+   "origen": "AI",
+   "intentos": "1",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "UPPER_BODY",
+     "minutos": "12",
+     "ejercicios": [
+      [
+       "1097",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "119",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 4
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "LOWER_BODY",
+     "minutos": "19",
+     "ejercicios": [
+      [
+       "1114",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "1118",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "294",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ],
+      [
+       "503",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 8
+    },
+    {
+     "fecha": "2026-11-05",
+     "enfoque": "UPPER_BODY",
+     "minutos": "12",
+     "ejercicios": [
+      [
+       "739",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "114",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 4
+    },
+    {
+     "fecha": "2026-11-07",
+     "enfoque": "LOWER_BODY",
+     "minutos": "19",
+     "ejercicios": [
+      [
+       "1263",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "147",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "695",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ],
+      [
+       "141",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 8
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  }
+ }
+}

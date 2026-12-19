@@ -14,6 +14,8 @@ import main.web.services.fitsense.planning.infrastructure.generation.ai.AirCircu
 import main.web.services.fitsense.planning.infrastructure.generation.ai.AiRetryFeedback;
 import main.web.services.fitsense.planning.infrastructure.generation.ai.PlazoDeGeneracion;
 import main.web.services.fitsense.planning.domain.services.FactibilidadGeneracionIA;
+import main.web.services.fitsense.planning.domain.services.AceptacionCalidadSesionIA;
+import main.web.services.fitsense.planning.domain.services.SessionDurationEstimator;
 import main.web.services.fitsense.planning.infrastructure.generation.ai.ReplicateTrainingPlanGenerator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -84,6 +86,15 @@ public class PlanGenerationPipeline {
     /** RENDIMIENTO: evitar las llamadas que {@link FactibilidadGeneracionIA} demuestra inutiles (H-G9). */
     private final boolean factibilidadPrevia;
 
+    /**
+     * V28 · criterio tecnico de aceptacion de las propuestas de la IA ({@link AceptacionCalidadSesionIA}), con la
+     * clasificacion de {@code CalidadDosis}. OFF por omision ({@code fitsense.ai.acceptance.session-quality}): no se
+     * activa en produccion hasta validarlo. Solo se aplica a la propuesta de la IA en la generacion; nunca al motor de
+     * reglas, que es el respaldo y ya cumple el criterio por construccion.
+     */
+    private final AceptacionCalidadSesionIA.Modo calidadSesionIA;
+    private static final SessionDurationEstimator ESTIMADOR = new SessionDurationEstimator();
+
     private final Clock reloj;
 
     /** 0 = sin presupuesto total (por omision, tras la auditoria de la PR #54). */
@@ -107,9 +118,18 @@ public class PlanGenerationPipeline {
                                   @org.springframework.beans.factory.annotation.Value(
                                           "${fitsense.ai.generate.min-attempt-seconds:40}") int minimoPorIntentoSegundos,
                                   @org.springframework.beans.factory.annotation.Value(
-                                          "${fitsense.ai.generate.feasibility-precheck:true}") boolean factibilidadPrevia) {
+                                          "${fitsense.ai.generate.feasibility-precheck:true}") boolean factibilidadPrevia,
+                                  @org.springframework.beans.factory.annotation.Value(
+                                          "${fitsense.ai.acceptance.session-quality:OFF}") String calidadSesionIA) {
         this(aiGenerator, ruleGenerator, validator, normalizer, new AirCircuitBreaker(), Clock.systemUTC(),
-                presupuestoSegundos, minimoPorIntentoSegundos, factibilidadPrevia);
+                presupuestoSegundos, minimoPorIntentoSegundos, factibilidadPrevia,
+                AceptacionCalidadSesionIA.Modo.parse(calidadSesionIA));
+        log.info("Aceptacion de propuestas de la IA: criterio de calidad de sesion (V28, CalidadDosis) en modo {}",
+                this.calidadSesionIA);
+        if (calidadSesionIA != null && !calidadSesionIA.isBlank()
+                && !calidadSesionIA.trim().equalsIgnoreCase(this.calidadSesionIA.name()))
+            log.warn("fitsense.ai.acceptance.session-quality tiene un valor no reconocido; se aplica OFF."
+                    + " Valores validos: OFF, OBSERVE, ENFORCE");
         log.info("Generacion con IA: presupuesto total {}, comprobacion previa de factibilidad {}",
                 presupuesto == null ? "desactivado (solo los limites por llamada)"
                         : presupuesto.toSeconds() + " s, sin empezar un intento con menos de "
@@ -149,6 +169,22 @@ public class PlanGenerationPipeline {
                            int presupuestoSegundos,
                            int minimoPorIntentoSegundos,
                            boolean factibilidadPrevia) {
+        this(aiGenerator, ruleGenerator, validator, normalizer, breaker, reloj, presupuestoSegundos,
+                minimoPorIntentoSegundos, factibilidadPrevia, AceptacionCalidadSesionIA.Modo.OFF);
+    }
+
+    /** Para pruebas: con el modo del criterio de calidad de sesion de la IA (V28). */
+    PlanGenerationPipeline(ReplicateTrainingPlanGenerator aiGenerator,
+                           TrainingPlanGenerator ruleGenerator,
+                           PlanDraftValidator validator,
+                           PlanDraftNormalizer normalizer,
+                           AirCircuitBreaker breaker,
+                           Clock reloj,
+                           int presupuestoSegundos,
+                           int minimoPorIntentoSegundos,
+                           boolean factibilidadPrevia,
+                           AceptacionCalidadSesionIA.Modo calidadSesionIA) {
+        this.calidadSesionIA = calidadSesionIA == null ? AceptacionCalidadSesionIA.Modo.OFF : calidadSesionIA;
         this.aiGenerator = aiGenerator;
         this.ruleGenerator = ruleGenerator;
         this.validator = validator;
@@ -254,7 +290,7 @@ public class PlanGenerationPipeline {
                     long t1 = System.nanoTime();
                     try {
                         var draft = normalizer.normalize(aiGenerator.toDraft(output), context).draft();
-                        validator.validate(draft, context, durationToRepsDivisor);
+                        validarPropuestaIA(draft, context, durationToRepsDivisor, attempt);
                         breaker.registrarRespuestaDelProveedor();
                         registrarCobertura(draft, context);
                         tiempos.motivo = null;
@@ -336,6 +372,59 @@ public class PlanGenerationPipeline {
         } finally {
             tiempos.respaldo(System.nanoTime() - t2);
         }
+    }
+
+    /**
+     * La validacion de siempre y, en la propuesta de la IA, el criterio V28. Con ENFORCE sus motivos se SUMAN a los
+     * del validador en una sola {@link InvalidPlanDraftException}, para que el reintento los corrija todos a la vez
+     * con el mecanismo existente (propuesta anterior y motivos acumulados). Con OBSERVE solo se registra.
+     * <p>
+     * FALLO CERRADO EN ENFORCE: si el criterio lanza o la propuesta no se puede evaluar
+     * ({@link AceptacionCalidadSesionIA.Evaluacion#noEvaluable()}), la propuesta se rechaza con
+     * {@link AceptacionCalidadSesionIA#MOTIVO_NO_VERIFICABLE}. Un error interno nunca acepta en silencio una sesion
+     * insuficiente: en el peor caso se agotan los intentos y publica el motor de reglas, que no la produce.
+     */
+    private void validarPropuestaIA(PlanDraft draft, PlanGenerationContext context, int durationToRepsDivisor,
+                                    int attempt) {
+        var motivos = List.<String>of();
+        if (calidadSesionIA != AceptacionCalidadSesionIA.Modo.OFF) {
+            AceptacionCalidadSesionIA.Evaluacion calidad = null;
+            String noVerificada;
+            try {
+                calidad = AceptacionCalidadSesionIA.evaluar(draft, context, ESTIMADOR);
+                noVerificada = calidad.noEvaluable();
+            } catch (RuntimeException e) {
+                noVerificada = "ERROR_INTERNO " + e.getClass().getSimpleName();
+                log.error("CALIDAD_SESION_IA user={} semana={} intento={} modo={} error interno del criterio: {}",
+                        context.userId(), context.weekNumber(), attempt, calidadSesionIA, e.toString());
+            }
+            if (calidad != null && !calidad.exentas().isEmpty())
+                log.info("CALIDAD_SESION_IA user={} semana={} intento={} modo={} exentas={}", context.userId(),
+                        context.weekNumber(), attempt, calidadSesionIA, calidad.exentas());
+            if (noVerificada != null) {
+                log.warn("CALIDAD_SESION_IA user={} semana={} intento={} modo={} no_verificable={} ({})",
+                        context.userId(), context.weekNumber(), attempt, calidadSesionIA, noVerificada,
+                        calidadSesionIA == AceptacionCalidadSesionIA.Modo.ENFORCE ? "rechaza" : "no rechaza");
+                motivos = List.of(AceptacionCalidadSesionIA.MOTIVO_NO_VERIFICABLE);
+            } else if (calidad.rechaza()) {
+                motivos = calidad.problemas();
+            }
+            if (!motivos.isEmpty() && calidadSesionIA == AceptacionCalidadSesionIA.Modo.OBSERVE) {
+                if (noVerificada == null)
+                    log.warn("CALIDAD_SESION_IA user={} semana={} intento={} modo=OBSERVE insuficientes={}"
+                            + " (no rechaza)", context.userId(), context.weekNumber(), attempt, motivos.size());
+                motivos = List.of();
+            }
+        }
+        try {
+            validator.validate(draft, context, durationToRepsDivisor);
+        } catch (InvalidPlanDraftException e) {
+            if (motivos.isEmpty()) throw e;
+            var todos = new ArrayList<>(e.problems());
+            todos.addAll(motivos);
+            throw new InvalidPlanDraftException(todos);
+        }
+        if (!motivos.isEmpty()) throw new InvalidPlanDraftException(motivos);
     }
 
     /**

@@ -1,0 +1,4 @@
+credencial: variable REPLICATE_API_TOKEN
+api_replicate_arnes: http://127.0.0.1:18415
+aceptacion_calidad_sesion_ia: OFF
+modelo_ia: gpt-5.6-luna formato=direct endpoint=http://127.0.0.1:18415/v1/models/openai/gpt-5.6-luna/predictions reasoning_effort=medium verbosity=low max_completion_tokens=16000
