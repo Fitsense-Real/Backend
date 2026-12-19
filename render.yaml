@@ -26,6 +26,18 @@ services:
         value: "10000"
       - key: TZ
         value: UTC
+      # Entorno REAL (no el perfil): staging. Con el perfil prod y sin esta variable, el backend aplica las reglas de
+      # PRODUCCION a los documentos legales (koralabs.fit, T/P/C-n). No poner nunca en Railway.
+      - key: FITSENSE_DEPLOYMENT_ENVIRONMENT
+        value: STAGING
+      # Sin envios reales desde staging: ni correo (recuperacion, eliminacion web) ni push. Explicitos para que una
+      # sincronizacion del Blueprint deje siempre staging sin enviar, aunque alguien los cambie en el panel.
+      - key: FITSENSE_MAIL_TRANSPORT
+        value: none
+      - key: FITSENSE_PASSWORD_RESET_DELIVERY
+        value: none
+      - key: FITSENSE_PUSH_ENABLED
+        value: "false"
       # Sin llamadas de pago a Replicate en pruebas. Activarla (con REPLICATE_API_TOKEN como secreto del panel) exige
       # una autorizacion expresa de gasto. Con "false", las cuatro variables siguientes quedan preparadas e inactivas.
       - key: FITSENSE_AI_ENABLED
