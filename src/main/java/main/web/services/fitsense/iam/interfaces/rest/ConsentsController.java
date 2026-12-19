@@ -40,7 +40,22 @@ public class ConsentsController {
      * participacion registrada sin documento aprobado ({@code CASILLA_SIN_DOCUMENTO_APROBADO}) no es prueba valida.
      */
     public record EstadoResource(Map<String, String> currentVersions, Map<String, Boolean> approvedDocuments,
-                                 boolean enforcedOnSignup, List<ConsentimientoResource> history) {}
+                                 boolean enforcedOnSignup, List<ConsentimientoResource> history,
+                                 StudyReconsentResource studyReconsent) {}
+
+    /**
+     * D6 (B2), campo nuevo al final: si la persona tiene que volver a aceptar el consentimiento informado. Con
+     * {@code PENDING}, la app ofrece aceptar {@code currentVersion} (POST de siempre) o retirarse del estudio.
+     * {@code deadline} solo existe si el comite aprobo un plazo.
+     */
+    public record StudyReconsentResource(String status, String acceptedVersion, String currentVersion,
+                                         String requiredSince, String deadline) {
+        static StudyReconsentResource de(ConsentimientoService.Reconsentimiento r) {
+            return new StudyReconsentResource(r.status().name(), r.acceptedVersion(), r.currentVersion(),
+                    r.requiredSince() == null ? null : r.requiredSince().toString(),
+                    r.deadline() == null ? null : r.deadline().toString());
+        }
+    }
 
     private final ConsentimientoService servicio;
     private final main.web.services.fitsense.shared.infrastructure.ratelimit.LimitePorIp limite;
@@ -65,11 +80,13 @@ public class ConsentsController {
             aprobados.put(t.name(), servicio.documentoAprobado(t));
         });
         return new EstadoResource(vigentes, aprobados, servicio.exigirEnRegistro(),
-                servicio.historial(principal.getUserId()).stream().map(ConsentimientoResource::de).toList());
+                servicio.historial(principal.getUserId()).stream().map(ConsentimientoResource::de).toList(),
+                StudyReconsentResource.de(servicio.reconsentimiento(principal.getUserId())));
     }
 
     @PostMapping
-    @Operation(summary = "Acepta la version vigente de las condiciones o de la politica de privacidad")
+    @Operation(summary = "Acepta la version vigente de las condiciones, de la politica de privacidad o, con un"
+            + " reconsentimiento PENDIENTE (D6), del consentimiento informado")
     public ResponseEntity<ConsentimientoResource> aceptar(@AuthenticationPrincipal UserDetailsImpl principal,
                                                           @Valid @RequestBody AceptacionResource r,
                                                           jakarta.servlet.http.HttpServletRequest peticion) {

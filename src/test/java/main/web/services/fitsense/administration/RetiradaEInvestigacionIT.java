@@ -88,8 +88,9 @@ class RetiradaEInvestigacionIT extends RetiradaInvestigacionBase {
                 + "weighted_adherence_pct,frequency_adherence_pct,workout_adherence_pct,exercise_adherence_pct,"
                 + "total_training_minutes,average_session_rpe,consecutive_skips,dominant_skip_reason,risk_level,"
                 + "is_dropout,calculation_version,calculated_at,withdrawal_date,withdrawal_week,post_withdrawal_sessions,"
-                + "primary_analysis_eligible",
-                antes.get(0), "columnas anteriores intactas y las nuevas al final");
+                + "primary_analysis_eligible,consent_version_at_week,reconsent_pending",
+                antes.get(0), "columnas anteriores intactas y las nuevas al final (D6: version del consentimiento y"
+                        + " reconsentimiento pendiente)");
         int estado = columna(antes, "study_status"), fecha = columna(antes, "withdrawal_date"),
                 semanaRet = columna(antes, "withdrawal_week"), tras = columna(antes, "post_withdrawal_sessions"),
                 elegible = columna(antes, "primary_analysis_eligible");

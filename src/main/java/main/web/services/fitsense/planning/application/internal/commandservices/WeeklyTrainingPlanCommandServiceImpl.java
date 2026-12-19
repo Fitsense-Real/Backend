@@ -122,7 +122,8 @@ public class WeeklyTrainingPlanCommandServiceImpl implements WeeklyTrainingPlanC
         if (!externalIamService.isEligibleForPlanGeneration(command.userId()))
             // Sin el id interno en el mensaje: llega a la app. El ciclo semanal ya registra el usuario en su log.
             throw new main.web.services.fitsense.planning.domain.exceptions.ParticipacionNoVigenteException(
-                    main.web.services.fitsense.planning.domain.exceptions.ParticipacionNoVigenteException.TEXTO);
+                    main.web.services.fitsense.planning.domain.exceptions.ParticipacionNoVigenteException.TEXTO,
+                    externalIamService.motivoNoElegible(command.userId()));
 
         var profile = externalProfilingService.fetchProfile(command.userId())
                 .orElseThrow(() -> new ResourceNotFoundException("Perfil del usuario", command.userId()));
@@ -297,7 +298,8 @@ public class WeeklyTrainingPlanCommandServiceImpl implements WeeklyTrainingPlanC
     private void exigirElegibleAlPublicar(Long userId) {
         if (externalIamService != null && !externalIamService.elegibleAlPublicar(userId))
             throw new main.web.services.fitsense.planning.domain.exceptions.ParticipacionNoVigenteException(
-                    main.web.services.fitsense.planning.domain.exceptions.ParticipacionNoVigenteException.TEXTO);
+                    main.web.services.fitsense.planning.domain.exceptions.ParticipacionNoVigenteException.TEXTO,
+                    externalIamService.motivoNoElegible(userId));
     }
 
     static void exigirMismoPlanActivo(PreparedPlanGeneration prepared, Optional<WeeklyTrainingPlan> ahora) {
