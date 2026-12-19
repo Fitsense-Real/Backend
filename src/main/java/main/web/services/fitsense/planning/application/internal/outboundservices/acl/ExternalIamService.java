@@ -34,6 +34,16 @@ public class ExternalIamService {
         return iamContextFacade.elegibleAlPublicar(userId);
     }
 
+    /**
+     * D6 (B6): el motivo de que la cuenta no sea elegible, si la app puede resolverlo (volver a aceptar el
+     * consentimiento informado); null en cualquier otro caso.
+     */
+    public String motivoNoElegible(Long userId) {
+        return iamContextFacade.reconsentimientoVencido(userId)
+                ? main.web.services.fitsense.planning.domain.exceptions.ParticipacionNoVigenteException
+                .RECONSENTIMIENTO_PENDIENTE : null;
+    }
+
     public ZoneId timezoneOf(Long userId) {
         return iamContextFacade.fetchTimezone(userId).orElse(FALLBACK_ZONE);
     }

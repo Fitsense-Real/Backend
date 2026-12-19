@@ -35,6 +35,17 @@ public class DocumentosLegales {
         private Estado status = Estado.DRAFT;
         private LocalDate effectiveFrom;
         private String approvalReference;
+        /**
+         * D6 (B1): esta version del consentimiento informado EXIGE volver a aceptar a quien acepto una anterior. Por
+         * omision false (un cambio editorial no pide nada). Que cambio es sustancial lo decide el comite, no el backend:
+         * marcarlo exige un documento PUBLICADO con su referencia de aprobacion (B8).
+         */
+        private boolean reconsentRequired;
+        /**
+         * D6 (B1, opcional): dias de plazo desde {@code effective-from} para volver a aceptar. Vacio = sin plazo: el
+         * reconsentimiento queda PENDIENTE pero no deja a nadie sin planes. El plazo es una decision del comite.
+         */
+        private Integer reconsentGraceDays;
 
         public ConsentimientoService.Tipo getType() { return type; }
         public void setType(ConsentimientoService.Tipo type) { this.type = type; }
@@ -50,6 +61,10 @@ public class DocumentosLegales {
         public void setEffectiveFrom(LocalDate effectiveFrom) { this.effectiveFrom = effectiveFrom; }
         public String getApprovalReference() { return approvalReference; }
         public void setApprovalReference(String approvalReference) { this.approvalReference = approvalReference; }
+        public boolean isReconsentRequired() { return reconsentRequired; }
+        public void setReconsentRequired(boolean reconsentRequired) { this.reconsentRequired = reconsentRequired; }
+        public Integer getReconsentGraceDays() { return reconsentGraceDays; }
+        public void setReconsentGraceDays(Integer reconsentGraceDays) { this.reconsentGraceDays = reconsentGraceDays; }
     }
 
     private List<Documento> items = new ArrayList<>();
@@ -76,6 +91,21 @@ public class DocumentosLegales {
                 if (!esHttps(d.url))
                     throw new IllegalStateException(donde + ".url debe ser una URL https para un documento publicado");
             }
+            // D6 (B1, B8): pedir un reconsentimiento es una decision aprobada, nunca un ajuste tecnico.
+            if (d.reconsentRequired) {
+                if (d.type != ConsentimientoService.Tipo.STUDY_PARTICIPATION)
+                    throw new IllegalStateException(donde + ".reconsent-required solo vale para STUDY_PARTICIPATION");
+                if (d.status != Estado.PUBLISHED || vacio(d.approvalReference))
+                    throw new IllegalStateException(donde + ": reconsent-required exige un documento PUBLISHED con"
+                            + " approval-reference (quien aprobo que el cambio exige volver a aceptar).");
+            }
+            if (d.reconsentGraceDays != null) {
+                if (!d.reconsentRequired)
+                    throw new IllegalStateException(donde + ".reconsent-grace-days solo tiene sentido con"
+                            + " reconsent-required=true");
+                if (d.reconsentGraceDays < 0)
+                    throw new IllegalStateException(donde + ".reconsent-grace-days no puede ser negativo");
+            }
         }
         for (var t : ConsentimientoService.Tipo.values()) {
             var publicados = items.stream().filter(d -> d.type == t && d.status == Estado.PUBLISHED).toList();
@@ -95,6 +125,19 @@ public class DocumentosLegales {
         return items.stream()
                 .filter(d -> d.type == tipo && d.status == Estado.PUBLISHED && !d.effectiveFrom.isAfter(hoy))
                 .max(Comparator.comparing(Documento::getEffectiveFrom));
+    }
+
+    /** Los PUBLICADOS de un tipo que ya empezaron, del mas antiguo al mas reciente (la linea temporal de versiones). */
+    public List<Documento> publicadosHasta(ConsentimientoService.Tipo tipo, LocalDate dia) {
+        return items.stream()
+                .filter(d -> d.type == tipo && d.status == Estado.PUBLISHED && !d.effectiveFrom.isAfter(dia))
+                .sorted(Comparator.comparing(Documento::getEffectiveFrom))
+                .toList();
+    }
+
+    /** Los PUBLICADOS de un tipo (cualquier fecha), del mas antiguo al mas reciente. */
+    public List<Documento> publicados(ConsentimientoService.Tipo tipo) {
+        return publicadosHasta(tipo, LocalDate.MAX);
     }
 
     /** Los vigentes, uno por tipo como mucho: lo que se publica sin autenticacion. */

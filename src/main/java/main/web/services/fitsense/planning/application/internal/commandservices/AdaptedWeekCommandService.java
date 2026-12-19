@@ -12,9 +12,11 @@ import main.web.services.fitsense.planning.domain.model.valueobjects.CorrectedSe
 import main.web.services.fitsense.planning.domain.model.valueobjects.DerivedWorkout;
 import main.web.services.fitsense.planning.domain.model.valueobjects.ExclusionesDeSeguridad;
 import main.web.services.fitsense.planning.domain.model.valueobjects.GenerationSource;
+import main.web.services.fitsense.planning.domain.model.valueobjects.PasoProgresion;
 import main.web.services.fitsense.planning.domain.model.valueobjects.PlanGenerationContext;
 import main.web.services.fitsense.planning.domain.model.valueobjects.PreparedPlanGeneration;
 import main.web.services.fitsense.planning.domain.model.valueobjects.PreviousWeekSummary;
+import main.web.services.fitsense.planning.domain.model.valueobjects.ProgresionSinPaso;
 import main.web.services.fitsense.planning.domain.model.valueobjects.WeekDerivation;
 import main.web.services.fitsense.planning.domain.services.AdaptationEvidenceMapper;
 import main.web.services.fitsense.planning.domain.services.AdaptedWeekProducer;
@@ -285,18 +287,27 @@ public class AdaptedWeekCommandService {
         // recuperar gradualmente, sin restauracion automatica). Ni progresion ordinaria, ni reincorporacion, ni vuelta
         // atras se activan por esta via.
         boolean soloRecuperacion = !progresionHabilitada && context.policy() != null && context.policy().fatigaGM();
-        var candidatos = (progresionHabilitada || soloRecuperacion) && progresiones != null
+        var resultadoProgresion = (progresionHabilitada || soloRecuperacion) && progresiones != null
                 && decision == AdaptationDecision.NO_CHANGE
-                ? progresiones.candidatos(context, derivation, medida.observedAdherencePct(), elegibles, exclusiones)
+                ? progresiones.candidatosConDiagnostico(context, derivation, medida.observedAdherencePct(), elegibles,
+                exclusiones)
+                : new ProgresionResolver.Resultado(List.of(), List.of());
+        var candidatos = resultadoProgresion.candidatos()
                 .stream().filter(p -> !soloRecuperacion
-                        || p.tipo() == main.web.services.fitsense.planning.domain.model.valueobjects.PasoProgresion
-                        .Tipo.RECUPERACION).toList()
-                : List.<main.web.services.fitsense.planning.domain.model.valueobjects.PasoProgresion>of();
-        if (candidatos.isEmpty())
-            return producir(context, derivation, List.of(), elegibles, exclusiones);
+                        || p.tipo() == PasoProgresion
+                        .Tipo.RECUPERACION).toList();
+        // V32 (solo registro): por que no hubo paso. Con la progresion apagada (P-A1) solo cuenta la recuperacion.
+        var sinPaso = resultadoProgresion.sinPaso().stream()
+                .filter(x -> !soloRecuperacion || esDeRecuperacion(x)).toList();
+        if (candidatos.isEmpty()) {
+            var copia = producir(context, derivation, List.of(), elegibles, exclusiones);
+            return sinPaso.isEmpty() ? copia : conSinPaso(copia, sinPaso);
+        }
 
         var bloqueados = new ArrayList<String>();
+        var probadas = new java.util.HashSet<Long>();
         for (var paso : candidatos) {
+            probadas.add(paso.origen());
             var conPaso = new WeekDerivation(derivation.workouts().stream()
                     .map(d -> d.sourcePlannedWorkoutId().equals(paso.origen())
                             ? new DerivedWorkout(d.sourcePlannedWorkoutId(), paso.contenido()) : d)
@@ -310,6 +321,8 @@ public class AdaptedWeekCommandService {
                         paso.estadoReserva() == null ? "" : ", reserva " + paso.estadoReserva());
                 var informe = resultado.conservacion();
                 for (var motivo : bloqueados) informe = informe.conPasoBloqueado(motivo);
+                informe = informe.conProgresionSinPaso(sinPaso)
+                        .conProgresionSinPaso(noPrioritarios(candidatos, paso, probadas));
                 return new AdaptedWeekResult(resultado.estado(), resultado.motivo(), resultado.semana(),
                         resultado.source(), informe, resultado.problemas(), resultado.codigos());
             }
@@ -321,8 +334,46 @@ public class AdaptedWeekCommandService {
         var copia = producir(context, derivation, List.of(), elegibles, exclusiones);
         var informe = copia.conservacion();
         for (var motivo : bloqueados) informe = informe.conPasoBloqueado(motivo);
+        informe = informe.conProgresionSinPaso(sinPaso);
         return new AdaptedWeekResult(copia.estado(), copia.motivo(), copia.semana(), copia.source(),
                 informe, copia.problemas(), copia.codigos());
+    }
+
+    /** El mismo resultado, con el registro V32 de las sesiones sin paso (no cambia la semana ni el estado). */
+    private static AdaptedWeekResult conSinPaso(AdaptedWeekResult r,
+                                                List<ProgresionSinPaso> sinPaso) {
+        if (r.conservacion() == null) return r;
+        return new AdaptedWeekResult(r.estado(), r.motivo(), r.semana(), r.source(),
+                r.conservacion().conProgresionSinPaso(sinPaso), r.problemas(), r.codigos());
+    }
+
+    private static boolean esDeRecuperacion(ProgresionSinPaso x) {
+        var rec = ProgresionSinPaso.MotivoSesion
+                .RECUPERACION_SUPERA_LIMITE;
+        var linaje = ProgresionSinPaso.MotivoSesion
+                .LINAJE_NO_LEGIBLE;
+        return x.motivoSesion() == rec || x.motivoSesion() == linaje || x.motivosPrevios().contains(rec);
+    }
+
+    /**
+     * V32: las sesiones con candidato que no se llegaron a probar porque se publico antes el paso de
+     * otra (un paso por ciclo). Las que se probaron y no pasaron ya constan en pasos_bloqueados.
+     */
+    private static List<ProgresionSinPaso> noPrioritarios(
+            List<PasoProgresion> candidatos,
+            PasoProgresion publicado,
+            java.util.Set<Long> probadas) {
+        var vistas = new java.util.LinkedHashMap<Long,
+                PasoProgresion>();
+        for (var c : candidatos)
+            if (!probadas.contains(c.origen()) && !c.origen().equals(publicado.origen()))
+                vistas.putIfAbsent(c.origen(), c);
+        return vistas.values().stream()
+                .map(c -> new ProgresionSinPaso(
+                        c.origen(), ProgresionSinPaso
+                        .MotivoSesion.NO_PRIORITARIO, List.of(), c.volumenAntes(), c.volumenBase(), c.techo(),
+                        null, null, null, List.of()))
+                .toList();
     }
 
     private static Map<Long, CandidateExercise> porId(List<CandidateExercise> elegibles) {

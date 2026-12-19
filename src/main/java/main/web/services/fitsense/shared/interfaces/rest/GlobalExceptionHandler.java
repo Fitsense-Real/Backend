@@ -128,8 +128,10 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(main.web.services.fitsense.planning.domain.exceptions.ParticipacionNoVigenteException.class)
     public ResponseEntity<ApiErrorResource> handleParticipacionNoVigente(
             main.web.services.fitsense.planning.domain.exceptions.ParticipacionNoVigenteException ex) {
+        var codigo = main.web.services.fitsense.planning.domain.exceptions.ParticipacionNoVigenteException.CODIGO;
+        // D6 (B6): con un reconsentimiento vencido, el motivo va en details[1] (compatible: details[0] no cambia).
         return build(HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage(),
-                List.of(main.web.services.fitsense.planning.domain.exceptions.ParticipacionNoVigenteException.CODIGO));
+                ex.motivo() == null ? List.of(codigo) : List.of(codigo, ex.motivo()));
     }
 
     /** C1 · sin perfil no se pide un plan (ruta asincrona; la sincrona responde 404 al buscar el perfil). */
