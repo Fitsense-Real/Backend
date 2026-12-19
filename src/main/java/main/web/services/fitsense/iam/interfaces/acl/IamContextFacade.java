@@ -87,6 +87,15 @@ public class IamContextFacade {
         return elegible && consentimientoSuficiente(userId);
     }
 
+    /**
+     * D6 (B6): la cuenta no es elegible porque tiene un reconsentimiento PENDIENTE con el plazo aprobado vencido (solo
+     * entonces deja de valer el consentimiento anterior, y solo con el registro definitivo).
+     */
+    @Transactional(readOnly = true)
+    public boolean reconsentimientoVencido(Long userId) {
+        return consentimientos.exigeConsentimientoValidoParaPlanes() && consentimientos.reconsentimientoVencido(userId);
+    }
+
     /** Opcion A con el registro definitivo: la casilla no basta, hace falta el consentimiento informado valido. */
     private boolean consentimientoSuficiente(Long userId) {
         return !consentimientos.exigeConsentimientoValidoParaPlanes() || consentimientos.consentimientoValido(userId);
