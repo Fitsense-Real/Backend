@@ -36,6 +36,11 @@ public class VigilanteOperativo {
     private final AtomicReference<IndicadoresOperativosService.Indicadores> ultima = new AtomicReference<>();
     private long correoFallidoVisto;
     private long cierresSinPlanVistos;
+    private long rechazosDefinitivosVistos;
+    /** OBSERVABILIDAD §3.2: minimo de planes IA + reglas en 24 h para juzgar la proporcion (con menos, ruido). */
+    private long minPlanesRespaldo = 3;
+    /** OBSERVABILIDAD §3.2: proporcion maxima de planes del motor de reglas (sobre IA + reglas) en 24 h. */
+    private double maxProporcionReglas = 0.5;
 
     public VigilanteOperativo(IndicadoresOperativosService indicadores, ObjectProvider<MeterRegistry> registro,
                               @Value("${fitsense.operations.alerts.enabled:true}") boolean activado,
@@ -55,7 +60,24 @@ public class VigilanteOperativo {
             medidor(r, "operaciones_huerfanas", i -> i.operacionesHuerfanas());
             medidor(r, "cortacircuitos_generacion_abierto", i -> i.cortacircuitosGeneracionAbierto() ? 1 : 0);
             medidor(r, "cortacircuitos_adaptacion_abierto", i -> i.cortacircuitosAdaptacionAbierto() ? 1 : 0);
+            medidor(r, "planes_ia_24h", i -> i.ia() == null ? 0 : i.ia().planesIa24h());
+            medidor(r, "planes_reglas_24h", i -> i.ia() == null ? 0 : i.ia().planesReglas24h());
+            medidor(r, "planes_ia_7d", i -> i.ia() == null ? 0 : i.ia().planesIa7d());
+            medidor(r, "planes_reglas_7d", i -> i.ia() == null ? 0 : i.ia().planesReglas7d());
+            medidor(r, "ia_rechazos_definitivos_24h", i -> i.ia() == null ? 0 : i.ia().enviosRechazadosDefinitivos24h());
         }
+    }
+
+    /** Umbrales de IA_RESPALDO_SOSTENIDO (validados: min >= 1, proporcion en [0, 1)). */
+    @org.springframework.beans.factory.annotation.Autowired
+    void setUmbralesRespaldo(@Value("${fitsense.operations.alerts.ai-fallback-min-plans-24h:3}") long minPlanes,
+                             @Value("${fitsense.operations.alerts.ai-fallback-max-rule-share:0.5}") double maxProporcion) {
+        if (minPlanes < 1)
+            throw new IllegalArgumentException("fitsense.operations.alerts.ai-fallback-min-plans-24h debe ser >= 1.");
+        if (!(maxProporcion >= 0 && maxProporcion < 1))
+            throw new IllegalArgumentException("fitsense.operations.alerts.ai-fallback-max-rule-share debe estar en [0, 1).");
+        this.minPlanesRespaldo = minPlanes;
+        this.maxProporcionReglas = maxProporcion;
     }
 
     private void medidor(MeterRegistry r, String nombre, ToDoubleFunction<IndicadoresOperativosService.Indicadores> f) {
@@ -95,7 +117,37 @@ public class VigilanteOperativo {
         long sinPlan = i.contadores().getOrDefault(ContadoresOperativos.CICLO_SIN_PLAN, 0L);
         if (sinPlan > cierresSinPlanVistos) alertas.add(alerta("CIERRES_SIN_PLAN", sinPlan - cierresSinPlanVistos, 0));
         cierresSinPlanVistos = sinPlan;
+        alertasIa(i, alertas);
         return alertas;
+    }
+
+    /**
+     * OBSERVABILIDAD §3.2. Solo con la IA utilizable: con {@code fitsense.ai.enabled=false} (o sin token) todos los
+     * planes salen del motor de reglas A PROPOSITO y no hay nada que avisar. Sin datos de personas: recuentos.
+     */
+    private void alertasIa(IndicadoresOperativosService.Indicadores i, List<String> alertas) {
+        var ia = i.ia();
+        if (ia == null) return;
+        // Rechazo definitivo (401/403/404/422): incremental, como CORREO_FALLIDO. Se avisa en la PRIMERA peticion.
+        long rechazos = ia.rechazosDefinitivosDesdeArranque();
+        if (ia.iaUtilizable() && rechazos > rechazosDefinitivosVistos)
+            alertas.add(alertaError("IA_PROVEEDOR_RECHAZO_DEFINITIVO", rechazos - rechazosDefinitivosVistos,
+                    "modelo=" + ia.modeloConfigurado()));
+        rechazosDefinitivosVistos = rechazos;
+        if (!ia.iaUtilizable()) return;
+        long total24 = ia.planesIa24h() + ia.planesReglas24h();
+        if (total24 >= minPlanesRespaldo && ia.planesReglas24h() > maxProporcionReglas * total24) {
+            log.warn("ALERTA_OPERATIVA tipo=IA_RESPALDO_SOSTENIDO valor={} total={} umbral={} modelo={}",
+                    ia.planesReglas24h(), total24, maxProporcionReglas, ia.modeloConfigurado());
+            alertas.add("IA_RESPALDO_SOSTENIDO");
+        }
+        if (ia.planesReglas7d() >= 1 && ia.planesIa7d() == 0)
+            alertas.add(alertaError("IA_SIN_PLANES_IA_7D", ia.planesReglas7d(), "modelo=" + ia.modeloConfigurado()));
+    }
+
+    private static String alertaError(String tipo, long valor, String detalle) {
+        log.error("ALERTA_OPERATIVA tipo={} valor={} umbral=0 {}", tipo, valor, detalle);
+        return tipo;
     }
 
     private static String alertaGrave(String tipo, long valor) {

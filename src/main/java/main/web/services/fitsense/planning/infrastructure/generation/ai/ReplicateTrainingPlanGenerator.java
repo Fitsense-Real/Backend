@@ -279,6 +279,39 @@ public class ReplicateTrainingPlanGenerator implements TrainingPlanGenerator {
     @org.springframework.beans.factory.annotation.Value("${fitsense.ai.cost.output-usd-per-million:2.00}")
     void setTarifaSalidaUsdMillon(double usd) { this.tarifaSalidaUsdMillon = usd; }
 
+    /**
+     * OBSERVABILIDAD (§3.2 de docs/FitSense/observabilidad_origen_planes): contadores operativos. Opcional: sin ellos
+     * (pruebas unitarias del cliente) solo queda la linea de log.
+     */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    void setContadores(main.web.services.fitsense.shared.infrastructure.observability.ContadoresOperativos contadores) {
+        this.contadores = contadores;
+    }
+
+    private main.web.services.fitsense.shared.infrastructure.observability.ContadoresOperativos contadores;
+
+    /**
+     * Un 4xx del POST. 401, 403, 404 y 422 son DEFINITIVOS (credencial, permiso, modelo retirado o peticion que el
+     * modelo no acepta): reintentar no los arregla. Se registran en ERROR con {@code REPLICATE_RECHAZO_DEFINITIVO}, sin
+     * datos de la persona, y se cuentan para {@code IA_PROVEEDOR_RECHAZO_DEFINITIVO}. El resto de 4xx (429, el limite
+     * de ritmo; 400; 409...) se cuentan como rechazos transitorios. No cambia el tratamiento: sigue siendo
+     * {@link EnvioNoAceptado} y el respaldo de siempre.
+     */
+    private void registrarRechazo(int codigo) {
+        boolean definitivo = esRechazoDefinitivo(codigo);
+        if (definitivo)
+            log.error("REPLICATE_RECHAZO_DEFINITIVO http={} modelo={}", codigo, properties.modeloEfectivo());
+        if (contadores != null)
+            contadores.sumar(definitivo
+                    ? main.web.services.fitsense.shared.infrastructure.observability.ContadoresOperativos.IA_RECHAZO_DEFINITIVO
+                    : main.web.services.fitsense.shared.infrastructure.observability.ContadoresOperativos.IA_RECHAZO_OTRO);
+    }
+
+    /** 401, 403, 404 y 422: el proveedor no la aceptara aunque se repita. */
+    static boolean esRechazoDefinitivo(int codigo) {
+        return codigo == 401 || codigo == 403 || codigo == 404 || codigo == 422;
+    }
+
     /** Opcional: sin libro (pruebas unitarias del cliente), todo sigue como antes. */
     @org.springframework.beans.factory.annotation.Autowired(required = false)
     void setDiario(DiarioDePredicciones diario) {
@@ -591,6 +624,7 @@ public class ReplicateTrainingPlanGenerator implements TrainingPlanGenerator {
         int codigo = l.codigo();
         if (codigo >= 400 && codigo < 500) {
             log.warn("Replicate no respondio correctamente: http {}", codigo);
+            registrarRechazo(codigo);
             throw new EnvioNoAceptado("Replicate rechazo la peticion (http " + codigo + ")");
         }
         if (codigo >= 500 || codigo < 200 || codigo >= 300) {
