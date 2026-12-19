@@ -297,6 +297,8 @@ public class SessionFixPromptBuilder {
         prompt.append(sesionesSenaladas(context, derivation, adjustment));
 
         var snapshotJson = json.write(SessionFixInputSnapshot.of(full, version()));
+        // M3: la proyeccion de adaptacion solo puede llevar claves de la lista cerrada.
+        AiInputAllowlist.exigir(snapshotJson, AiInputAllowlist.ADAPTACION);
         prompt.append("\nDatos de entrada:\n").append(snapshotJson).append('\n');
 
         // El reintento va al final: es lo ultimo que lee y lo unico que

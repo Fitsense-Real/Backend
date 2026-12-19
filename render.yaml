@@ -25,9 +25,21 @@ services:
         value: "10000"
       - key: TZ
         value: UTC
-      # Sin llamadas de pago a Replicate en pruebas.
+      # Sin llamadas de pago a Replicate en pruebas. Activarla (con REPLICATE_API_TOKEN como secreto del panel) exige
+      # una autorizacion expresa de gasto. Con "false", las cuatro variables siguientes quedan preparadas e inactivas.
       - key: FITSENSE_AI_ENABLED
         value: "false"
+      # Modelo sustituto evaluado (docs/FitSense/modelo_sustituto/09 en generation); explicito aunque sea el defecto.
+      - key: FITSENSE_AI_BASE_URL
+        value: https://api.replicate.com/v1/models/openai/gpt-5.6-luna/predictions
+      - key: FITSENSE_AI_MODEL
+        value: gpt-5.6-luna
+      # V28 solo observa (registra CALIDAD_SESION_IA y no rechaza). ENFORCE solo tras su validacion.
+      - key: FITSENSE_AI_SESSION_QUALITY
+        value: OBSERVE
+      # Sonda gratuita de la ficha del modelo tambien al arrancar (GET, nunca POST). Solo actua con la IA utilizable.
+      - key: FITSENSE_AI_AVAILABILITY_PROBE_ON_STARTUP
+        value: "true"
       # Neon, rama "staging", base kora_staging, conexion DIRECTA (host sin -pooler) y SSL:
       #   jdbc:postgresql://<host-directo-de-staging>/kora_staging?sslmode=require
       - key: SPRING_DATASOURCE_URL
