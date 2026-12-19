@@ -209,6 +209,82 @@ class ProgresionCienPorCienIT {
     }
 
     // =======================================================================
+    // V32 · progresion_sin_paso (oraculo v1.5): solo registra, no cambia la semana
+    // =======================================================================
+
+    @Test
+    @DisplayName("V32: con dos semanas al 100 % cada sesion de la semana medida queda explicada: paso, bloqueo o progresion_sin_paso")
+    void progresionSinPasoExplicaCadaSesion() throws Exception {
+        long u = participante();
+        long plan = planning.generateWeeklyPlan(u, S1, PlanAdjustment.none(), null, null).orElseThrow();
+        ejecutar(u, plan, Dia.HECHO, Dia.HECHO, Dia.HECHO);
+        long medida1 = plan;
+        plan = ciclo(u, 0);
+        var raiz = sinPaso(ultimo(u));
+        assertEquals(0, raiz.size(), "una semana desde la generacion: no se esperaba progresion: " + raiz);
+
+        ejecutar(u, plan, Dia.HECHO, Dia.HECHO, Dia.HECHO);
+        long medida2 = plan;
+        plan = ciclo(u, 1);
+        var ev = ultimo(u);
+        var registro = sinPaso(ev);
+        var progresadas = ids(String.valueOf(ev.get("progressed_sessions")));
+        assertEquals(1, progresadas.size(), "un paso por ciclo: " + ev);
+        var bloqueadas = new HashSet<Long>();
+        var m = java.util.regex.Pattern.compile("de la sesion (\\d+)").matcher(informe(ev));
+        while (m.find()) bloqueadas.add(Long.parseLong(m.group(1)));
+
+        var explicadas = new HashSet<Long>(progresadas);
+        explicadas.addAll(bloqueadas);
+        for (var r : registro) {
+            long sesion = r.path("sesion_origen").asLong();
+            assertFalse(progresadas.contains(sesion), "la sesion que progreso no se registra sin paso: " + r);
+            assertTrue(Set.of("NO_PRIORITARIO", "SIN_CANDIDATO").contains(r.path("motivo_sesion").asText()),
+                    "con las dos semanas al 100 %, el motivo es la prioridad o la falta de candidato: " + r);
+            assertTrue(r.path("techo").asInt() >= r.path("volumen_base").asInt(), String.valueOf(r));
+            explicadas.add(sesion);
+        }
+        var medidas = new HashSet<>(jdbc.queryForList("SELECT planned_workout_id FROM planned_workouts"
+                + " WHERE plan_id = ?", Long.class, medida2));
+        assertEquals(medidas, explicadas, "cada sesion que cumplia queda explicada: " + informe(ev));
+        assertTrue(medida1 != medida2);
+        assertSinViolaciones();
+    }
+
+    @Test
+    @DisplayName("V32: una semana entre el 80 % y el 99 % registra SEMANAS_NO_PERFECTAS en las sesiones que cumplian")
+    void progresionSinPasoSemanasNoPerfectas() throws Exception {
+        long u = participante();
+        long plan = planning.generateWeeklyPlan(u, S1, PlanAdjustment.none(), null, null).orElseThrow();
+        ejecutar(u, plan, Dia.HECHO, Dia.HECHO, Dia.HECHO);
+        plan = ciclo(u, 0);
+        ejecutar(u, plan, Dia.PARCIAL, Dia.HECHO, Dia.HECHO);
+        ciclo(u, 1);
+        var ev = ultimo(u);
+        assertEquals("{}", ev.get("progressed_sessions"));
+        var registro = sinPaso(ev);
+        assertFalse(registro.isEmpty(), "las sesiones completas cumplian el 80 % y no progresan: " + informe(ev));
+        for (var r : registro) {
+            assertEquals("SEMANAS_NO_PERFECTAS", r.path("motivo_sesion").asText(), String.valueOf(r));
+            assertEquals(5.0, r.path("limite_progresion_pct").asDouble());
+        }
+    }
+
+    private static List<com.fasterxml.jackson.databind.JsonNode> sinPaso(Map<String, Object> ev) throws Exception {
+        var nodo = new com.fasterxml.jackson.databind.ObjectMapper()
+                .readTree(String.valueOf(ev.get("conservation_report"))).path("progresion_sin_paso");
+        var lista = new ArrayList<com.fasterxml.jackson.databind.JsonNode>();
+        nodo.forEach(lista::add);
+        return lista;
+    }
+
+    private static Set<Long> ids(String pg) {
+        var limpio = pg.replaceAll("[{}]", "").strip();
+        if (limpio.isEmpty()) return Set.of();
+        return Arrays.stream(limpio.split(",")).map(String::strip).map(Long::parseLong).collect(Collectors.toSet());
+    }
+
+    // =======================================================================
 
     private long ciclo(long u, int k) {
         var r = ciclo.runFor(u, S1.plusWeeks(k), S1.plusWeeks(k + 1));

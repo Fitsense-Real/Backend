@@ -1,0 +1,12 @@
+# K20 bloque P (O15-O20, progresion encendida), 19/12/2026. Base: generation 028141cc (arbol). Rama: 47182772
+cierre DETERMINISTA exit=0 [INFO] BUILD SUCCESS usuarios=6 llamadas=0 incidencias=0
+cierre SIMULADA exit=0 [INFO] BUILD SUCCESS usuarios=6 llamadas=0 incidencias=0
+prog DETERMINISTA exit=0 [INFO] BUILD SUCCESS usuarios=6 llamadas=0 incidencias=0
+prog SIMULADA exit=0 [INFO] BUILD SUCCESS usuarios=6 llamadas=0 incidencias=0
+FIN
+== DETERMINISTA
+filas 6625 / 6625 · sha256 d781e14b6754 / d781e14b6754 · iguales=True
+progresion_sin_paso: base=0 entradas en 0 informes · rama=111 entradas en 60 informes
+== SIMULADA
+filas 5532 / 5532 · sha256 82e6ed709f91 / 82e6ed709f91 · iguales=True
+progresion_sin_paso: base=0 entradas en 0 informes · rama=44 entradas en 37 informes
