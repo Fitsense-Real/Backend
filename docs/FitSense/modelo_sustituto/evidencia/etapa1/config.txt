@@ -1,0 +1,1 @@
+A=7de50769e97be586b5ac858ba79e3a0aaeaba5b9 B=0ca8e1d26aee2aa0007e67a6556d70d309177d69 modelo=openai/gpt-5.6-luna tarifa=1.00/6.00

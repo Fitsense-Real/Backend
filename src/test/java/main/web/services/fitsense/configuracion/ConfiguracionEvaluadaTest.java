@@ -24,6 +24,8 @@ import static org.junit.jupiter.api.Assertions.*;
  * entorno (las propiedades de sistema que surefire y failsafe anaden para aislar las pruebas no participan aqui).
  * Es la configuracion evaluada con Replicate real (docs/FitSense/consolidacion_ia/): PR-1.7, V2.1, PLAN-REV-2.0, IA,
  * progresion, limite de dificultad y retirada localizada, con V8C multiconjunto. Cada valor conserva su interruptor.
+ * M1 (16/12/2026): el codigo usa PR-1.8, que es PR-1.7 sin {@code user.goal_text} ni {@code user.health_notes}
+ * (minimizacion); PR-1.8 aun no tiene evaluacion propia con Replicate real (reevaluacion acotada pendiente).
  * Sin Spring ni red: no puede llamar a Replicate.
  */
 @DisplayName("Configuracion evaluada: valores efectivos por defecto e interruptores")
@@ -77,7 +79,7 @@ class ConfiguracionEvaluadaTest {
         var fix = new SessionFixPromptBuilder(new JsonSupport(), valor(r, "fitsense.ai.adaptation.prompt-version"));
         assertEquals("FIX-PR-2.1-EXP", fix.version());
         assertEquals(SessionFixPromptBuilder.VERSION_V21, fix.version());
-        assertEquals("PR-1.7", PlanPromptBuilder.VERSION, "generacion: PR-1.7, sin variantes");
+        assertEquals("PR-1.8", PlanPromptBuilder.VERSION, "generacion: PR-1.8 (M1: PR-1.7 sin goal_text), sin variantes");
     }
 
     @Test

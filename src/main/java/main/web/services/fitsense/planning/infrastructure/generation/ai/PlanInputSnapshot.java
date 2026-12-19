@@ -55,9 +55,15 @@ public record PlanInputSnapshot(
             @JsonProperty("weight_kg") BigDecimal weightKg,
             @JsonProperty("target_weight_kg") BigDecimal targetWeightKg,
             @JsonProperty("fitness_level") String fitnessLevel,
+            /**
+             * El objetivo viaja SOLO estructurado. M1 (GEN-IN-1.14): goal_text y
+             * health_notes son texto libre del participante y ya no salen hacia el
+             * proveedor de IA (minimizacion: podian contener datos de salud o
+             * identificadores). Las restricciones que el plan debe respetar llegan
+             * por canales cerrados: safety_notes (literales fijos), constraints y
+             * el filtrado por dolor de available_exercises. Ver AiInputAllowlist.
+             */
             @JsonProperty("goal_type") String goalType,
-            @JsonProperty("goal_text") String goalText,
-            @JsonProperty("health_notes") String healthNotes,
             /**
              * Herramientas que el participante declaro tener. Antes no viajaba:
              * la IA solo podia adivinarlas mirando que ejercicios le llegaban, y
@@ -516,7 +522,7 @@ public record PlanInputSnapshot(
 
         var user = new User(profile.age(), profile.biologicalSex(), profile.heightCm(),
                 profile.weightKg(), profile.targetWeightKg(), profile.fitnessLevel(),
-                profile.goalType(), profile.goalText(), profile.healthNotes(),
+                profile.goalType(),
                 profile.equipmentCodes() == null ? List.of() : List.copyOf(profile.equipmentCodes()));
 
         var limites = context.prescription() == null ? null : context.prescription().repLimits();
