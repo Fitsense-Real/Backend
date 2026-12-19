@@ -174,12 +174,14 @@ class ReplicateGpt5MiniDirectoTest {
     }
 
     @Test
-    @DisplayName("Configuracion: por omision gpt-5-mini directo; structured solo si se configura")
+    @DisplayName("Configuracion: por omision gpt-5.6-luna directo (antes gpt-5-mini); structured solo si se configura")
     void configuracion() {
         var omision = new ReplicateProperties(true, "t", null, null, null, 0, 0);
-        assertEquals(ReplicateProperties.URL_GPT5_MINI, omision.baseUrl());
+        assertEquals(ReplicateProperties.URL_GPT56_LUNA, omision.baseUrl());
         assertEquals(ReplicateProperties.Formato.DIRECT, omision.formato());
-        assertEquals("gpt-5-mini", omision.modeloEfectivo(), "el modelo lo fija el endpoint, no la etiqueta");
+        assertEquals("gpt-5.6-luna", omision.modeloEfectivo(), "el modelo lo fija el endpoint, no la etiqueta");
+        var historica = new ReplicateProperties(true, "t", ReplicateProperties.URL_GPT5_MINI, null, null, 0, 0);
+        assertEquals("gpt-5-mini", historica.modeloEfectivo(), "el endpoint historico sigue siendo configurable");
         assertEquals("low", omision.verbosity());
         assertEquals(16000, omision.maxCompletionTokens());
 

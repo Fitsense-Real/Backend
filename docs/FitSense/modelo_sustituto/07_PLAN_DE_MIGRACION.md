@@ -32,6 +32,16 @@ Un PR pequeño a `generation`, independiente de #119:
 
 Sin cambios en el formato de petición, el validador, el oráculo, el prompt ni las reglas de negocio. Regresión completa `verify -Pintegration` antes de pedir la revisión.
 
+### Estado del paso 3 (19/12/2026)
+
+Implementado en la rama `ia/modelo-por-defecto-gpt56-luna`, sin llamadas a Replicate:
+
+- `application.properties`: `base-url` …/openai/gpt-5.6-luna/predictions, `model=gpt-5.6-luna`, tarifa 1,00 / 6,00. Formato `direct`, `reasoning_effort=medium`, `verbosity=low` y 16 000 tokens sin cambios: son los evaluados.
+- `ReplicateProperties.URL_GPT56_LUNA` es la URL por omisión. `URL_GPT5_MINI` se conserva como histórico configurable.
+- `ConfiguracionEvaluadaTest` fija ahora el modelo, la URL, el formato, los parámetros y la tarifa. `ReplicateGpt5MiniDirectoTest.configuracion` comprueba la URL por omisión y que el endpoint histórico sigue funcionando por variable.
+- No se tocan las pruebas que fijan gpt-5-mini de forma explícita (*stubs*, arneses de evaluación y `A01AdaptacionRealIT`, que solo se activa a propósito): describen corridas históricas.
+- **V28 sigue en `OFF` por omisión.** En staging se activa `OBSERVE` por variable (`FITSENSE_AI_SESSION_QUALITY=OBSERVE`); ver `docs/FitSense/cierre_tecnico_integral/`.
+
 ## Paso 4 — Staging (autorización: cambio de variables en Render)
 
 1. Fijar `FITSENSE_AI_BASE_URL` y `FITSENSE_AI_MODEL` en staging, aunque el valor por defecto ya sea el nuevo: así queda explícito.
