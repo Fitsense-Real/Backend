@@ -1,0 +1,36 @@
+arranque: Started FitsenseApplication in 11.974 seconds
+flyway: ultima=66 aplicadas=69 fallidas=0
+ok    POST /auth/register -> 201
+ok    POST /auth/login -> 200
+ok    GET /users/me/consents -> 200
+ok    POST /users/me/profile -> 201
+ok    POST /users/me/plan/generate -> 201
+ok    GET /users/me/plan/current -> 200
+ok    POST /workouts/1/start -> 201
+ok    PUT /sessions/1/exercises/1 -> 200
+ok    POST /sessions/1/finish -> 200
+ok    POST /workouts/2/skip -> 204
+ok    GET /users/me/pain-exclusions -> 200
+ok    GET /users/me/plan/adaptations -> 200
+ok    POST /auth/register -> 201
+ok    POST /auth/login -> 200
+ok    GET /admin/operations -> 200
+ok    GET /users/me/plan/current -> 401
+--- base
+plan|RULE_ENGINE|-|1
+--- registros del backend
+ALERTA_OPERATIVA tipo=MODELO_NO_DISPONIBLE: 1
+REPLICATE_RECHAZO_DEFINITIVO: 1
+GENERACION_TIEMPOS: 1
+IA_NO_INVOCADA: 0
+CALIDAD_SESION_IA: 0
+PROGRESION_SIN_PASO: 0
+ERROR: 4
+2026-12-19T04:33:18.509Z ERROR 29600 --- [Fitsense] [           main] .w.s.f.p.i.g.a.SondaDisponibilidadModelo : ALERTA_OPERATIVA tipo=MODELO_NO_DISPONIBLE modelo=openai/gpt-5.6-luna http=404
+2026-12-19T04:33:21.554Z ERROR 29600 --- [Fitsense] [o-18080-exec-10] f.p.i.g.a.ReplicateTrainingPlanGenerator : REPLICATE_RECHAZO_DEFINITIVO http=404 modelo=gpt-5.6-luna
+2026-12-19T04:33:21.605Z  INFO 29600 --- [Fitsense] [o-18080-exec-10] m.w.s.f.p.a.i.c.PlanGenerationPipeline   : GENERACION_TIEMPOS user=1 semana=1 origen=RESPALDO motivo_respaldo=PROVEEDOR intentos_ia=1 ia_ms=[134] validacion_ms=0 respaldo_ms=47 fitsense_ms=50 total_ms=184
+--- replicate falso (metodo ruta codigo)
+      1 GET /v1/models/openai/gpt-5.6-luna 404
+      1 POST /v1/models/openai/gpt-5.6-luna/predictions 404
+--- correos o tokens en el log: 0
+RESULTADO: 16 llamadas, 0 fallos

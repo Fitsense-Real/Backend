@@ -1,0 +1,32 @@
+arranque: Started FitsenseApplication in 11.987 seconds
+flyway: ultima=66 aplicadas=69 fallidas=0
+ok    POST /auth/register -> 201
+ok    POST /auth/login -> 200
+ok    GET /users/me/consents -> 200
+ok    POST /users/me/profile -> 201
+ok    POST /users/me/plan/generate -> 201
+ok    GET /users/me/plan/current -> 200
+ok    POST /workouts/1/start -> 201
+ok    PUT /sessions/1/exercises/1 -> 200
+ok    POST /sessions/1/finish -> 200
+ok    POST /workouts/2/skip -> 204
+ok    GET /users/me/pain-exclusions -> 200
+ok    GET /users/me/plan/adaptations -> 200
+ok    POST /auth/register -> 201
+ok    POST /auth/login -> 200
+ok    GET /admin/operations -> 200
+ok    GET /users/me/plan/current -> 401
+--- base
+plan|RULE_ENGINE|-|1
+--- registros del backend
+ALERTA_OPERATIVA tipo=MODELO_NO_DISPONIBLE: 0
+REPLICATE_RECHAZO_DEFINITIVO: 0
+GENERACION_TIEMPOS: 1
+IA_NO_INVOCADA: 0
+CALIDAD_SESION_IA: 0
+PROGRESION_SIN_PASO: 0
+ERROR: 0
+2026-12-19T04:33:51.031Z  INFO 30163 --- [Fitsense] [io-18080-exec-9] m.w.s.f.p.a.i.c.PlanGenerationPipeline   : GENERACION_TIEMPOS user=1 semana=1 origen=RESPALDO motivo_respaldo=IA_APAGADA intentos_ia=0 ia_ms=[] validacion_ms=0 respaldo_ms=68 fitsense_ms=68 total_ms=68
+--- replicate falso (metodo ruta codigo)
+--- correos o tokens en el log: 0
+RESULTADO: 16 llamadas, 0 fallos
