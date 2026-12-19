@@ -334,8 +334,12 @@ public class PublishedPlanSafetyRepairService {
 
         var origenes = anterior.workoutsView().stream()
                 .collect(Collectors.toMap(PlannedWorkout::getId, Function.identity()));
+        // M1: el snapshot de un plan anterior a GEN-IN-1.14 aun lleva goal_text y health_notes; la version nueva no.
         var nuevo = WeeklyTrainingPlan.nextVersionOf(anterior, anterior.getGenerationSource(),
-                anterior.getModelName(), anterior.getInputSnapshot(), (short) 1, AJUSTE, motivo(sustituciones));
+                anterior.getModelName(),
+                main.web.services.fitsense.planning.infrastructure.generation.ai.AiInputAllowlist
+                        .sinTextoLibreDelPerfil(anterior.getInputSnapshot()),
+                (short) 1, AJUSTE, motivo(sustituciones));
 
         var copias = new ArrayList<Map<String, Object>>();
         for (var derivada : semana) {

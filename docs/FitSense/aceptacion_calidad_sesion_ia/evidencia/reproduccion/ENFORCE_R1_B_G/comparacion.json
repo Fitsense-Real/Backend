@@ -1,0 +1,321 @@
+{
+ "O01": {
+  "identico": false,
+  "campos": {
+   "origen": false,
+   "intentos": false,
+   "politica": true,
+   "sesiones": false
+  },
+  "grabado": {
+   "origen": "AI",
+   "intentos": "1",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "FULL_BODY",
+     "minutos": "26",
+     "ejercicios": [
+      [
+       "991",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "357",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1017",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1004",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 12
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "FULL_BODY",
+     "minutos": "13",
+     "ejercicios": [
+      [
+       "739",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "503",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 5
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "FULL_BODY",
+     "minutos": "26",
+     "ejercicios": [
+      [
+       "588",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "433",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "791",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1157",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 12
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  },
+  "reproducido": {
+   "origen": "RULE_ENGINE",
+   "intentos": "4",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "FULL_BODY",
+     "minutos": "37",
+     "ejercicios": [
+      [
+       "1265",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1043",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "588",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "395",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "341",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "725",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 6,
+     "series_efectivas": 18
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "FULL_BODY",
+     "minutos": "28",
+     "ejercicios": [
+      [
+       "547",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "350",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1314",
+       "SETS_REPS",
+       "2",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "725",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "505",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 5,
+     "series_efectivas": 13
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "FULL_BODY",
+     "minutos": "30",
+     "ejercicios": [
+      [
+       "72",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "712",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1157",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "135",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1028",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 5,
+     "series_efectivas": 14
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 1 de IA rechazado para el usuario 1: [V28: el entrenamiento del 2026-11-04 tiene 2 ejercicios de trabajo y 5 series efectivas, y el minimo tecnico de calidad de una sesion es 3 ejercicios de trabajo y 6 series efectivas (movilidad, estiramientos y complementos no cuentan). Anade un ejercicio de trabajo del enfoque FULL_BODY con la dosis de su clase y dentro de los techos. No subas series ni repeticiones de los que ya tiene ni alargues los descansos para llegar.]"
+    },
+    {
+     "intento": "2",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 2 de IA rechazado para el usuario 1: [V28: el entrenamiento del 2026-11-04 tiene 2 ejercicios de trabajo y 5 series efectivas, y el minimo tecnico de calidad de una sesion es 3 ejercicios de trabajo y 6 series efectivas (movilidad, estiramientos y complementos no cuentan). Anade un ejercicio de trabajo del enfoque FULL_BODY con la dosis de su clase y dentro de los techos. No subas series ni repeticiones de los que ya tiene ni alargues los descansos para llegar.]"
+    },
+    {
+     "intento": "3",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 3 de IA rechazado para el usuario 1: [V28: el entrenamiento del 2026-11-04 tiene 2 ejercicios de trabajo y 5 series efectivas, y el minimo tecnico de calidad de una sesion es 3 ejercicios de trabajo y 6 series efectivas (movilidad, estiramientos y complementos no cuentan). Anade un ejercicio de trabajo del enfoque FULL_BODY con la dosis de su clase y dentro de los techos. No subas series ni repeticiones de los que ya tiene ni alargues los descansos para llegar.]"
+    }
+   ]
+  }
+ }
+}

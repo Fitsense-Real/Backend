@@ -1,0 +1,2 @@
+n,metodo,ruta,emparejamiento,id_servido,id_grabado,sha256_prompt,v28_en_prompt
+1,POST,/v1/models/openai/gpt-5.6-luna/predictions,EXACTO,rp00018vxh2pfmx5rzt0d2,8vxh2pfmx5rzt0d2g9t8cpj3f4,3a4761bb59aedd0b1a3acdcdf99736bd5043a037f076bdfd84e290a55a722af9,False

@@ -1,0 +1,3 @@
+{"title":"Version disabled","detail":"This deployment is currently disabled:\n- This model has been deprecated and is no longer available. Choose another supported model explicitly. No replacement is selected automatically.","status":422}
+
+HTTP=422

@@ -137,6 +137,13 @@ class EvaluacionK20IT {
     static final boolean IA_ACTIVA = REPLICATE || SIMULADA;
     static final boolean GEMELOS = Boolean.parseBoolean(System.getProperty("fitsense.evaluacion.k20.gemelos", "false"));
     static final boolean CREDENCIAL_PROXY = "proxy".equals(System.getProperty("fitsense.evaluacion.k20.credencial", ""));
+    /**
+     * Servidor de la API de Replicate para las consultas del arnes (cuenta, estado, metricas y cancelacion). Por omision
+     * el real; una reproduccion local sin coste ({@code aceptacion_calidad_sesion_ia}) lo apunta a su servidor, junto con
+     * {@code FITSENSE_AI_BASE_URL}, para que ninguna consulta salga de la maquina.
+     */
+    static final String API_REPLICATE = System.getProperty("fitsense.evaluacion.k20.api-replicate",
+            "https://api.replicate.com").replaceAll("/+$", "");
     static final int MAX_LLAMADAS = Integer.getInteger("fitsense.evaluacion.k20.max-llamadas", 80);
     static final double COSTE_MAX_POR_LLAMADA_USD = Double.parseDouble(
             System.getProperty("fitsense.evaluacion.k20.coste-por-llamada", "0.05"));
@@ -254,6 +261,7 @@ class EvaluacionK20IT {
 
     @Autowired
     main.web.services.fitsense.planning.application.internal.commandservices.PlanningPolicySelector selectorPolitica;
+    @Autowired org.springframework.core.env.Environment env;
     @Autowired SessionFixPromptBuilder promptBuilder;
     @Autowired ConservationValidator conservacion;
     @Autowired SafetyExclusionResolver exclusionesResolver;
@@ -316,7 +324,7 @@ class EvaluacionK20IT {
                     "BLOQUEADO: R/R' exige autorizacion expresa (ninguna llamada realizada)");
             if (CREDENCIAL_PROXY) {
                 var resp = java.net.http.HttpClient.newHttpClient().send(java.net.http.HttpRequest.newBuilder(
-                                java.net.URI.create("https://api.replicate.com/v1/account")).GET().build(),
+                                java.net.URI.create(API_REPLICATE + "/v1/account")).GET().build(),
                         java.net.http.HttpResponse.BodyHandlers.discarding());
                 cuenta = resp.statusCode();
                 assertEquals(200, cuenta, "BLOQUEADO: el proxy no autentica en Replicate (ninguna llamada realizada)");
@@ -377,6 +385,8 @@ class EvaluacionK20IT {
         cfg.put("credencial", SIMULADA ? "ninguna (IA simulada, sin red)" : !REPLICATE ? "ninguna"
                 : CREDENCIAL_PROXY ? "secreto de red inyectado por el proxy (no visible)" : "variable REPLICATE_API_TOKEN");
         cfg.put("comprobacion_cuenta_http", cuenta);
+        cfg.put("api_replicate_arnes", API_REPLICATE);
+        cfg.put("aceptacion_calidad_sesion_ia", env.getProperty("fitsense.ai.acceptance.session-quality", "OFF"));
         cfg.put("politica_sin_metricas", SIN_METRICAS);
         // G5M: el modelo y la forma de peticion que de verdad se usaron (la configuracion cargada, no un literal).
         cfg.put("modelo_ia", replicateProperties.modeloEfectivo() + " formato=" + replicateProperties.formato().etiqueta()
@@ -1208,7 +1218,7 @@ class EvaluacionK20IT {
         for (int i = 0; i < 3; i++) {
             try {
                 var r = cliente.send(java.net.http.HttpRequest.newBuilder(
-                                java.net.URI.create("https://api.replicate.com/v1/predictions/" + id))
+                                java.net.URI.create(API_REPLICATE + "/v1/predictions/" + id))
                         .header("Authorization", "Bearer " + credencial).timeout(java.time.Duration.ofSeconds(30))
                         .GET().build(), java.net.http.HttpResponse.BodyHandlers.ofString());
                 if (r.statusCode() == 200) return JSON.readTree(r.body());
@@ -1236,7 +1246,7 @@ class EvaluacionK20IT {
         try {
             String credencial = CREDENCIAL_PROXY ? "proxy" : Objects.requireNonNullElse(System.getenv("REPLICATE_API_TOKEN"), "");
             java.net.http.HttpClient.newHttpClient().send(java.net.http.HttpRequest.newBuilder(
-                            java.net.URI.create("https://api.replicate.com/v1/predictions/" + id + "/cancel"))
+                            java.net.URI.create(API_REPLICATE + "/v1/predictions/" + id + "/cancel"))
                     .header("Authorization", "Bearer " + credencial).timeout(java.time.Duration.ofSeconds(30))
                     .POST(java.net.http.HttpRequest.BodyPublishers.noBody()).build(),
                     java.net.http.HttpResponse.BodyHandlers.discarding());
@@ -1253,7 +1263,7 @@ class EvaluacionK20IT {
         for (int i = 0; i < 3; i++) {
             try {
                 var r = cliente.send(java.net.http.HttpRequest.newBuilder(
-                                java.net.URI.create("https://api.replicate.com/v1/predictions/" + id))
+                                java.net.URI.create(API_REPLICATE + "/v1/predictions/" + id))
                         .header("Authorization", "Bearer " + credencial).timeout(java.time.Duration.ofSeconds(30))
                         .GET().build(), java.net.http.HttpResponse.BodyHandlers.ofString());
                 if (r.statusCode() == 200) {

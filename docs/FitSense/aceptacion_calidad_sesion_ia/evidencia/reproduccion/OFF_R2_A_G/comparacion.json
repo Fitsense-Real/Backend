@@ -1,0 +1,293 @@
+{
+ "O07": {
+  "identico": true,
+  "campos": {
+   "origen": true,
+   "intentos": true,
+   "politica": true,
+   "sesiones": true
+  },
+  "grabado": {
+   "origen": "AI",
+   "intentos": "2",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "UPPER_BODY",
+     "minutos": "12",
+     "ejercicios": [
+      [
+       "1097",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "119",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 4
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "LOWER_BODY",
+     "minutos": "15",
+     "ejercicios": [
+      [
+       "1114",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "1118",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "294",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 6
+    },
+    {
+     "fecha": "2026-11-05",
+     "enfoque": "UPPER_BODY",
+     "minutos": "12",
+     "ejercicios": [
+      [
+       "136",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "114",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 4
+    },
+    {
+     "fecha": "2026-11-07",
+     "enfoque": "LOWER_BODY",
+     "minutos": "15",
+     "ejercicios": [
+      [
+       "1264",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "147",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "695",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 6
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 1 de IA rechazado para el usuario 5: [V24: el ejercicio 294 del 2026-11-04 no lleva la dosis de ninguna capacidad de INCREASE_STRENGTH. Usa exactamente una de: [HYPERTROPHY 2-3x13, descanso 90 s]., V24: el ejercicio 695 del 2026-11-07 no lleva la dosis de ninguna capacidad de INCREASE_STRENGTH. Usa exactamente una de: [HYPERTROPHY 2-3x13, descanso 90 s].]"
+    },
+    {
+     "intento": "2",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  },
+  "reproducido": {
+   "origen": "AI",
+   "intentos": "2",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "UPPER_BODY",
+     "minutos": "12",
+     "ejercicios": [
+      [
+       "1097",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "119",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 4
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "LOWER_BODY",
+     "minutos": "15",
+     "ejercicios": [
+      [
+       "1114",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "1118",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "294",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 6
+    },
+    {
+     "fecha": "2026-11-05",
+     "enfoque": "UPPER_BODY",
+     "minutos": "12",
+     "ejercicios": [
+      [
+       "136",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "114",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 4
+    },
+    {
+     "fecha": "2026-11-07",
+     "enfoque": "LOWER_BODY",
+     "minutos": "15",
+     "ejercicios": [
+      [
+       "1264",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "147",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "695",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 6
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 1 de IA rechazado para el usuario 1: [V24: el ejercicio 294 del 2026-11-04 no lleva la dosis de ninguna capacidad de INCREASE_STRENGTH. Usa exactamente una de: [HYPERTROPHY 2-3x13, descanso 90 s]., V24: el ejercicio 695 del 2026-11-07 no lleva la dosis de ninguna capacidad de INCREASE_STRENGTH. Usa exactamente una de: [HYPERTROPHY 2-3x13, descanso 90 s].]"
+    },
+    {
+     "intento": "2",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  }
+ }
+}

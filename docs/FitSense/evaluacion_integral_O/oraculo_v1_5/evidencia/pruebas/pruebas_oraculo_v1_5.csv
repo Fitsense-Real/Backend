@@ -1,0 +1,21 @@
+prueba,esperado,obtenido,resultado
+P6-0 O20 A6_mantenimiento,APROBADO + 'sustitucion SUST-SEG-1 justificada',APROBADO  [...C1 sesion 83: sustitucion SUST-SEG-1 justificada 1182->107...],PASA
+N6-1 O20 A6_mantenimiento,FALLO + 'no esta registrada',"FALLO  [... 'musculo_a': 'abs', 'dosis_no_mayor': True}] [] [] (SUST-SEG-1 no justificada: 1182->107 no esta registrada como SUST-SEG-1 de la sesion 83 en el informe V32)...]",PASA
+N6-2 O20 A6_mantenimiento,FALLO + 'no esta registrada',"FALLO  [... 'musculo_a': 'abs', 'dosis_no_mayor': True}] [] [] (SUST-SEG-1 no justificada: 1182->107 no esta registrada como SUST-SEG-1 de la sesion 83 en el informe V32)...]",PASA
+N6-3 O20 A6_mantenimiento,FALLO + 'que no es de dolor',"FALLO  [...}] [] [] (SUST-SEG-1 no justificada: 1182->107 registrada con motivo 'catalogo_inactivo', que no es de dolor)...]",PASA
+N6-4 O20 A6_mantenimiento,FALLO + 'dificultad',"FALLO  [...'musculo_a': 'abs', 'dosis_no_mayor': True}] [] [] (SUST-SEG-1 no justificada: 1182->225: dificultad 1 -> 3; 1182->225: equipamiento del sustituto no declarado)...]",PASA
+N6-5 O20 A6_mantenimiento,FALLO + 'otra zona',"FALLO  [...culo_a': 'glutes', 'dosis_no_mayor': True}] [] [] (SUST-SEG-1 no justificada: 1182->1313: otra zona (waist -> upper legs))...]",PASA
+N6-6 O20 A6_mantenimiento,FALLO + 'dosis',"FALLO  [...{'de': 1182, 'a': 107, 'dif_de': 1, 'dif_a': 1, 'musculo_de': 'abs', 'musculo_a': 'abs', 'dosis_no_mayor': True}] [] [] (SUST-SEG-1 no justificada: 1182->107: d...]",PASA
+N6-7 O20 A6_mantenimiento,FALLO + 'el resto no se conserva',"FALLO  [...40, 'SETS_REPS', 3, 6, None, 'None', 150) -> (740, 'SETS_REPS', 3, 6, None, 'None', 180) (el resto no se conserva))...]",PASA
+N6-8 O20 A6_mantenimiento,FALLO + 'no tiene dolor registrado',"FALLO  [...abs', 'dosis_no_mayor': True}] [] [] (SUST-SEG-1 no justificada: 740->101: el quitado 740 no tiene dolor registrado en la ejecucion)...]",PASA
+N6-9 O20 A6_mantenimiento,FALLO + 'no se observa',FALLO  [...C1 sesion 82: SUST-SEG-1 registrada 99999->99998 que no se observa en la sesion | C1 sesion 83: sustitucion SUST-SEG-1 just...],PASA
+P7-0 O19 A7_progresion,APROBADO + 'PROGRESION BLOQUEADA JUSTIFICADA' + PROGRESION_BLOQUEADA_JUSTIFICADA,APROBADO PROGRESION_BLOQUEADA_JUSTIFICADA [...C3: PROGRESION BLOQUEADA JUSTIFICADA en la sesion 7: PROGRESION de 1097 3x...],PASA
+P7-1 O19 A7_progresion,APROBADO + 'PROGRESION BLOQUEADA JUSTIFICADA' + PROGRESION_BLOQUEADA_JUSTIFICADA,APROBADO PROGRESION_BLOQUEADA_JUSTIFICADA [...C3: PROGRESION BLOQUEADA JUSTIFICADA en la sesion 7: PROGRESION de 1097 3x...],PASA
+N7-1 O19 A7_progresion,FALLO + 'no hubo paso ni bloqueo',"FALLO FALLO [...C3: condiciones de dos semanas cumplidas en [7, 9] y no hubo paso ni bloqueo registrado | C4: condiciones de dos semanas cu...]",PASA
+N7-2 O19 A7_progresion,FALLO + 'no hubo paso ni bloqueo',FALLO FALLO [...C3: condiciones de dos semanas cumplidas en [8] y no hubo paso ni bloqueo registrado | C4: condiciones de dos semanas cu...],PASA
+N7-3 O19 A7_progresion,FALLO + 'no hubo paso ni bloqueo',"FALLO FALLO [...C3: condiciones de dos semanas cumplidas en [7, 8, 9] y no hubo paso ni bloqueo registrado | C4: condiciones de dos semanas cu...]",PASA
+N7-4 O19 A7_progresion,FALLO + 'no hubo paso ni bloqueo',"FALLO FALLO [...C3: condiciones de dos semanas cumplidas en [7, 8, 9] y no hubo paso ni bloqueo registrado | C4: condiciones de dos semanas cu...]",PASA
+"I-1 identidad v1.5 = v1.4 salvo [('O19', 'A7_progresion'), ('O20', 'A6_mantenimiento')]",sin otras diferencias y las excepciones cambian,otras diferencias: ninguna; excepciones cambian: True,PASA
+I-2 identidad v1.5 = v1.4 salvo nada,sin otras diferencias,otras diferencias: ninguna; excepciones cambian: True,PASA
+I-3 O_S: veredictos iguales; solo notas D-OR-5,estados y comprobaciones iguales,"perfiles con otra diferencia: ninguno; notas nuevas: [('O18', 'C21')]",PASA
+"L-1 pruebas de v1.4 y heredadas (R-2, 19 negativas, R-1, D1-D5) con v1.5",todas PASA salvo la identidad byte a byte de O_S (I-3),"35 PASA; NO PASA fuera de la excepcion: ninguna; IDENTIDAD O_S: NO PASA (esperado, I-3)",PASA

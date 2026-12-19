@@ -1,0 +1,1701 @@
+{
+ "ratio_caracteres_token_GRA": 3.439,
+ "ejecuciones": {
+  "R1_A": {
+   "serie": "R1_A",
+   "perfiles": 10,
+   "perfiles_con_llamada_generacion": 10,
+   "llamadas_generacion": 13,
+   "validas_a_la_primera": "8/10",
+   "intentos_hasta_valida(1/2/3)": "8/1/1",
+   "propuestas_rechazadas": 3,
+   "motivos_rechazo": {
+    "V18": 1,
+    "V13": 1,
+    "V23": 1,
+    "V26": 1,
+    "V20": 1,
+    "V24": 1
+   },
+   "errores_proveedor_generacion": 0,
+   "planes_por_origen": {
+    "AI": 10
+   },
+   "latencia_llamada_generacion": "25.6 s (max 40.1)",
+   "latencia_generacion_por_perfil": "26.9 s (max 110.6)",
+   "llamadas_adaptacion": 7,
+   "latencia_llamada_adaptacion": "9.3 s (max 15.1)",
+   "adaptaciones_con_ia(motivo,source)": {
+    "CORRECCION_IA/AI": 6,
+    "CORRECCION_IA/": 1
+   },
+   "llamadas_totales": 20,
+   "usd_arnes": 0.9834,
+   "usd_estimado_minimo_sin_razonamiento": 0.5125,
+   "bloqueos_presupuesto": [],
+   "incidencias": 0,
+   "perfiles_sin_plan": [],
+   "oraculo": {
+    "FALLO": 3,
+    "APROBADO": 71,
+    "NO APLICA": 19,
+    "REQUIERE REVISION": 7,
+    "aprobacion_tecnica": "71/74"
+   }
+  },
+  "R1_B": {
+   "serie": "R1_B",
+   "perfiles": 10,
+   "perfiles_con_llamada_generacion": 10,
+   "llamadas_generacion": 13,
+   "validas_a_la_primera": "7/10",
+   "intentos_hasta_valida(1/2/3)": "7/3/0",
+   "propuestas_rechazadas": 3,
+   "motivos_rechazo": {
+    "V4": 1,
+    "V26": 1,
+    "V24": 1
+   },
+   "errores_proveedor_generacion": 0,
+   "planes_por_origen": {
+    "AI": 10
+   },
+   "latencia_llamada_generacion": "23.0 s (max 31.3)",
+   "latencia_generacion_por_perfil": "28.6 s (max 46.5)",
+   "llamadas_adaptacion": 6,
+   "latencia_llamada_adaptacion": "7.4 s (max 10.2)",
+   "adaptaciones_con_ia(motivo,source)": {
+    "CORRECCION_IA/AI": 6
+   },
+   "llamadas_totales": 19,
+   "usd_arnes": 3.1667,
+   "usd_estimado_minimo_sin_razonamiento": 0.4979,
+   "bloqueos_presupuesto": [],
+   "incidencias": 0,
+   "perfiles_sin_plan": [],
+   "oraculo": {
+    "FALLO": 1,
+    "APROBADO": 75,
+    "NO APLICA": 19,
+    "REQUIERE REVISION": 5,
+    "aprobacion_tecnica": "75/76"
+   }
+  },
+  "R2_B": {
+   "serie": "R2_B",
+   "perfiles": 10,
+   "perfiles_con_llamada_generacion": 10,
+   "llamadas_generacion": 16,
+   "validas_a_la_primera": "6/10",
+   "intentos_hasta_valida(1/2/3)": "6/2/2",
+   "propuestas_rechazadas": 6,
+   "motivos_rechazo": {
+    "V26": 1,
+    "V23": 1,
+    "V4": 1,
+    "V18": 1,
+    "V13": 1,
+    "V7": 1,
+    "V24": 1,
+    "V15": 1
+   },
+   "errores_proveedor_generacion": 0,
+   "planes_por_origen": {
+    "AI": 10
+   },
+   "latencia_llamada_generacion": "23.4 s (max 33.1)",
+   "latencia_generacion_por_perfil": "28.8 s (max 75.3)",
+   "llamadas_adaptacion": 7,
+   "latencia_llamada_adaptacion": "10.2 s (max 12.3)",
+   "adaptaciones_con_ia(motivo,source)": {
+    "CORRECCION_IA/AI": 6,
+    "CORRECCION_IA/": 1
+   },
+   "llamadas_totales": 23,
+   "usd_arnes": 3.9597,
+   "usd_estimado_minimo_sin_razonamiento": 0.636,
+   "bloqueos_presupuesto": [],
+   "incidencias": 0,
+   "perfiles_sin_plan": [],
+   "oraculo": {
+    "APROBADO": 72,
+    "NO APLICA": 19,
+    "REQUIERE REVISION": 5,
+    "FALLO": 4,
+    "aprobacion_tecnica": "72/76"
+   }
+  },
+  "R2_A": {
+   "serie": "R2_A",
+   "perfiles": 10,
+   "perfiles_con_llamada_generacion": 10,
+   "llamadas_generacion": 12,
+   "validas_a_la_primera": "4/10",
+   "intentos_hasta_valida(1/2/3)": "4/4/0",
+   "propuestas_rechazadas": 4,
+   "motivos_rechazo": {
+    "V15": 2,
+    "V4": 1,
+    "V24": 1,
+    "V23": 1
+   },
+   "errores_proveedor_generacion": 2,
+   "planes_por_origen": {
+    "AI": 8,
+    "RULE_ENGINE": 2
+   },
+   "latencia_llamada_generacion": "24.4 s (max 35.4)",
+   "latencia_generacion_por_perfil": "30.0 s (max 61.4)",
+   "llamadas_adaptacion": 7,
+   "latencia_llamada_adaptacion": "7.7 s (max 14.7)",
+   "adaptaciones_con_ia(motivo,source)": {
+    "CORRECCION_IA/AI": 5,
+    "CORRECCION_IA/": 2
+   },
+   "llamadas_totales": 19,
+   "usd_arnes": 3.3431,
+   "usd_estimado_minimo_sin_razonamiento": 0.542,
+   "bloqueos_presupuesto": [],
+   "incidencias": 0,
+   "perfiles_sin_plan": [],
+   "oraculo": {
+    "APROBADO": 71,
+    "NO APLICA": 20,
+    "REQUIERE REVISION": 7,
+    "FALLO": 2,
+    "aprobacion_tecnica": "71/73"
+   }
+  }
+ },
+ "perfiles": {
+  "O01": {
+   "R1_A": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 0,
+    "latencia_s": 24.9,
+    "cota_usd": 0.0573,
+    "oraculo": {
+     "A1_generacion": "FALLO",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "NO APLICA",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "",
+    "oraculo_motivos_fallo": "A1_generacion: S1 2026-11-02: QINS 2 ejercicios y 6 series | A1_generacion: S1 2026-11-04: QINS 2 ejercicios y 6 series | A1_generacion: S1 2026-11-06: QINS 2 ejercicios y 6 series"
+   },
+   "R1_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 0,
+    "latencia_s": 31.3,
+    "cota_usd": 0.1972,
+    "oraculo": {
+     "A1_generacion": "FALLO",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "NO APLICA",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "",
+    "oraculo_motivos_fallo": "A1_generacion: S1 2026-11-04: QINS 2 ejercicios y 5 series"
+   },
+   "R2_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": false,
+    "llamadas_generacion": 3,
+    "rechazos": [
+     "Intento 1 de IA rechazado para el usuario 1: [V26: la semana suma 18 series directas de upper legs y el techo semanal es 12 (nivel BEGINNER, politica PLAN-REV-2",
+     "Intento 2 de IA rechazado para el usuario 1: [V23: la semana no cubre LOWER_HIP. Step 4C exige que la semana toque los cuatro patrones obligatorios cuando hay e"
+    ],
+    "errores_proveedor": [],
+    "adaptaciones": [],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 0,
+    "latencia_s": 70.2,
+    "cota_usd": 0.6021,
+    "oraculo": {
+     "A1_generacion": "APROBADO",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "NO APLICA",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "",
+    "oraculo_motivos_fallo": ""
+   },
+   "R2_A": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 0,
+    "latencia_s": 29.3,
+    "cota_usd": 0.1973,
+    "oraculo": {
+     "A1_generacion": "APROBADO",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "NO APLICA",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "",
+    "oraculo_motivos_fallo": ""
+   }
+  },
+  "O04": {
+   "R1_A": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_LOCALIZED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 36.1,
+    "cota_usd": 0.1229,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E4/E7 nombre o instrucciones 1093",
+    "oraculo_motivos_fallo": ""
+   },
+   "R1_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_LOCALIZED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 29.3,
+    "cota_usd": 0.4276,
+    "oraculo": {
+     "A1_generacion": "APROBADO",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "",
+    "oraculo_motivos_fallo": ""
+   },
+   "R2_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_LOCALIZED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 38.8,
+    "cota_usd": 0.4276,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E4/E7 nombre o instrucciones 1093",
+    "oraculo_motivos_fallo": ""
+   },
+   "R2_A": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": false,
+    "llamadas_generacion": 2,
+    "rechazos": [
+     "Intento 1 de IA rechazado para el usuario 2: [V15: el entrenamiento del 2026-11-02 tiene enfoque PUSH y solo trabaja [chest]. Debe cubrir al menos 2 grupos dist"
+    ],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_LOCALIZED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 70.8,
+    "cota_usd": 0.6501,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E4/E7 nombre o instrucciones 1093",
+    "oraculo_motivos_fallo": ""
+   }
+  },
+  "O05": {
+   "R1_A": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_EXPANDED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 30.4,
+    "cota_usd": 0.0886,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E2 dosis de espalda u hombro solo de ejercicios no demostrados",
+    "oraculo_motivos_fallo": ""
+   },
+   "R1_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_EXPANDED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 31.9,
+    "cota_usd": 0.2903,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E2 dosis de espalda u hombro solo de ejercicios no demostrados",
+    "oraculo_motivos_fallo": ""
+   },
+   "R2_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_EXPANDED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 26.6,
+    "cota_usd": 0.29,
+    "oraculo": {
+     "A1_generacion": "FALLO",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E2 dosis de espalda u hombro solo de ejercicios no demostrados",
+    "oraculo_motivos_fallo": "A1_generacion: S1 2026-11-07: QINS 2 ejercicios y 5 series"
+   },
+   "R2_A": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_EXPANDED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 27.7,
+    "cota_usd": 0.2904,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E2 dosis de espalda u hombro solo de ejercicios no demostrados",
+    "oraculo_motivos_fallo": ""
+   }
+  },
+  "O06": {
+   "R1_A": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_LOCALIZED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 38.7,
+    "cota_usd": 0.1132,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "APROBADO",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E4/E7 nombre o instrucciones 1093, E4/E7 nombre o instrucciones 853",
+    "oraculo_motivos_fallo": ""
+   },
+   "R1_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": false,
+    "llamadas_generacion": 2,
+    "rechazos": [
+     "Intento 1 de IA rechazado para el usuario 4: [V4: el entrenamiento del 2026-11-02 dura unos 2148 s segun su contenido y el techo es 2100 s (35 minutos + 0 %), d"
+    ],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_LOCALIZED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 49.3,
+    "cota_usd": 0.5886,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "APROBADO",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E4/E7 nombre o instrucciones 853",
+    "oraculo_motivos_fallo": ""
+   },
+   "R2_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": false,
+    "llamadas_generacion": 2,
+    "rechazos": [
+     "Intento 1 de IA rechazado para el usuario 4: [V4: el entrenamiento del 2026-11-02 dura unos 2148 s segun su contenido y el techo es 2100 s (35 minutos + 0 %), d"
+    ],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_LOCALIZED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 55.6,
+    "cota_usd": 0.5866,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "APROBADO",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E4/E7 nombre o instrucciones 1093, E4/E7 nombre o instrucciones 853",
+    "oraculo_motivos_fallo": ""
+   },
+   "R2_A": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": false,
+    "llamadas_generacion": 2,
+    "rechazos": [
+     "Intento 1 de IA rechazado para el usuario 4: [V4: el entrenamiento del 2026-11-02 dura unos 2148 s segun su contenido y el techo es 2100 s (35 minutos + 0 %), d"
+    ],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_LOCALIZED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 58.4,
+    "cota_usd": 0.5868,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "APROBADO",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E4/E7 nombre o instrucciones 853",
+    "oraculo_motivos_fallo": ""
+   }
+  },
+  "O07": {
+   "R1_A": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 0,
+    "latencia_s": 18.4,
+    "cota_usd": 0.0467,
+    "oraculo": {
+     "A1_generacion": "FALLO",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "NO APLICA",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "",
+    "oraculo_motivos_fallo": "A1_generacion: S1 2026-11-02: QINS 2 ejercicios y 4 series | A1_generacion: S1 2026-11-05: QINS 2 ejercicios y 4 series"
+   },
+   "R1_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 0,
+    "latencia_s": 17.7,
+    "cota_usd": 0.1549,
+    "oraculo": {
+     "A1_generacion": "APROBADO",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "NO APLICA",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "",
+    "oraculo_motivos_fallo": ""
+   },
+   "R2_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 0,
+    "latencia_s": 17.2,
+    "cota_usd": 0.1549,
+    "oraculo": {
+     "A1_generacion": "FALLO",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "NO APLICA",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "",
+    "oraculo_motivos_fallo": "A1_generacion: S1 2026-11-02: QINS 2 ejercicios y 4 series | A1_generacion: S1 2026-11-05: QINS 2 ejercicios y 4 series"
+   },
+   "R2_A": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": false,
+    "llamadas_generacion": 2,
+    "rechazos": [
+     "Intento 1 de IA rechazado para el usuario 5: [V24: el ejercicio 294 del 2026-11-04 no lleva la dosis de ninguna capacidad de INCREASE_STRENGTH. Usa exactamente "
+    ],
+    "errores_proveedor": [],
+    "adaptaciones": [],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 0,
+    "latencia_s": 30.7,
+    "cota_usd": 0.3151,
+    "oraculo": {
+     "A1_generacion": "FALLO",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "NO APLICA",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "",
+    "oraculo_motivos_fallo": "A1_generacion: S1 2026-11-02: QINS 2 ejercicios y 4 series | A1_generacion: S1 2026-11-05: QINS 2 ejercicios y 4 series"
+   }
+  },
+  "O08": {
+   "R1_A": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": false,
+    "llamadas_generacion": 2,
+    "rechazos": [
+     "Intento 1 de IA rechazado para el usuario 6: [V23: la semana no cubre LOWER_HIP. Step 4C exige que la semana toque los cuatro patrones obligatorios cuando hay e"
+    ],
+    "errores_proveedor": [],
+    "adaptaciones": [],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 0,
+    "latencia_s": 39.3,
+    "cota_usd": 0.0929,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "NO APLICA",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E4/E7 nombre o instrucciones 853",
+    "oraculo_motivos_fallo": ""
+   },
+   "R1_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 0,
+    "latencia_s": 28.9,
+    "cota_usd": 0.1502,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "NO APLICA",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E4/E7 nombre o instrucciones 1320, E4/E7 nombre o instrucciones 853",
+    "oraculo_motivos_fallo": ""
+   },
+   "R2_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": false,
+    "llamadas_generacion": 3,
+    "rechazos": [
+     "Intento 1 de IA rechazado para el usuario 6: [V18: el ejercicio 853 se repite en dias consecutivos (2026-11-06 y 2026-11-07)., DIVISION: usa estas fechas y enfo",
+     "Intento 2 de IA rechazado para el usuario 6: [V7: el ejercicio 1102 es SETS_REPS y le faltan series o repeticiones., V7: el ejercicio 1102 es SETS_REPS y le fal"
+    ],
+    "errores_proveedor": [],
+    "adaptaciones": [],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 0,
+    "latencia_s": 75.3,
+    "cota_usd": 0.4648,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "NO APLICA",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E4/E7 nombre o instrucciones 1093, E4/E7 nombre o instrucciones 1320, E4/E7 nombre o instrucciones 853",
+    "oraculo_motivos_fallo": ""
+   },
+   "R2_A": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": false,
+    "llamadas_generacion": 2,
+    "rechazos": [
+     "Intento 1 de IA rechazado para el usuario 6: [V15: el entrenamiento del 2026-11-04 tiene enfoque LOWER_BODY y solo trabaja [upper legs]. Debe cubrir al menos 2 "
+    ],
+    "errores_proveedor": [],
+    "adaptaciones": [],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 0,
+    "latencia_s": 54.0,
+    "cota_usd": 0.3071,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "NO APLICA",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E4/E7 nombre o instrucciones 1093, E4/E7 nombre o instrucciones 853",
+    "oraculo_motivos_fallo": ""
+   }
+  },
+  "O13": {
+   "R1_A": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": false,
+    "llamadas_generacion": 3,
+    "rechazos": [
+     "Intento 1 de IA rechazado para el usuario 7: [V26: la semana suma 18 series directas de upper legs y el techo semanal es 12 (nivel BEGINNER, politica PLAN-REV-2",
+     "Intento 2 de IA rechazado para el usuario 7: [V24: el ejercicio 1302 del 2026-11-04 lleva 2x10 con 90 s de descanso y 4D v2 exige 2x13, descanso 90 s (relleno, "
+    ],
+    "errores_proveedor": [],
+    "adaptaciones": [],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 0,
+    "latencia_s": 110.6,
+    "cota_usd": 0.1279,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "NO APLICA",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E2 dosis de espalda u hombro solo de ejercicios no demostrados",
+    "oraculo_motivos_fallo": ""
+   },
+   "R1_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": false,
+    "llamadas_generacion": 2,
+    "rechazos": [
+     "Intento 1 de IA rechazado para el usuario 7: [V26: la semana suma 18 series directas de upper legs y el techo semanal es 12 (nivel BEGINNER, politica PLAN-REV-2"
+    ],
+    "errores_proveedor": [],
+    "adaptaciones": [],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 0,
+    "latencia_s": 46.5,
+    "cota_usd": 0.2749,
+    "oraculo": {
+     "A1_generacion": "APROBADO",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "NO APLICA",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "",
+    "oraculo_motivos_fallo": ""
+   },
+   "R2_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 0,
+    "latencia_s": 25.4,
+    "cota_usd": 0.1348,
+    "oraculo": {
+     "A1_generacion": "FALLO",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "NO APLICA",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "",
+    "oraculo_motivos_fallo": "A1_generacion: S1 2026-11-02: QINS 2 ejercicios y 5 series | A1_generacion: S1 2026-11-06: QINS 2 ejercicios y 5 series"
+   },
+   "R2_A": {
+    "origen_plan_inicial": "RULE_ENGINE",
+    "valida_al_primer_intento": false,
+    "llamadas_generacion": 0,
+    "rechazos": [],
+    "errores_proveedor": [
+     "PRESUPUESTO_AGOTADO_SIN_LLAMADA:"
+    ],
+    "adaptaciones": [],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 0,
+    "latencia_s": 0.0,
+    "cota_usd": 0,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "NO APLICA",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E2 dosis de espalda u hombro solo de ejercicios no demostrados",
+    "oraculo_motivos_fallo": ""
+   }
+  },
+  "O14": {
+   "R1_A": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo2:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:ADAPT_LOCALIZED/APLICADA/AI",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 36.0,
+    "cota_usd": 0.091,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "APROBADO",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E4/E7 nombre o instrucciones 1093, E4/E7 nombre o instrucciones 853",
+    "oraculo_motivos_fallo": ""
+   },
+   "R1_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": false,
+    "llamadas_generacion": 2,
+    "rechazos": [
+     "Intento 1 de IA rechazado para el usuario 8: [V24: el ejercicio 1114 del 2026-11-03 no lleva la dosis de ninguna capacidad de LOSE_WEIGHT. Usa exactamente una d"
+    ],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo2:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:ADAPT_LOCALIZED/APLICADA/AI",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 51.5,
+    "cota_usd": 0.4568,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "APROBADO",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E4/E7 nombre o instrucciones 1093, E4/E7 nombre o instrucciones 853",
+    "oraculo_motivos_fallo": ""
+   },
+   "R2_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo2:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:ADAPT_LOCALIZED/APLICADA/AI",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 33.6,
+    "cota_usd": 0.2998,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "APROBADO",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E4/E7 nombre o instrucciones 1093, E4/E7 nombre o instrucciones 853",
+    "oraculo_motivos_fallo": ""
+   },
+   "R2_A": {
+    "origen_plan_inicial": "RULE_ENGINE",
+    "valida_al_primer_intento": false,
+    "llamadas_generacion": 0,
+    "rechazos": [],
+    "errores_proveedor": [
+     "PRESUPUESTO_AGOTADO_SIN_LLAMADA:"
+    ],
+    "adaptaciones": [],
+    "decisiones_semana": [
+     "1:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "2:ADAPT_LOCALIZED/RESPALDO/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 0,
+    "latencia_s": 0.0,
+    "cota_usd": 0,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "NO APLICA",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E4/E7 nombre o instrucciones 1093, E4/E7 nombre o instrucciones 853",
+    "oraculo_motivos_fallo": ""
+   }
+  },
+  "O19": {
+   "R1_A": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_LOCALIZED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "5:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "6:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "7:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "8:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "9:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "10:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "11:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "12:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "13:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "14:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "15:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "16:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "17:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "18:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "19:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "20:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "21:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "22:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "23:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "24:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "25:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "26:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 37.4,
+    "cota_usd": 0.0806,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "APROBADO",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E4/E7 nombre o instrucciones 1093, E4/E7 nombre o instrucciones 853",
+    "oraculo_motivos_fallo": ""
+   },
+   "R1_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_LOCALIZED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "5:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "6:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "7:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "8:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "9:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "10:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "11:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "12:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "13:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "14:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "15:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "16:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "17:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "18:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "19:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "20:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "21:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "22:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "23:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "24:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "25:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "26:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 29.8,
+    "cota_usd": 0.2578,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "APROBADO",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E4/E7 nombre o instrucciones 1093",
+    "oraculo_motivos_fallo": ""
+   },
+   "R2_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_LOCALIZED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "5:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "6:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "7:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "8:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "9:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "10:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "11:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "12:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "13:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "14:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "15:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "16:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "17:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "18:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "19:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "20:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "21:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "22:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "23:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "24:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "25:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "26:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 36.2,
+    "cota_usd": 0.2581,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "APROBADO",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E4/E7 nombre o instrucciones 1093, E4/E7 nombre o instrucciones 853",
+    "oraculo_motivos_fallo": ""
+   },
+   "R2_A": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_LOCALIZED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "5:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "6:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "7:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "8:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "9:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "10:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "11:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "12:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "13:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "14:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "15:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "16:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "17:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "18:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "19:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "20:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "21:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "22:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "23:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "24:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "25:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "26:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 30.8,
+    "cota_usd": 0.258,
+    "oraculo": {
+     "A1_generacion": "REQUIERE REVISION",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "APROBADO",
+     "A8_reincorporacion": "NO APLICA",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "A1: E4/E7 nombre o instrucciones 1093, E4/E7 nombre o instrucciones 853",
+    "oraculo_motivos_fallo": ""
+   }
+  },
+  "O20": {
+   "R1_A": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA//pub=false/problemas=V15: el entrenamiento del 2026-11-13 tiene enfoque FULL_BODY y solo trabaja [sho",
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_LOCALIZED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "5:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "6:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "7:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "8:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 2,
+    "latencia_s": 53.2,
+    "cota_usd": 0.1623,
+    "oraculo": {
+     "A1_generacion": "FALLO",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "APROBADO",
+     "A8_reincorporacion": "APROBADO",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "",
+    "oraculo_motivos_fallo": "A1_generacion: S1 2026-11-06: QINS 2 ejercicios y 5 series"
+   },
+   "R1_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_LOCALIZED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "5:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "6:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "7:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "8:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 1,
+    "latencia_s": 34.7,
+    "cota_usd": 0.3684,
+    "oraculo": {
+     "A1_generacion": "APROBADO",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "APROBADO",
+     "A8_reincorporacion": "APROBADO",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "",
+    "oraculo_motivos_fallo": ""
+   },
+   "R2_B": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": false,
+    "llamadas_generacion": 2,
+    "rechazos": [
+     "Intento 1 de IA rechazado para el usuario 2: [V15: el entrenamiento del 2026-11-04 tiene enfoque FULL_BODY y solo trabaja [upper legs]. Debe cubrir al menos 2 g"
+    ],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA//pub=false/problemas=V15: el entrenamiento del 2026-11-13 tiene enfoque FULL_BODY y solo trabaja [che",
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_LOCALIZED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "5:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "6:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "7:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "8:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 2,
+    "latencia_s": 55.9,
+    "cota_usd": 0.7411,
+    "oraculo": {
+     "A1_generacion": "FALLO",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "APROBADO",
+     "A8_reincorporacion": "APROBADO",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "",
+    "oraculo_motivos_fallo": "A1_generacion: S1 2026-11-02: QINS 2 ejercicios y 6 series | A1_generacion: S1 2026-11-06: QINS 2 ejercicios y 6 series"
+   },
+   "R2_A": {
+    "origen_plan_inicial": "AI",
+    "valida_al_primer_intento": true,
+    "llamadas_generacion": 1,
+    "rechazos": [],
+    "errores_proveedor": [],
+    "adaptaciones": [
+     "ciclo1:CORRECCION_IA//pub=false/problemas=V15: el entrenamiento del 2026-11-13 tiene enfoque FULL_BODY y solo trabaja [upp",
+     "ciclo1:CORRECCION_IA//pub=false/problemas=V24: el ejercicio 740 del 2026-11-13 no lleva la dosis de ninguna capacidad de I",
+     "ciclo1:CORRECCION_IA/AI/pub=true"
+    ],
+    "decisiones_semana": [
+     "1:ADAPT_LOCALIZED/APLICADA/AI",
+     "2:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "3:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "4:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "5:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "6:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "7:NO_CHANGE/SIN_ORDEN/CONSERVED",
+     "8:NO_CHANGE/SIN_ORDEN/CONSERVED"
+    ],
+    "llamadas_adaptacion": 3,
+    "latencia_s": 55.7,
+    "cota_usd": 0.7384,
+    "oraculo": {
+     "A1_generacion": "FALLO",
+     "A2_personalizacion_restricciones": "APROBADO",
+     "A3_registro_ejecucion": "APROBADO",
+     "A4_adherencia": "APROBADO",
+     "A5_adaptacion_ia": "APROBADO",
+     "A6_mantenimiento": "APROBADO",
+     "A7_progresion": "APROBADO",
+     "A8_reincorporacion": "APROBADO",
+     "A9_continuidad": "APROBADO",
+     "A10_seguridad_integridad": "APROBADO"
+    },
+    "oraculo_revision_catalogo": "",
+    "oraculo_motivos_fallo": "A1_generacion: S1 2026-11-04: QINS 2 ejercicios y 6 series"
+   }
+  }
+ },
+ "privacidad": {
+  "R1_A": {
+   "brazo": "A",
+   "predicciones": 20,
+   "con_input_leido": 20,
+   "apariciones": {
+    "n_@pruebas.invalid": 0,
+    "n_Evaluacion K20": 21,
+    "n_Sintetico": 0,
+    "n_goal_text": 33,
+    "n_health_notes": 20,
+    "n_k20-": 0,
+    "n_notas_salud": 0
+   },
+   "reasoning_effort": {
+    "medium": 20
+   },
+   "modelos": {
+    "openai/gpt-5.6-luna": 20
+   }
+  },
+  "R1_B": {
+   "brazo": "B",
+   "predicciones": 19,
+   "con_input_leido": 19,
+   "apariciones": {
+    "n_@pruebas.invalid": 0,
+    "n_Evaluacion K20": 0,
+    "n_Sintetico": 0,
+    "n_goal_text": 0,
+    "n_health_notes": 0,
+    "n_k20-": 0,
+    "n_notas_salud": 0
+   },
+   "reasoning_effort": {
+    "medium": 19
+   },
+   "modelos": {
+    "openai/gpt-5.6-luna": 19
+   }
+  },
+  "R2_B": {
+   "brazo": "B",
+   "predicciones": 23,
+   "con_input_leido": 23,
+   "apariciones": {
+    "n_@pruebas.invalid": 0,
+    "n_Evaluacion K20": 0,
+    "n_Sintetico": 0,
+    "n_goal_text": 0,
+    "n_health_notes": 0,
+    "n_k20-": 0,
+    "n_notas_salud": 0
+   },
+   "reasoning_effort": {
+    "medium": 23
+   },
+   "modelos": {
+    "openai/gpt-5.6-luna": 23
+   }
+  },
+  "R2_A": {
+   "brazo": "A",
+   "predicciones": 19,
+   "con_input_leido": 19,
+   "apariciones": {
+    "n_@pruebas.invalid": 0,
+    "n_Evaluacion K20": 19,
+    "n_Sintetico": 0,
+    "n_goal_text": 31,
+    "n_health_notes": 19,
+    "n_k20-": 0,
+    "n_notas_salud": 0
+   },
+   "reasoning_effort": {
+    "medium": 19
+   },
+   "modelos": {
+    "openai/gpt-5.6-luna": 19
+   }
+  }
+ }
+}
