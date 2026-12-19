@@ -90,6 +90,8 @@ class LogsSinDatosSensiblesIT {
     static final Deque<String> GUION = new ConcurrentLinkedDeque<>();
     static final Map<String, String> SALIDAS = new ConcurrentHashMap<>();
     static final AtomicInteger POSTS = new AtomicInteger();
+    /** M3: el cuerpo de CADA peticion que recibio "Replicate" (generacion, reintentos y adaptacion). */
+    static final Deque<String> CUERPOS = new ConcurrentLinkedDeque<>();
     static volatile String SALIDA_POR_OMISION = "\"{}\"";
 
     static {
@@ -99,7 +101,7 @@ class LogsSinDatosSensiblesIT {
             throw new IllegalStateException(e);
         }
         REPLICATE.createContext("/v1/models/", x -> {
-            x.getRequestBody().readAllBytes();
+            CUERPOS.add(new String(x.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
             int n = POSTS.incrementAndGet();
             String paso = GUION.pollFirst();
             if ("500".equals(paso)) {
@@ -167,6 +169,7 @@ class LogsSinDatosSensiblesIT {
     void limpiar() {
         GUION.clear();
         POSTS.set(0);
+        CUERPOS.clear();
         SALIDA_POR_OMISION = "\"{}\"";
         DetalleSensible.fijar(false);
     }
@@ -208,6 +211,26 @@ class LogsSinDatosSensiblesIT {
         }
     }
 
+    /**
+     * M1/M3 (GEN-IN-1.14, FIX-IN-1.1): el texto libre del perfil NO SALE hacia el proveedor, en ningun intento ni en
+     * ningun tipo de peticion, y tampoco queda en el input_snapshot nuevo. Hasta M1 las dos marcas viajaban dentro de
+     * user.goal_text y user.health_notes de cada prompt (los logs ya las omitian; el cuerpo, no).
+     */
+    void nadaDeTextoLibreEnLoEnviado(long u) {
+        assertThat(CUERPOS).as("premisa: hubo peticiones a la IA").isNotEmpty();
+        for (var cuerpo : CUERPOS) {
+            assertThat(cuerpo).as("nota de salud enviada a la IA").doesNotContain(NOTA_SALUD);
+            assertThat(cuerpo).as("objetivo en texto libre enviado a la IA").doesNotContain(OBJETIVO);
+            assertThat(cuerpo).as("clave goal_text").doesNotContain("goal_text");
+            assertThat(cuerpo).as("clave health_notes").doesNotContain("health_notes");
+        }
+        for (var snapshot : jdbc.queryForList("SELECT input_snapshot::text FROM weekly_training_plans"
+                + " WHERE user_id = ? AND input_snapshot IS NOT NULL", String.class, u)) {
+            assertThat(snapshot).doesNotContain(NOTA_SALUD).doesNotContain(OBJETIVO)
+                    .doesNotContain("goal_text").doesNotContain("health_notes");
+        }
+    }
+
     // ------------------------------------------------------------- casos
 
     @Test
@@ -223,6 +246,8 @@ class LogsSinDatosSensiblesIT {
         assertThat(salida.getAll()).as("la linea tecnica sigue existiendo").contains("Salida de la IA (prediccion")
                 .contains("huella=");
         sinDatosSensibles(salida);
+        assertThat(CUERPOS).as("M3: los reintentos tambien se comprueban").hasSizeGreaterThanOrEqualTo(2);
+        nadaDeTextoLibreEnLoEnviado(u);
     }
 
     @Test
@@ -247,6 +272,7 @@ class LogsSinDatosSensiblesIT {
         assertThat(jdbc.queryForObject("SELECT count(*) FROM plan_generation_predictions WHERE user_id = ?"
                 + " AND output LIKE ?", Integer.class, u, "%" + MARCA_SALIDA + "2%")).isEqualTo(1);
         sinDatosSensibles(salida);
+        nadaDeTextoLibreEnLoEnviado(u);
     }
 
     @Test
@@ -261,6 +287,7 @@ class LogsSinDatosSensiblesIT {
                 String.class, plan)).isEqualTo("RULE_ENGINE");
         assertThat(salida.getAll()).contains("http 500");
         sinDatosSensibles(salida);
+        nadaDeTextoLibreEnLoEnviado(u);
     }
 
     @Test
@@ -284,6 +311,9 @@ class LogsSinDatosSensiblesIT {
                 Integer.class, u)).as("premisa: el dolor quedo registrado").isPositive();
         assertThat(salida.getAll()).as("premisa: hubo registros de dolor").contains("DOLOR_REGISTRADO");
         sinDatosSensibles(salida);
+        assertThat(CUERPOS).as("M3: premisa, la adaptacion pidio correcciones a la IA")
+                .anyMatch(c -> c.contains("corrected_sessions"));
+        nadaDeTextoLibreEnLoEnviado(u);
     }
 
     @Test

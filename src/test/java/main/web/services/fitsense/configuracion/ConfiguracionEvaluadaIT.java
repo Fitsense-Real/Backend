@@ -33,7 +33,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * La configuracion evaluada, tal como la cablea Spring con application.properties (sin ningun override salvo la base
- * efimera y el secreto JWT de prueba): PLAN-REV-2.0, V2.1, PR-1.7, V8C multiconjunto con limite de dificultad,
+ * efimera y el secreto JWT de prueba): PLAN-REV-2.0, V2.1, PR-1.8 (= PR-1.7 evaluada, sin texto libre del perfil:
+ * M1), V8C multiconjunto con limite de dificultad,
  * retirada localizada y progresion (que enciende la V24 por capacidades en la adaptacion).
  * <p>
  * Aislamiento de Replicate: failsafe fuerza {@code fitsense.ai.enabled=false} (pom.xml) y no hay token, asi que esta
@@ -67,7 +68,7 @@ class ConfiguracionEvaluadaIT {
     void cableaLaConfiguracionEvaluada() {
         assertSame(PlanningPolicy.REV2, selector.activa(), "politica de los planes nuevos");
         assertEquals("FIX-PR-2.1-EXP", correccion.version(), "prompt de adaptacion V2.1");
-        assertEquals("PR-1.7", PlanPromptBuilder.VERSION, "prompt de generacion PR-1.7");
+        assertEquals("PR-1.8", PlanPromptBuilder.VERSION, "prompt de generacion PR-1.8 (M1)");
         assertEquals(ConservationValidator.ReglaPatron.MULTICONJUNTO, v8c.reglaPatron(), "V8C multiconjunto");
         assertEquals(SafetySubstitutionPolicy.Estrategia.LIMITE_Y_PREFERENCIA, v8c.estrategiaSustitucion());
         assertTrue(v8c.limitaDificultad(), "limite de dificultad activo");
