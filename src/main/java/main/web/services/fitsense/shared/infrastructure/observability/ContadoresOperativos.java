@@ -23,6 +23,10 @@ public class ContadoresOperativos {
     public static final String LOGIN_FALLIDO = "auth.login_fallido";
     public static final String LIMITE_SUPERADO = "auth.limite_superado";
     public static final String CICLO_SIN_PLAN = "ciclo.sin_plan";
+    /** POST a Replicate rechazado con 401, 403, 404 o 422 (definitivo: no se arregla reintentando). */
+    public static final String IA_RECHAZO_DEFINITIVO = "ia.rechazo_definitivo";
+    /** POST a Replicate rechazado con otro 4xx (p. ej. 429): transitorio o de la peticion. */
+    public static final String IA_RECHAZO_OTRO = "ia.rechazo_otro";
 
     private final ConcurrentHashMap<String, AtomicLong> cuentas = new ConcurrentHashMap<>();
 
@@ -38,7 +42,7 @@ public class ContadoresOperativos {
     public Map<String, Long> todos() {
         var r = new TreeMap<String, Long>();
         for (var k : new String[]{CORREO_ENVIADO, CORREO_FALLIDO, CORREO_DESCARTADO, LOGIN_FALLIDO, LIMITE_SUPERADO,
-                CICLO_SIN_PLAN}) r.put(k, valor(k));
+                CICLO_SIN_PLAN, IA_RECHAZO_DEFINITIVO, IA_RECHAZO_OTRO}) r.put(k, valor(k));
         cuentas.forEach((k, v) -> r.put(k, v.get()));
         return r;
     }
