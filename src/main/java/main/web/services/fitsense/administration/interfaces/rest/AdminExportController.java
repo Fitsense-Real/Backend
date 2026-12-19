@@ -47,6 +47,10 @@ import java.time.ZoneOffset;
  * sensibilidad: el analisis principal debe filtrar {@code primary_analysis_eligible=true}); con {@code EXCLUDE} no
  * aparecen. Las columnas nuevas van al final: los lectores anteriores no cambian.
  * <p>
+ * <b>D6</b>: {@code consent_version_at_week} (la version del consentimiento informado aceptada al final de la semana)
+ * y {@code reconsent_pending} (la semana empezo con un reconsentimiento pendiente), tambien al final. Si eso cambia la
+ * elegibilidad lo decide {@code fitsense.research.reconsent-pending-week} (por omision, no la cambia).
+ * <p>
  * <b>Clasificacion:</b> registros INDIVIDUALES SEUDONIMIZADOS ({@code X-Kora-Data-Classification}). {@code P-xxx} no
  * anonimiza: la serie semanal permite reidentificar en una cohorte pequena. No es un dato anonimo ni un agregado.
  * <p>
@@ -66,7 +70,8 @@ public class AdminExportController {
             + "skipped_workouts,weighted_adherence_pct,frequency_adherence_pct,workout_adherence_pct,"
             + "exercise_adherence_pct,total_training_minutes,average_session_rpe,consecutive_skips,"
             + "dominant_skip_reason,risk_level,is_dropout,calculation_version,calculated_at,"
-            + "withdrawal_date,withdrawal_week,post_withdrawal_sessions,primary_analysis_eligible";
+            + "withdrawal_date,withdrawal_week,post_withdrawal_sessions,primary_analysis_eligible,"
+            + "consent_version_at_week,reconsent_pending";
 
     /** Que contiene el archivo: registros individuales seudonimizados (no anonimos, no agregados). */
     static final String CLASIFICACION = "PSEUDONYMIZED_INDIVIDUAL_RECORDS";
@@ -101,7 +106,8 @@ public class AdminExportController {
                        m.consecutive_skips, m.dominant_skip_reason, m.risk_level, m.is_dropout,
                        m.calculation_version, m.calculated_at,
                        %s AS withdrawal_date, %s AS withdrawal_week, %s AS post_withdrawal_sessions,
-                       %s AS primary_analysis_eligible
+                       %s AS primary_analysis_eligible,
+                       %s AS consent_version_at_week, %s AS reconsent_pending
                   FROM weekly_user_metrics m
                   JOIN users u ON u.user_id = m.user_id
                   LEFT JOIN weekly_training_plans w ON w.plan_id = m.plan_id
@@ -110,7 +116,8 @@ public class AdminExportController {
                    %s
                  ORDER BY u.participant_code, m.week_start_date
                 """.formatted(SemanasDeInvestigacion.FECHA_RETIRADA, SemanasDeInvestigacion.ES_SEMANA_DE_RETIRADA,
-                SemanasDeInvestigacion.SESIONES_TRAS_RETIRADA, SemanasDeInvestigacion.ELEGIBLE,
+                SemanasDeInvestigacion.SESIONES_TRAS_RETIRADA, investigacion.elegible(),
+                investigacion.versionEnSemana(), investigacion.reconsentimientoPendiente(),
                 investigacion.condicionRegistros()), p, rs -> {
             filas[0]++;
             int n = rs.getMetaData().getColumnCount();
@@ -126,13 +133,15 @@ public class AdminExportController {
         var exportId = UUID.randomUUID();
         AdminAudit.exported(admin.getUserId(), "weekly-metrics", filas[0], exportId, CLASIFICACION,
                 "desde=" + p.getValue("desde") + " hasta=" + p.getValue("hasta") + " semanaDeRetirada="
-                        + investigacion.semanaDeRetirada());
+                        + investigacion.semanaDeRetirada() + " semanaConReconsentimiento="
+                        + investigacion.semanaConReconsentimiento());
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"weekly_metrics.csv\"")
                 .header(HttpHeaders.CACHE_CONTROL, "no-store")
                 .header("X-Kora-Data-Classification", CLASIFICACION)
                 .header("X-Kora-Export-Id", exportId.toString())
                 .header("X-Kora-Withdrawal-Week", investigacion.semanaDeRetirada().name())
+                .header("X-Kora-Reconsent-Pending-Week", investigacion.semanaConReconsentimiento().name())
                 .contentType(new MediaType("text", "csv", java.nio.charset.StandardCharsets.UTF_8))
                 .body(csv.toString());
     }

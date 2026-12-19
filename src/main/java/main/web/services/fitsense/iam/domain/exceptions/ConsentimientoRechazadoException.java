@@ -19,6 +19,13 @@ public class ConsentimientoRechazadoException extends DomainRuleViolationExcepti
     public static final String VERSION_NO_VIGENTE = "VERSION_NO_VIGENTE";
     /** Version del consentimiento informado sin aceptar participar. */
     public static final String VERSION_SIN_PARTICIPACION = "VERSION_SIN_PARTICIPACION";
+    /**
+     * D6 (B4): la cuenta esta retirada, no participa o no tiene un consentimiento informado valido anterior. Aceptar el
+     * consentimiento desde la app nunca reincorpora ni inscribe a nadie; {@code withdrawn_at} no cambia.
+     */
+    public static final String REINCORPORACION_NO_PERMITIDA = "REINCORPORACION_NO_PERMITIDA";
+    /** D6 (B4): no hay ninguna version marcada pendiente de aceptar. */
+    public static final String RECONSENTIMIENTO_NO_REQUERIDO = "RECONSENTIMIENTO_NO_REQUERIDO";
 
     private final String codigo;
 
