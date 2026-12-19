@@ -1,0 +1,21 @@
+PASA     P6-0 O20 A6_mantenimiento                                      APROBADO  [...C1 sesion 83: sustitucion SUST-SEG-1 justificada 1182->107...]
+PASA     N6-1 O20 A6_mantenimiento                                      FALLO  [... 'musculo_a': 'abs', 'dosis_no_mayor': True}] [] [] (SUST-SEG-1 no justificada: 1182->107 no esta registrada como SUST-SEG-1 de l
+PASA     N6-2 O20 A6_mantenimiento                                      FALLO  [... 'musculo_a': 'abs', 'dosis_no_mayor': True}] [] [] (SUST-SEG-1 no justificada: 1182->107 no esta registrada como SUST-SEG-1 de l
+PASA     N6-3 O20 A6_mantenimiento                                      FALLO  [...}] [] [] (SUST-SEG-1 no justificada: 1182->107 registrada con motivo 'catalogo_inactivo', que no es de dolor)...]
+PASA     N6-4 O20 A6_mantenimiento                                      FALLO  [...'musculo_a': 'abs', 'dosis_no_mayor': True}] [] [] (SUST-SEG-1 no justificada: 1182->225: dificultad 1 -> 3; 1182->225: equipamie
+PASA     N6-5 O20 A6_mantenimiento                                      FALLO  [...culo_a': 'glutes', 'dosis_no_mayor': True}] [] [] (SUST-SEG-1 no justificada: 1182->1313: otra zona (waist -> upper legs))...]
+PASA     N6-6 O20 A6_mantenimiento                                      FALLO  [...{'de': 1182, 'a': 107, 'dif_de': 1, 'dif_a': 1, 'musculo_de': 'abs', 'musculo_a': 'abs', 'dosis_no_mayor': True}] [] [] (SUST-SEG
+PASA     N6-7 O20 A6_mantenimiento                                      FALLO  [...40, 'SETS_REPS', 3, 6, None, 'None', 150) -> (740, 'SETS_REPS', 3, 6, None, 'None', 180) (el resto no se conserva))...]
+PASA     N6-8 O20 A6_mantenimiento                                      FALLO  [...abs', 'dosis_no_mayor': True}] [] [] (SUST-SEG-1 no justificada: 740->101: el quitado 740 no tiene dolor registrado en la ejecuci
+PASA     N6-9 O20 A6_mantenimiento                                      FALLO  [...C1 sesion 82: SUST-SEG-1 registrada 99999->99998 que no se observa en la sesion | C1 sesion 83: sustitucion SUST-SEG-1 just...]
+PASA     P7-0 O19 A7_progresion                                         APROBADO PROGRESION_BLOQUEADA_JUSTIFICADA [...C3: PROGRESION BLOQUEADA JUSTIFICADA en la sesion 7: PROGRESION de 1097 3x...]
+PASA     P7-1 O19 A7_progresion                                         APROBADO PROGRESION_BLOQUEADA_JUSTIFICADA [...C3: PROGRESION BLOQUEADA JUSTIFICADA en la sesion 7: PROGRESION de 1097 3x...]
+PASA     N7-1 O19 A7_progresion                                         FALLO FALLO [...C3: condiciones de dos semanas cumplidas en [7, 9] y no hubo paso ni bloqueo registrado | C4: condiciones de dos semanas cu.
+PASA     N7-2 O19 A7_progresion                                         FALLO FALLO [...C3: condiciones de dos semanas cumplidas en [8] y no hubo paso ni bloqueo registrado | C4: condiciones de dos semanas cu...]
+PASA     N7-3 O19 A7_progresion                                         FALLO FALLO [...C3: condiciones de dos semanas cumplidas en [7, 8, 9] y no hubo paso ni bloqueo registrado | C4: condiciones de dos semanas 
+PASA     N7-4 O19 A7_progresion                                         FALLO FALLO [...C3: condiciones de dos semanas cumplidas en [7, 8, 9] y no hubo paso ni bloqueo registrado | C4: condiciones de dos semanas 
+PASA     I-1 identidad v1.5 = v1.4 salvo [('O19', 'A7_progresion'), ('O otras diferencias: ninguna; excepciones cambian: True
+PASA     I-2 identidad v1.5 = v1.4 salvo nada                           otras diferencias: ninguna; excepciones cambian: True
+PASA     I-3 O_S: veredictos iguales; solo notas D-OR-5                 perfiles con otra diferencia: ninguno; notas nuevas: [('O18', 'C21')]
+PASA     L-1 pruebas de v1.4 y heredadas (R-2, 19 negativas, R-1, D1-D5 35 PASA; NO PASA fuera de la excepcion: ninguna; IDENTIDAD O_S: NO PASA (esperado, I-3)
+TODAS PASAN
