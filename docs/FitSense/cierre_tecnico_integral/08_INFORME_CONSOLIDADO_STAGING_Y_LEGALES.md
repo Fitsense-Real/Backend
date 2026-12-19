@@ -11,14 +11,14 @@ Fecha: 19/12/2026. Continúa [00](00_INFORME_CONSOLIDADO.md).
 | #118 Dockerfile de Render en `deploy/render/` + guarda de Railway en la CI | `infra/dockerfile-render-ruta-propia` → `develop` | **Fusionada** | merge `8484e71c` (head 433abbb7) |
 | #128 Código de `generation` en `develop` + `render.yaml` de staging | `release/develop-cierre-tecnico` → `develop` | **Fusionada** | merge `46ad1621` (head f9d7e1f2) |
 | #130 Protección de documentos legales por entorno real | `legal/validacion-documentos-produccion` → `generation` | **Fusionada** | merge `b08c0385` (head c8f775b1) |
-| #131 Promoción de #130 a `develop` | `release/develop-proteccion-legal` → `develop` | **Abierta, NO fusionar** hasta validar 46ad1621 en Render | head 81ed58d8 |
-| Esta documentación (07, 08 y la evidencia) | `docs/cierre-render-develop` → `generation` | PR propia | — |
+| #131 Promoción de #130 a `develop` | `release/develop-proteccion-legal` → `develop` | **Abierta, NO fusionar** hasta validar 46ad1621 en Render. CI en verde (`package`, guarda de Railway, imagen) | head 81ed58d8 |
+| #132 Esta documentación (07, 08 y la evidencia) | `docs/cierre-render-develop` → `generation` | Se fusiona con la CI en verde | — |
 
 **SHA finales:**
 
 | Rama | SHA | Nota |
 |---|---|---|
-| `generation` | **b08c0385** | más esta PR de documentación |
+| `generation` | **b08c0385** | más la fusión de #132 (solo documentación) |
 | `develop` | **46ad1621** | |
 | `main` | 27800dce | sin cambios |
 
