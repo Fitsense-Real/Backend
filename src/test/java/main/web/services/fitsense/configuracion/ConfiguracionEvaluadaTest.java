@@ -63,7 +63,16 @@ class ConfiguracionEvaluadaTest {
         assertEquals("ENFORCE", valor(r, "fitsense.dose.enforcement"));
         assertEquals("ENFORCE", valor(r, "fitsense.capability.enforcement"));
         assertEquals("ENFORCE_AI_ONLY", valor(r, "fitsense.coverage.enforcement"));
-        assertEquals("gpt-5-mini", valor(r, "fitsense.ai.model"));
+        // Modelo sustituto (docs/FitSense/modelo_sustituto/09): gpt-5-mini fue retirado por Replicate.
+        assertEquals("gpt-5.6-luna", valor(r, "fitsense.ai.model"));
+        assertEquals("https://api.replicate.com/v1/models/openai/gpt-5.6-luna/predictions",
+                valor(r, "fitsense.ai.base-url"));
+        assertEquals("", valor(r, "fitsense.ai.api-format"), "direct, deducido del endpoint, como se evaluo");
+        assertEquals("medium", valor(r, "fitsense.ai.reasoning-effort"));
+        assertEquals("low", valor(r, "fitsense.ai.verbosity"));
+        assertEquals("16000", valor(r, "fitsense.ai.max-completion-tokens"));
+        assertEquals("1.00", valor(r, "fitsense.ai.cost.input-usd-per-million"));
+        assertEquals("6.00", valor(r, "fitsense.ai.cost.output-usd-per-million"));
         assertEquals("150", valor(r, "fitsense.ai.timeout-seconds"));
         assertEquals("false", valor(r, "fitsense.adaptation.capability-validation.enabled"),
                 "la V24 por capacidades en la adaptacion la enciende la progresion, no esta bandera");
