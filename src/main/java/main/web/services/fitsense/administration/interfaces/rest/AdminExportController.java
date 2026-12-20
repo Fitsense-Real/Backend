@@ -37,7 +37,8 @@ import java.time.ZoneOffset;
  *       {@code calculation_version} y {@code calculated_at} (fecha del PRIMER calculo, ADHERENCIA.md);</li>
  *   <li>el plan medido: su origen ({@code AI}, {@code RULE_ENGINE}, {@code CONSERVED}) y su version.</li>
  * </ul>
- * Solo participantes ({@code is_study_participant}); los retirados se incluyen con {@code study_status=WITHDRAWN}
+ * Solo participantes ({@code is_study_participant}) que no sean cuentas SINTETICAS ({@code CuentasSinteticas}, correo
+ * {@code @*.invalid} por omision: pruebas del equipo); los retirados se incluyen con {@code study_status=WITHDRAWN}
  * porque que hacer con sus datos previos es una decision pendiente (P-2 / D-B3).
  * <p>
  * <b>Retirada</b> ({@link SemanasDeInvestigacion}): las semanas posteriores a la retirada NUNCA se exportan. Cada fila
@@ -78,10 +79,13 @@ public class AdminExportController {
 
     private final NamedParameterJdbcTemplate jdbc;
     private final SemanasDeInvestigacion investigacion;
+    private final main.web.services.fitsense.iam.application.internal.registration.CuentasSinteticas sinteticas;
 
-    public AdminExportController(NamedParameterJdbcTemplate jdbc, SemanasDeInvestigacion investigacion) {
+    public AdminExportController(NamedParameterJdbcTemplate jdbc, SemanasDeInvestigacion investigacion,
+                                 main.web.services.fitsense.iam.application.internal.registration.CuentasSinteticas sinteticas) {
         this.jdbc = jdbc;
         this.investigacion = investigacion;
+        this.sinteticas = sinteticas;
     }
 
     @GetMapping(value = "/weekly-metrics", produces = "text/csv")
@@ -113,12 +117,12 @@ public class AdminExportController {
                   LEFT JOIN weekly_training_plans w ON w.plan_id = m.plan_id
                  WHERE u.is_study_participant AND u.role = 'USER'
                    AND m.week_start_date BETWEEN :desde AND :hasta
-                   %s
+                   %s %s
                  ORDER BY u.participant_code, m.week_start_date
                 """.formatted(SemanasDeInvestigacion.FECHA_RETIRADA, SemanasDeInvestigacion.ES_SEMANA_DE_RETIRADA,
                 SemanasDeInvestigacion.SESIONES_TRAS_RETIRADA, investigacion.elegible(),
                 investigacion.versionEnSemana(), investigacion.reconsentimientoPendiente(),
-                investigacion.condicionRegistros()), p, rs -> {
+                investigacion.condicionRegistros(), sinteticas.excluir("u")), p, rs -> {
             filas[0]++;
             int n = rs.getMetaData().getColumnCount();
             for (int c = 1; c <= n; c++) {
@@ -162,8 +166,8 @@ public class AdminExportController {
         var p = new MapSqlParameterSource("t", exportedAt);
         long eliminaciones = jdbc.queryForObject("SELECT count(*) FROM account_deletions WHERE status = 'COMPLETADA'"
                 + " AND completed_at > :t", p, Long.class);
-        long retiradas = jdbc.queryForObject("SELECT count(*) FROM users WHERE is_study_participant AND role = 'USER'"
-                + " AND withdrawn_at > :t", p, Long.class);
+        long retiradas = jdbc.queryForObject("SELECT count(*) FROM users u WHERE u.is_study_participant"
+                + " AND u.role = 'USER' AND u.withdrawn_at > :t" + sinteticas.excluir("u"), p, Long.class);
         AdminAudit.exportStalenessChecked(admin.getUserId(), exportedAt.toString());
         var r = new LinkedHashMap<String, Object>();
         r.put("exportedAt", exportedAt.withOffsetSameInstant(ZoneOffset.UTC).toInstant());
