@@ -134,6 +134,38 @@ class DocumentosLegalesProduccionIT {
         assertTrue(causa(t, "no tiene el formato T-n"), String.valueOf(t));
     }
 
+    /** Lo que tiene publicado hoy el staging de Render (panel): versiones *-STG-* y paginas vivas de koralabs.fit. */
+    static List<String> stagingDeRender() {
+        var r = new ArrayList<String>();
+        r.addAll(documento(0, "STUDY_PARTICIPATION", "CI-STG-2026-11-29", "https://koralabs.fit/consentimiento.html",
+                "2026-12-13", "PRUEBA-STAGING 2026-11-29"));
+        r.addAll(documento(1, "TERMS_OF_SERVICE", "T-STG-2026-11-29", "https://koralabs.fit/terminos.html",
+                "2026-12-13", "PRUEBA-STAGING 2026-11-29"));
+        r.addAll(documento(2, "PRIVACY_POLICY", "P-STG-2026-11-29", "https://koralabs.fit/privacidad.html",
+                "2026-12-13", "PRUEBA-STAGING 2026-11-29"));
+        return r;
+    }
+
+    @Test
+    @DisplayName("la configuracion actual del staging de Render con STAGING: arranca y publica T-STG, P-STG y CI-STG")
+    void stagingDeRenderArranca(CapturedOutput salida) throws Exception {
+        var a = new ArrayList<>(stagingDeRender());
+        a.add("--fitsense.deployment.environment=STAGING");
+        try (var app = arrancar("prod", bd, con(a.toArray(String[]::new)))) {
+            String cuerpo = get(app, "/api/v1/legal-documents");
+            for (var v : List.of("T-STG-2026-11-29", "P-STG-2026-11-29", "CI-STG-2026-11-29"))
+                assertTrue(cuerpo.contains("\"" + v + "\""), cuerpo);
+        }
+        assertTrue(salida.getAll().contains("ENTORNO_DESPLIEGUE entorno=STAGING perfil_prod=true"));
+    }
+
+    @Test
+    @DisplayName("la misma configuracion del staging sin declarar entorno (PRODUCTION, como Railway): NO arranca")
+    void stagingDeRenderEnProduccionNoArranca() {
+        var t = falla(() -> arrancar("prod", bd, con(stagingDeRender().toArray(String[]::new))).close());
+        assertTrue(causa(t, "version de pruebas del staging y no vale en produccion"), String.valueOf(t));
+    }
+
     @Test
     @DisplayName("dos versiones del consentimiento con la misma fecha: no arranca")
     void fechaDuplicadaNoArranca() {

@@ -11,7 +11,8 @@ import static main.web.services.fitsense.iam.application.internal.consent.Docume
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Proteccion de los documentos legales de produccion: formato de version T-n/P-n/C-n (STAGING y PRODUCTION), URL de la
+ * Proteccion de los documentos legales de produccion: formato de version T-n/P-n/C-n (STAGING y PRODUCTION; STAGING
+ * admite ademas sus versiones de prueba T-STG-x/P-STG-x/CI-STG-x, PRODUCTION nunca), URL de la
  * copia fija versionada en https://koralabs.fit (PRODUCTION), referencia de aprobacion que no sea plantilla ni de
  * pruebas (PRODUCTION), fechas de vigencia sin empates (todos) y arranque sin documentos (todos). Validar el formato no
  * es aprobar el documento.
@@ -83,6 +84,89 @@ class DocumentosLegalesEntornoTest {
         assertDoesNotThrow(() -> d.validar(), "validar() sin entorno = reglas de DEVELOPMENT (compatibilidad)");
         rechaza(d, STG, "no tiene el formato T-n");
         rechaza(d, PRO, "no tiene el formato T-n");
+    }
+
+    // ------------------------------------------------------------------ versiones de prueba del staging (solo STAGING)
+
+    /** Lo que tiene publicado hoy el staging de Render (panel): versiones *-STG-*, paginas vivas de koralabs.fit. */
+    static DocumentosLegales stagingDeRender() {
+        return con(doc(C, "CI-STG-2026-11-29", PUB, "2026-12-13", "https://koralabs.fit/consentimiento.html",
+                        "PRUEBA-STAGING 2026-11-29"),
+                doc(T, "T-STG-2026-11-29", PUB, "2026-12-13", "https://koralabs.fit/terminos.html",
+                        "PRUEBA-STAGING 2026-11-29"),
+                doc(P, "P-STG-2026-11-29", PUB, "2026-12-13", "https://koralabs.fit/privacidad.html",
+                        "PRUEBA-STAGING 2026-11-29"));
+    }
+
+    @Test
+    @DisplayName("la configuracion actual del staging (T-STG, P-STG, CI-STG): arranca en STAGING y en DEVELOPMENT")
+    void stagingDeRenderArrancaEnStaging() {
+        assertDoesNotThrow(() -> stagingDeRender().validar(STG));
+        assertDoesNotThrow(() -> stagingDeRender().validar(DEV));
+    }
+
+    @Test
+    @DisplayName("la configuracion del staging copiada a PRODUCTION: no arranca, y el mensaje dice que es de pruebas")
+    void stagingDeRenderNoArrancaEnProduccion() {
+        rechaza(stagingDeRender(), PRO, "version de pruebas del staging y no vale en produccion");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"T-STG-2026-11-29", "T-STG-1", "T-STG-a", "T-STG-2026.12.01", "T-STG-RC-2"})
+    @DisplayName("T-STG-x: STAGING si, PRODUCTION no (tampoco en borrador)")
+    void versionesDePruebaDeCondiciones(String v) {
+        var d = con(doc(T, v, PUB, "2026-12-13", "https://koralabs.fit/terminos.html", "PRUEBA-STAGING"));
+        assertDoesNotThrow(() -> d.validar(STG));
+        rechaza(d, PRO, "formato T-n");
+        rechaza(con(doc(T, v, DRAFT, null, null, null)), PRO, "version de pruebas del staging");
+    }
+
+    @Test
+    @DisplayName("el prefijo de pruebas depende del tipo: T-STG, P-STG y CI-STG (no C-STG); cruzados, no arranca")
+    void prefijoDePruebasPorTipo() {
+        assertDoesNotThrow(() -> con(doc(P, "P-STG-1", DRAFT, null, null, null)).validar(STG));
+        assertDoesNotThrow(() -> con(doc(C, "CI-STG-1", DRAFT, null, null, null)).validar(STG));
+        rechaza(con(doc(C, "C-STG-1", DRAFT, null, null, null)), STG, "ni el de pruebas CI-STG-x");
+        rechaza(con(doc(T, "P-STG-1", DRAFT, null, null, null)), STG, "ni el de pruebas T-STG-x");
+        rechaza(con(doc(P, "CI-STG-1", DRAFT, null, null, null)), STG, "ni el de pruebas P-STG-x");
+        rechaza(con(doc(C, "T-STG-1", DRAFT, null, null, null)), STG, "formato C-n");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"T-STG-", "T-STG", "TSTG-1", "t-stg-1", "T-stg-1", "T-STG--1", "T-STG-.1", "T-STG-a b",
+            "T-STG-1_2", "T-STG-1/2", "T-STG-<x>", "X-T-STG-1"})
+    @DisplayName("lo que se parece a T-STG-x pero no lo es: no arranca en STAGING")
+    void versionesDePruebaMalFormadas(String v) {
+        rechaza(con(doc(T, v, PUB, "2026-12-13", "https://koralabs.fit/terminos.html", "PRUEBA-STAGING")), STG,
+                "formato T-n");
+    }
+
+    @Test
+    @DisplayName("STAGING mezcla T-n y T-STG-x; el resto de reglas sigue igual (fecha repetida, version repetida)")
+    void stagingMezclaYConservaElResto() {
+        assertDoesNotThrow(() -> con(doc(T, "T-STG-2026-11-29", PUB, "2026-12-13", "https://koralabs.fit/terminos.html",
+                        "PRUEBA-STAGING"),
+                doc(T, "T-1", PUB, "2027-01-15", "https://koralabs.fit/terminos-T-1.html", REF)).validar(STG));
+        rechaza(con(doc(T, "T-STG-1", PUB, "2026-12-13", "https://koralabs.fit/terminos.html", "A"),
+                doc(T, "T-STG-2", PUB, "2026-12-13", "https://koralabs.fit/terminos.html", "A")), STG,
+                "misma effective-from");
+        rechaza(con(doc(T, "T-STG-1", PUB, "2026-12-13", "https://koralabs.fit/terminos.html", "A"),
+                doc(T, "T-STG-1", PUB, "2026-12-14", "https://koralabs.fit/terminos.html", "A")), STG,
+                "version publicada repetida");
+        rechaza(con(doc(T, "T-STG-1", PUB, "2026-12-13", "http://koralabs.fit/terminos.html", "A")), STG, "URL https");
+        rechaza(con(doc(T, "T-STG-1", PUB, "2026-12-13", "https://koralabs.fit/terminos.html", " ")), STG,
+                "approval-reference");
+    }
+
+    @Test
+    @DisplayName("PRODUCTION con un solo documento de pruebas entre los reales: no arranca")
+    void unoDePruebasEntreLosReales() {
+        var d = landing();
+        var items = new java.util.ArrayList<>(d.getItems());
+        items.add(doc(P, "P-STG-2026-11-29", DRAFT, null, null, null));
+        d.setItems(items);
+        rechaza(d, PRO, "version de pruebas del staging");
+        assertDoesNotThrow(() -> d.validar(STG));
     }
 
     // ------------------------------------------------------------------ negativos: version
