@@ -81,3 +81,57 @@ En **STAGING y PRODUCTION** aceptar las versiones vigentes al registrarse es **s
 | `RegistroControladoIT` | 8 | Aplicación real con perfil `prod`: PRODUCTION cerrado por omisión (sin cuenta creada), con documentos y sin interruptor, con interruptor y sin documentos; abierto con aceptación obligatoria aunque `enforce-on-signup=false`; login de cuentas existentes con el registro cerrado; STAGING con los documentos `*-STG-*` del panel, abierto y cerrado; interruptor inválido |
 | `CuentasSinteticasIT` | 2 | Exportación y resumen sin la cuenta sintética y con el participante; campo `synthetic` de la petición ignorado; recuento de retiradas |
 | `DocumentosLegalesEntornoTest` / `DocumentosLegalesProduccionIT` | 75 / 9 | Versiones `*-STG-*` solo en STAGING ([#133](https://github.com/Fitsense-Real/Backend/pull/133), 06 §2) |
+
+## 7. Integración y despliegue
+
+| Paso | Resultado |
+|---|---|
+| [#133](https://github.com/Fitsense-Real/Backend/pull/133) → `generation` | CI `verify -Pintegration` en verde; fusionada como `f124364a` |
+| [#134](https://github.com/Fitsense-Real/Backend/pull/134) → `generation` | CI en verde; fusionada como `b3c5e1e1` |
+| Regresión local completa de #133 + #134 | **1901 unitarias y 1050 IT, 0 fallos** (BUILD SUCCESS, 29 min) |
+| [#131](https://github.com/Fitsense-Real/Backend/pull/131) → `develop` | Actualizada con `src/main` y `pom.xml` de `generation` b3c5e1e1, sin `application-local-dev.properties` (head `3d34107b`). CI de `develop` en verde: empaquetado, guarda de Railway e imagen Docker. Fusionada como `02b84dbc` |
+| Condiciones de Render | `render.yaml`, Dockerfile y CI iguales a los de `develop` anterior: `branch: develop`, `autoDeployTrigger: checksPass`, IA, correo, recuperación y push desactivados, `STAGING`. Sin migraciones, así que `FITSENSE_FLYWAY_MIGRATE` no influye |
+| Auto-Deploy | **Activo.** Con los checks en verde, Render creó el despliegue 8698392550 de `02b84dbc`: `in_progress` 03:36:54Z, `success` 03:39:30Z |
+
+## 8. Validación funcional de staging (`02b84dbc`, 2026-12-20)
+
+Guion `evidencia/validacion_staging_02b84dbc/validar_staging.sh`, con cuentas sintéticas `@pruebas.invalid` y sin coste. Resultado: **33 comprobaciones, 32 correctas y 1 expectativa mal planteada**, corregida después en el guion.
+
+| Área | Resultado |
+|---|---|
+| Commit desplegado | `/legal-documents` devuelve `registrationOpen=true` y `enforcedOnSignup=true`, campos y valores que solo produce el código nuevo. Los documentos `*-STG-*` arrancan, así que el panel declara `STAGING` |
+| Salud | `/actuator/health` 200 `UP`; `http://` → 301 |
+| Documentos | Los tres del panel, sin cambios: `T-STG-2026-11-29`, `P-STG-2026-11-29`, `CI-STG-2026-11-29` |
+| Aceptación obligatoria | Registro sin versiones → 422 `CONSENTIMIENTO_REQUERIDO` y sin cuenta. Con las tres versiones → 201. El historial guarda `CASILLA_REGISTRO` en los tres tipos |
+| Autenticación | Correo repetido 422. Contraseña incorrecta 401. Login 200. Token ausente o inválido 401 |
+| Motor de reglas | `POST /plan/generate` 201. Plan con `generationSource=RULE_ENGINE`, `modelName` nulo y 3 entrenamientos con ejercicios |
+| Sesión y dolor | Inicio 201, ejercicio con dolor 200, fin 200. Saltos por dolor y por falta de tiempo 204. Exclusiones por dolor y efectivas 200 |
+| Adaptación | `/plan/adaptations` 200 (sin ciclo semanal todavía) |
+| Neon | El mismo plan tras un nuevo login |
+| Roles | `/admin/operations` 403 para USER |
+| D6 | **Inactivo.** `studyReconsent.status=NOT_REQUIRED` (consentimiento válido, nada pendiente) y `requiredSince` nulo. El guion esperaba `NOT_APPLICABLE`, que solo corresponde a cuentas sin consentimiento válido, como las anteriores a este cambio. Ningún documento lleva `reconsent-required` |
+| IA | **Desactivada.** Plan del motor de reglas, sin modelo. Ninguna llamada de pago |
+| Resend y FCM | `render.yaml` no cambia (`FITSENSE_MAIL_TRANSPORT=none`, `FITSENSE_PASSWORD_RESET_DELIVERY=none`, `FITSENSE_PUSH_ENABLED=false`) y el despliegue aplica esas variables. **No se puede observar por la API.** Queda confirmarlo en el registro de arranque (`CORREO transporte=none`) o en Environment del panel |
+
+**No verificado en remoto:** la exclusión de las cuentas sintéticas en la exportación y las métricas. Requiere una cuenta administradora en staging y no se tocó la base. Lo cubren `CuentasSinteticasIT` y `RegistroControladoIT`.
+
+## 9. Estado final
+
+| Rama | SHA |
+|---|---|
+| `generation` | `b3c5e1e1`, más la PR de esta documentación |
+| `develop` (desplegado en Render staging) | `02b84dbc` |
+| `main` (Railway, producción) | `27800dce`, **sin cambios** |
+
+**No se tocó:** Railway, `main`, la base de producción ni la de staging (ninguna migración, ningún dato), Replicate, ni ningún envío de correo o push.
+
+## 10. Bloqueos reales restantes
+
+| # | Bloqueo | Quién |
+|---|---|---|
+| 1 | **Documentos legales aprobados para producción:** `T-1`, `P-1` y `C-1` con referencia de aprobación real, publicados como copias fijas en `koralabs.fit`. Sin ellos, el registro de producción sigue cerrado aunque se encienda el interruptor | Responsable del estudio y Landing |
+| 2 | **Confirmar en Render** `CORREO transporte=none` y el push desactivado (registro de arranque o Environment) | Propietario |
+| 3 | **Promover a `main`** (Railway): `FITSENSE_DEPLOYMENT_ENVIRONMENT` no debe existir; `FITSENSE_AI_ENABLED` explícito; abrir el registro (`FITSENSE_REGISTRATION_ENABLED=true`) solo para el periodo de inscripción. Las variables de documentos deben ser exactamente las que genera la herramienta de Landing | Propietario |
+| 4 | **Decisiones del estudio pendientes:** D6 (si un cambio exige reconsentimiento y con qué plazo); qué hacer con los datos de los retirados (D-B3); activar la IA en staging (requiere autorización de gasto) | Responsable del estudio |
+| 5 | **Mobile:** su sesión informa `develop` 0644469, pero `origin/develop` de Mobile está en 9363ea5 y 0644469 no es antecesor suyo. El registro es compatible en 9363ea5, porque se leyó ese código. Conviene que Mobile aclare de qué rama sale el APK | Mobile |
+| 6 | **Opcional, sin orden:** que Mobile use `registrationOpen` para avisar antes del formulario | Propietario |
