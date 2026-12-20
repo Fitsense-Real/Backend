@@ -81,7 +81,7 @@ El servicio, la rama, la región, el plan, el contexto, el health check, `autoDe
 
 Cuando se active la IA, el arranque registra `MODELO_SONDA … version=<id>`. Si no coincide con la evaluada, la evaluación ya no describe exactamente lo que se despliega. Desde el segundo sondeo, el backend avisa de un cambio con `MODELO_VERSION_CAMBIADA`.
 
-**D6:** no hay variable de activación en el backend. El reconsentimiento solo se pide si un documento `STUDY_PARTICIPATION` publicado lleva `reconsent-required=true`, y en staging no hay documentos legales declarados. `GET /users/me/consents` devuelve `studyReconsent.status=NOT_APPLICABLE` (ensayo §5). En Mobile sigue `STUDY_RECONSENT_ENABLED=false`.
+**D6:** no hay variable de activación en el backend. El reconsentimiento solo se pide si un documento `STUDY_PARTICIPATION` publicado lleva `reconsent-required=true`, y ninguno de los documentos de staging lo lleva. **Corrección (validación del 2026-12-20):** staging **sí** tiene documentos publicados, declarados en el panel (§3.2). `GET /users/me/consents` devuelve `studyReconsent.status=NOT_APPLICABLE` con `currentVersion=CI-STG-2026-11-29`. En Mobile sigue `STUDY_RECONSENT_ENABLED=false`.
 
 ### 3.2 Variables que solo viven en el panel (no están en `render.yaml`)
 
@@ -93,7 +93,8 @@ Cuando se active la IA, el arranque registra `MODELO_SONDA … version=<id>`. Si
 | `REPLICATE_API_TOKEN` | **No debe existir** mientras la IA esté apagada. Si existe, no hace nada con `FITSENSE_AI_ENABLED=false` |
 | `FITSENSE_MAIL_API_KEY`, credenciales de Firebase | No deben existir en staging. Con `none` y `false` no se usan |
 | `FITSENSE_CORS_ORIGINS` | La que tenga hoy (no la gestiona el Blueprint) |
-| `FITSENSE_LEGALDOCUMENTS_*`, `FITSENSE_CONSENT_ENFORCE_ON_SIGNUP` | No deben existir: sin documentos y sin registro definitivo |
+| `FITSENSE_LEGALDOCUMENTS_*` | **Corrección (2026-12-20): existen.** Tres documentos `PUBLISHED`, versiones `T-STG-2026-11-29`, `P-STG-2026-11-29` y `CI-STG-2026-11-29`, URL `https://koralabs.fit/{consentimiento,terminos,privacidad}.html` (páginas vivas, sin versión) y `effective-from` 2026-12-13. **No se eliminan ni se renombran** (decisión del propietario): las aceptaciones históricas de staging remiten a ellas. El código las admite **solo en STAGING** (06 §2) |
+| `FITSENSE_CONSENT_ENFORCE_ON_SIGNUP` | Sin definir o `false`: la API informa `enforcedOnSignup=false` |
 
 ## 4. Procedimiento: sincronizar, desplegar, validar
 
@@ -115,7 +116,7 @@ Cuando se active la IA, el arranque registra `MODELO_SONDA … version=<id>`. Si
 6. **Validación (sin coste):**
    - `GET https://kora-backend-staging.onrender.com/actuator/health` → 200 `UP`. El primer arranque del plan Free puede tardar más de 60 s.
    - Registro de arranque: `GUARDAS_SEGURIDAD perfil_prod=true`, `CORREO transporte=none`, `REGISTRO_NO_DEFINITIVO`. Sin `ERROR` ni `Flyway … migrat` pendiente.
-   - `GET /api/v1/legal-documents` → 200 con `documents: []`.
+   - `GET /api/v1/legal-documents` → 200 con los tres documentos `T-STG-2026-11-29`, `P-STG-2026-11-29` y `CI-STG-2026-11-29` (no vacío: ver la corrección del §3.2).
    - Flujo con un usuario sintético `@pruebas.invalid`: registro → login → `GET /users/me/consents` (`studyReconsent.status=NOT_APPLICABLE`) → perfil → `POST /users/me/plan/generate` (201, plan del motor de reglas) → sesión → dolor → adaptaciones. Es el guion de `evidencia/ensayo_staging/ensayo_staging_local.sh`. En el registro: `GENERACION_TIEMPOS … origen=RESPALDO motivo_respaldo=IA_APAGADA`.
    - `GET /api/v1/admin/operations` con una cuenta administradora sintética: el campo `ia` existe y muestra `iaUtilizable=false`, `modeloConfigurado=gpt-5.6-luna`, `modelo.resultado=DESACTIVADA` y `planesReglas24h` > 0.
    - Ningún correo ni push enviado; ninguna llamada a `api.replicate.com`.
@@ -151,5 +152,5 @@ Además, la CI de `develop` 46ad1621 empaqueta el jar, comprueba que la raíz no
 
 ## 7. Pendiente para después de staging (sin retrasar este despliegue)
 
-- **#130** (protección de documentos legales) entra en `develop` con una PR de promoción posterior, igual que #128. `render.yaml` ya lleva `FITSENSE_DEPLOYMENT_ENVIRONMENT=STAGING`, así que staging arrancará sin ningún cambio en el panel.
+- **#130** (protección de documentos legales) entra en `develop` con una PR de promoción posterior, igual que #128. `render.yaml` ya lleva `FITSENSE_DEPLOYMENT_ENVIRONMENT=STAGING`. **Corrección (2026-12-20):** con #130 tal cual, staging **no** habría arrancado, porque exigía `T-n`/`P-n`/`C-n` y el panel tiene `T-STG-2026-11-29`, `P-STG-2026-11-29` y `CI-STG-2026-11-29`. Por eso #131 no se fusionó hasta que STAGING admitió esas versiones de prueba (06 §2); PRODUCTION las sigue rechazando.
 - Activar la IA en staging (1–2 planes con presupuesto) exige una **autorización expresa de gasto** y `REPLICATE_API_TOKEN` como secreto del panel.

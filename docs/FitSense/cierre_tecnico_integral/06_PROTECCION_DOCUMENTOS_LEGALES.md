@@ -23,7 +23,8 @@ Que el valor por defecto sea `PRODUCTION` es a propósito: si alguien olvida la 
 | Regla | DEVELOPMENT | STAGING | PRODUCTION |
 |---|---|---|---|
 | Publicado: título, `approval-reference`, `effective-from`, URL `https` (existentes) | sí | sí | sí |
-| Versión `T-n` (condiciones), `P-n` (privacidad), `C-n` (consentimiento); n de 1 a 999999, sin ceros a la izquierda. Todos los estados | no | **sí** | **sí** |
+| Versión `T-n` (condiciones), `P-n` (privacidad), `C-n` (consentimiento); n de 1 a 999999, sin ceros a la izquierda. Todos los estados | no | **sí** (o la de pruebas de la fila siguiente) | **sí** |
+| Versión de pruebas `T-STG-x`, `P-STG-x`, `CI-STG-x` (x: letras, cifras, punto o guion; empieza por letra o cifra), la que ya publica el staging de Render | se admite (sin formato) | **se admite** | **no arranca** (mensaje: «es una versión de pruebas del staging y no vale en producción»), también en borrador |
 | Publicado: URL exacta `https://koralabs.fit/terminos-T-n.html`, `/privacidad-P-n.html` o `/consentimiento-C-n.html`, con la **misma versión** del documento. Sin `www`, puerto, credenciales, consulta ni fragmento | no | no (cualquier `https`) | **sí** |
 | Publicado: `approval-reference` sin la plantilla (`<…>`) ni marcas de pruebas (`staging`, `.invalid`, `placeholder`, `sintético`/`synthetic`, `xxx`, `tbd`, y `test`/`demo` como palabras sueltas) | no | no | **sí** |
 | Dos publicados del mismo tipo con la misma `effective-from` | **no arranca** | **no arranca** | **no arranca** |
@@ -31,7 +32,7 @@ Que el valor por defecto sea `PRODUCTION` es a propósito: si alguien olvida la 
 
 **Consecuencias:**
 
-- **Documentos de staging en producción:** sus URL no son la copia fija de `koralabs.fit` (p. ej. `*.pruebas.invalid` u `onrender.com`). Las versiones `PRUEBA-…` no tienen el formato. La plantilla de la referencia de aprobación de Landing se detecta. En los tres casos **la aplicación no arranca**, con un mensaje que dice qué falta.
+- **Documentos de staging en producción:** sus URL no son la copia fija de `koralabs.fit` (p. ej. `*.pruebas.invalid`, `onrender.com` o las páginas vivas `koralabs.fit/terminos.html`). Las versiones `PRUEBA-…` no tienen el formato, y las `*-STG-*` solo valen en STAGING. La plantilla de la referencia de aprobación de Landing se detecta. En los tres casos **la aplicación no arranca**, con un mensaje que dice qué falta.
 - **Sin documentos:** `GET /api/v1/legal-documents` devuelve la lista vacía y Mobile mantiene el registro cerrado (A-7 de `integracion_final_estudio/08`). No cambia `enforce-on-signup`: con `true` y sin documentos sigue sin arrancar, como antes.
 - **La lista de marcas es corta a propósito.** Una referencia legítima como «prueba piloto», «atestado» o «todos los miembros» no se bloquea. La protección principal es la URL y la versión.
 
@@ -46,9 +47,9 @@ Que el valor por defecto sea `PRODUCTION` es a propósito: si alguien olvida la 
 
 | Suite | Pruebas | Qué cubre |
 |---|---|---|
-| `DocumentosLegalesEntornoTest` | 53 | Positivas: configuración de Landing en los tres entornos, varias versiones, espacios recortados, referencias legítimas. Negativas: 12 versiones mal formadas, prefijo por tipo, 16 URL rechazadas (subdominio, dominio parecido, credenciales, `http`, puerto, página viva, otra versión, otro documento, `/en/`, consulta, fragmento, mayúsculas, `onrender.com`, `.invalid`), 11 referencias de plantilla o de pruebas, fechas empatadas |
+| `DocumentosLegalesEntornoTest` | 75 | Positivas: configuración de Landing en los tres entornos, varias versiones, espacios recortados, referencias legítimas. Negativas: 12 versiones mal formadas, prefijo por tipo, 16 URL rechazadas (subdominio, dominio parecido, credenciales, `http`, puerto, página viva, otra versión, otro documento, `/en/`, consulta, fragmento, mayúsculas, `onrender.com`, `.invalid`), 11 referencias de plantilla o de pruebas, fechas empatadas. Versiones de prueba del staging: la configuración actual de Render pasa en STAGING y no en PRODUCTION; `T-STG-x` en borrador tampoco; prefijo por tipo (`CI-STG`, no `C-STG`); 12 formas mal escritas; mezcla `T-n`/`T-STG-x`; fechas y versiones repetidas y https siguen exigidos |
 | `EntornoDeDespliegueTest` | 4 | Resolución por perfil y variable; `DEVELOPMENT` con `prod` y valores desconocidos no arrancan |
-| `DocumentosLegalesProduccionIT` | 7 | Aplicación real con perfil `prod` y PostgreSQL desechable: arranque sin documentos, configuración de Landing publicada (sin la referencia de aprobación), documentos de staging en PRODUCTION no arrancan, con STAGING declarado sí, versión sin formato en STAGING no arranca, fecha empatada no arranca, `DEVELOPMENT`+`prod` no arranca |
+| `DocumentosLegalesProduccionIT` | 9 | Aplicación real con perfil `prod` y PostgreSQL desechable: arranque sin documentos, configuración de Landing publicada (sin la referencia de aprobación), documentos de staging en PRODUCTION no arrancan, con STAGING declarado sí, versión sin formato en STAGING no arranca, fecha empatada no arranca, `DEVELOPMENT`+`prod` no arranca. La configuración actual del staging de Render: arranca con `STAGING` y no arranca sin entorno declarado (PRODUCTION) |
 | Regresión dirigida | 72 unitarias + 35 IT, 0 fallos | `DocumentosLegalesTest`, `ReconsentimientoReglaTest`, `GuardasDeSeguridadEnProduccionTest`, `FlywayPorPerfilIT`, `DespliegueHttpsIT`, `ConsentimientoExigidoIT`, `ReconsentimientoD6IT` |
 
 ## 5. Antes de promover a producción (propietario)

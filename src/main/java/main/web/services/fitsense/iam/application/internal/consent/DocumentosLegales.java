@@ -31,6 +31,9 @@ import java.util.regex.Pattern;
  *   <li>STAGING y PRODUCTION: version {@code T-n} (condiciones), {@code P-n} (privacidad) o {@code C-n}
  *       (consentimiento informado), n entero positivo sin ceros a la izquierda; la convencion de la herramienta de
  *       versionado de Landing ({@code tools/versiones-legales.js});</li>
+ *   <li>SOLO STAGING acepta ademas las versiones de prueba {@code T-STG-x}, {@code P-STG-x} y {@code CI-STG-x}
+ *       (x: letras, cifras, punto o guion; p. ej. {@code T-STG-2026-11-29}), las que ya tiene publicadas el staging y
+ *       a las que remiten sus aceptaciones historicas. PRODUCTION las rechaza: no arranca;</li>
  *   <li>PRODUCTION, ademas, para cada {@code PUBLISHED}: URL exacta de la copia fija versionada en
  *       {@code https://koralabs.fit} ({@code /terminos-T-n.html}, {@code /privacidad-P-n.html},
  *       {@code /consentimiento-C-n.html}, con la misma version del documento), sin puerto, consulta ni fragmento; y una
@@ -104,6 +107,14 @@ public class DocumentosLegales {
 
     private static final Pattern NUMERO = Pattern.compile("[1-9][0-9]{0,5}");
 
+    /** Prefijo de las versiones de prueba admitidas SOLO en STAGING ({@code CI}: el prefijo historico del staging). */
+    private static final Map<ConsentimientoService.Tipo, String> PREFIJO_STAGING = Map.of(
+            ConsentimientoService.Tipo.TERMS_OF_SERVICE, "T-STG-",
+            ConsentimientoService.Tipo.PRIVACY_POLICY, "P-STG-",
+            ConsentimientoService.Tipo.STUDY_PARTICIPATION, "CI-STG-");
+
+    private static final Pattern SUFIJO_STAGING = Pattern.compile("[A-Za-z0-9][A-Za-z0-9.-]*");
+
     /**
      * Marcas de una referencia de aprobacion que no es real: la plantilla de Landing ({@code <referencia real ...>}) o
      * una marca de pruebas. Lista corta a proposito: una palabra comun (p. ej. "prueba piloto") no debe bloquear una
@@ -138,9 +149,14 @@ public class DocumentosLegales {
                 if (!esHttps(d.url))
                     throw new IllegalStateException(donde + ".url debe ser una URL https para un documento publicado");
             }
-            if (formato && !versionConFormato(d.type, d.version))
+            boolean deStaging = versionDeStaging(d.type, d.version);
+            if (formato && !versionConFormato(d.type, d.version)
+                    && !(entorno == EntornoDeDespliegue.Tipo.STAGING && deStaging))
                 throw new IllegalStateException(donde + ".version=" + d.version.trim() + " no tiene el formato "
-                        + FORMATO.get(d.type)[0] + "-n para " + d.type + " (entorno " + entorno + ")");
+                        + FORMATO.get(d.type)[0] + "-n para " + d.type + " (entorno " + entorno + ")"
+                        + (entorno == EntornoDeDespliegue.Tipo.STAGING
+                                ? " ni el de pruebas " + PREFIJO_STAGING.get(d.type) + "x"
+                                : deStaging ? ": es una version de pruebas del staging y no vale en produccion" : ""));
             if (produccion && d.status == Estado.PUBLISHED) {
                 if (!urlDeProduccion(d.type, d.version, d.url))
                     throw new IllegalStateException(donde + ".url no es la copia fija de esta version en https://"
@@ -182,6 +198,13 @@ public class DocumentosLegales {
         String v = version.trim();
         String prefijo = FORMATO.get(tipo)[0] + "-";
         return v.startsWith(prefijo) && NUMERO.matcher(v.substring(prefijo.length())).matches();
+    }
+
+    /** T-STG-x, P-STG-x o CI-STG-x segun el tipo: las versiones de prueba que solo admite STAGING. */
+    static boolean versionDeStaging(ConsentimientoService.Tipo tipo, String version) {
+        if (vacio(version)) return false;
+        String v = version.trim(), prefijo = PREFIJO_STAGING.get(tipo);
+        return v.startsWith(prefijo) && SUFIJO_STAGING.matcher(v.substring(prefijo.length())).matches();
     }
 
     /** {@code https://koralabs.fit/<nombre>-<version>.html}. */

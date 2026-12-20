@@ -4,6 +4,15 @@ Fecha: 19/12/2026. Continúa [00](00_INFORME_CONSOLIDADO.md).
 
 **Sin despliegues ni sincronizaciones en Render, sin cambios en Railway, `main` ni las bases de datos, y sin llamadas de pago, correos ni notificaciones.** Datos sintéticos únicamente.
 
+
+## 0. Corrección del 2026-12-20 (estado efectivo de Render)
+
+La validación de 46ad1621 en Render (ver [09](09_REGISTRO_CONTROLADO_Y_CIERRE.md)) mostró que este informe y el 07 partían de un dato falso: **staging sí tiene documentos legales**. El panel de Render declara tres documentos `PUBLISHED`, versiones `T-STG-2026-11-29`, `P-STG-2026-11-29` y `CI-STG-2026-11-29`, con las páginas vivas de `koralabs.fit` y `effective-from` 2026-12-13. No están en `render.yaml`.
+
+- **Consecuencia:** con #130 tal cual, el siguiente despliegue de staging habría fallado al arrancar, porque STAGING exigía `T-n`/`P-n`/`C-n`. #131 se mantuvo sin fusionar.
+- **Decisión del propietario:** no eliminar ni renombrar esos documentos ni tocar sus aceptaciones históricas. Se admiten `T-STG-x`, `P-STG-x` y `CI-STG-x` **solo en STAGING**. PRODUCTION mantiene todas sus reglas y los rechaza (06 §2).
+- Donde abajo se dice «`/legal-documents` vacío» o «staging sin documentos», léase «con los tres documentos `*-STG-*`».
+
 ## 1. PR
 
 | PR | Rama → base | Estado | SHA |
@@ -102,7 +111,7 @@ Detalle y procedimiento en [07](07_RENDER_BLUEPRINT_Y_DESPLIEGUE_CONTROLADO.md).
 5. Comprobar que el build usa `deploy/render/Dockerfile` y que el health check queda en `UP`.
 6. Validación sin coste:
    - health;
-   - `/legal-documents` vacío;
+   - `/legal-documents` con los tres documentos de prueba del panel (`T-STG-2026-11-29`, `P-STG-2026-11-29` y `CI-STG-2026-11-29`; corrección del 2026-12-20, ver §0);
    - flujo con un usuario sintético (registro, consentimientos `NOT_APPLICABLE`, plan del motor de reglas, sesión, dolor, adaptaciones);
    - `/admin/operations` con `ia.iaUtilizable=false` y `modelo.resultado=DESACTIVADA`;
    - sin correo, sin push y sin llamadas a Replicate.
