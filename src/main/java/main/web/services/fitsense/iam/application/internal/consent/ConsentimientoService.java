@@ -102,7 +102,14 @@ public class ConsentimientoService {
     private final String versionEstudio;
     private final Optional<String> versionCondiciones;
     private final Optional<String> versionPrivacidad;
+    /** La propiedad {@code fitsense.consent.enforce-on-signup}: ademas, decide si los planes exigen consentimiento. */
     private final boolean exigirEnRegistro;
+    /**
+     * Aceptar las versiones vigentes al registrarse es obligatorio: con la propiedad encendida o, SIEMPRE, en STAGING
+     * y PRODUCTION (orden del 2026-12-20). Solo afecta a las cuentas NUEVAS: el acceso a planes de las existentes
+     * sigue dependiendo de la propiedad ({@link #exigeConsentimientoValidoParaPlanes()}).
+     */
+    private final boolean aceptacionObligatoria;
     private final RegistroPrivacidad registroPrivacidad;
     private final boolean planesExigenParticipacion;
     private final Clock clock;
@@ -124,6 +131,7 @@ public class ConsentimientoService {
         this.versionCondiciones = vacia(condiciones);
         this.versionPrivacidad = vacia(privacidad);
         this.exigirEnRegistro = exigir;
+        this.aceptacionObligatoria = exigir || entorno.tipo() != EntornoDeDespliegue.Tipo.DEVELOPMENT;
         this.registroPrivacidad = registro;
         this.planesExigenParticipacion = planesExigenParticipacion;
         this.clock = clock.orElse(Clock.systemUTC());
@@ -147,7 +155,7 @@ public class ConsentimientoService {
                 || !documentoAprobado(Tipo.STUDY_PARTICIPATION)))
             throw new IllegalStateException("fitsense.consent.enforce-on-signup=true exige condiciones, privacidad y un"
                     + " consentimiento informado PUBLICADO (documentos aprobados).");
-        if (!exigir)
+        if (!aceptacionObligatoria)
             log.warn("REGISTRO_NO_DEFINITIVO: fitsense.consent.enforce-on-signup=false. Las cuentas nuevas no quedan con"
                     + " un consentimiento informado valido: este modo es para pruebas con usuarios sinteticos, no para"
                     + " inscribir participantes del estudio.");
@@ -159,7 +167,7 @@ public class ConsentimientoService {
      * no sea la vigente se rechaza siempre (este o no encendida la exigencia).
      */
     public void validarRegistro(String condiciones, String privacidad, boolean participa, String estudio) {
-        if (exigirEnRegistro) {
+        if (aceptacionObligatoria) {
             if (condiciones == null || privacidad == null)
                 throw new ConsentimientoRechazadoException(ConsentimientoRechazadoException.CONSENTIMIENTO_REQUERIDO,
                         "Para registrarte tienes que aceptar las condiciones de uso y la politica de privacidad.");
@@ -287,8 +295,12 @@ public class ConsentimientoService {
         return registroPrivacidad;
     }
 
+    /**
+     * ¿El registro exige aceptar las versiones vigentes? Es lo que la API informa como {@code enforcedOnSignup}: true
+     * con la propiedad encendida y siempre en STAGING y PRODUCTION.
+     */
     public boolean exigirEnRegistro() {
-        return exigirEnRegistro;
+        return aceptacionObligatoria;
     }
 
     /**
@@ -297,7 +309,7 @@ public class ConsentimientoService {
      * (no se puede decir por adelantado: false).
      */
     public boolean exigidoEnRegistro(Tipo tipo) {
-        if (!exigirEnRegistro) return false;
+        if (!aceptacionObligatoria) return false;
         return tipo != Tipo.STUDY_PARTICIPATION || planesExigenParticipacion;
     }
 
