@@ -124,6 +124,15 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage(), List.of(ex.codigo()));
     }
 
+    /** Registro cerrado (interruptor o sin documentos vigentes): 422 con el codigo y el motivo en details. */
+    @ExceptionHandler(main.web.services.fitsense.iam.domain.exceptions.RegistroNoDisponibleException.class)
+    public ResponseEntity<ApiErrorResource> handleRegistroNoDisponible(
+            main.web.services.fitsense.iam.domain.exceptions.RegistroNoDisponibleException ex) {
+        return build(HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage(),
+                List.of(main.web.services.fitsense.iam.domain.exceptions.RegistroNoDisponibleException.CODIGO,
+                        ex.motivo()));
+    }
+
     /** C1 · opcion A: la cuenta no es un participante activo y elegible; no se generan ni publican planes. */
     @ExceptionHandler(main.web.services.fitsense.planning.domain.exceptions.ParticipacionNoVigenteException.class)
     public ResponseEntity<ApiErrorResource> handleParticipacionNoVigente(
