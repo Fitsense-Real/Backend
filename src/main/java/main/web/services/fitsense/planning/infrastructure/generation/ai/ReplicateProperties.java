@@ -6,7 +6,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * Configuracion del proveedor de IA.
  * <p>
  * El nombre del modelo es una propiedad y no una constante: cambiar de
- * gpt-5-nano a gpt-5-mini debe ser tocar la configuracion, no recompilar, para
+ * gpt-5-nano a gpt-5-mini (o de gpt-5-mini a gpt-5.6-luna) debe ser tocar la configuracion, no recompilar, para
  * que la eleccion del modelo pueda tratarse como una variable del estudio.
  * <p>
  * enabled arranca en false a proposito: el ciclo completo se prueba con el motor
@@ -60,7 +60,12 @@ public record ReplicateProperties(
         public String etiqueta() { return name().toLowerCase(java.util.Locale.ROOT); }
     }
 
-    /** Endpoint por omision desde G5M (23/11/2026). */
+    /**
+     * Endpoint por omision desde el 19/12/2026: el modelo sustituto evaluado (docs/FitSense/modelo_sustituto/09),
+     * mismo formato direct que gpt-5-mini.
+     */
+    public static final String URL_GPT56_LUNA = "https://api.replicate.com/v1/models/openai/gpt-5.6-luna/predictions";
+    /** Endpoint por omision de G5M (23/11/2026) a diciembre de 2026. Retirado por Replicate: solo historico. */
     public static final String URL_GPT5_MINI = "https://api.replicate.com/v1/models/openai/gpt-5-mini/predictions";
     /** Tope de salida por omision: el JSON de una semana completa mas el razonamiento con esfuerzo low. */
     public static final int MAX_COMPLETION_TOKENS_POR_OMISION = 16000;
@@ -103,8 +108,9 @@ public record ReplicateProperties(
      */
     @org.springframework.boot.context.properties.bind.ConstructorBinding
     public ReplicateProperties {
-        // G5M (23/11/2026): por omision gpt-5-mini directo. Antes, gpt-5-structured (E002 desde el 17/11/2026).
-        if (baseUrl == null || baseUrl.isBlank()) baseUrl = URL_GPT5_MINI;
+        // 19/12/2026: por omision gpt-5.6-luna directo (gpt-5-mini, el anterior, retirado). Antes de G5M,
+        // gpt-5-structured (E002 desde el 17/11/2026).
+        if (baseUrl == null || baseUrl.isBlank()) baseUrl = URL_GPT56_LUNA;
         if (model == null || model.isBlank()) model = "gpt-5-nano";
         if (reasoningEffort == null || reasoningEffort.isBlank()) reasoningEffort = "medium";
         if (apiFormat == null || apiFormat.isBlank())

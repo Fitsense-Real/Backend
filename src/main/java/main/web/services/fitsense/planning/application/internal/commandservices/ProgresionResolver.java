@@ -136,8 +136,27 @@ public class ProgresionResolver {
     public List<PasoProgresion> candidatos(PlanGenerationContext context, WeekDerivation derivation,
                                            BigDecimal observada, Map<Long, CandidateExercise> elegibles,
                                            ExclusionesDeSeguridad exclusiones) {
+        return candidatosConDiagnostico(context, derivation, observada, elegibles, exclusiones).candidatos();
+    }
+
+    /**
+     * Los candidatos de {@link #candidatos} (la MISMA lista, en el MISMO orden) y, aparte, por que
+     * las sesiones que cumplian las dos semanas no dieron ninguno (V32, {@code progresion_sin_paso}).
+     * El diagnostico se anota a la vez que se buscan los candidatos y no decide nada.
+     */
+    public record Resultado(List<PasoProgresion> candidatos, List<ProgresionSinPaso> sinPaso) {
+        public Resultado {
+            candidatos = candidatos == null ? List.of() : List.copyOf(candidatos);
+            sinPaso = sinPaso == null ? List.of() : List.copyOf(sinPaso);
+        }
+    }
+
+    @Transactional(readOnly = true)
+    public Resultado candidatosConDiagnostico(PlanGenerationContext context, WeekDerivation derivation,
+                                              BigDecimal observada, Map<Long, CandidateExercise> elegibles,
+                                              ExclusionesDeSeguridad exclusiones) {
         var previa = context.previousWeek();
-        if (previa == null || previa.workouts() == null || derivation == null) return List.of();
+        if (previa == null || previa.workouts() == null || derivation == null) return new Resultado(List.of(), List.of());
         var ajuste = configuracion.adjustment();
         var p = new Parametros(
                 ajuste == null || ajuste.goodThresholdPct() == null ? 80 : ajuste.goodThresholdPct(),
@@ -147,19 +166,24 @@ public class ProgresionResolver {
 
         record Candidato(PasoProgresion paso, int pasosPrevios, java.time.LocalDate fecha) {}
         var lista = new ArrayList<Candidato>();
+        var sinPaso = new ArrayList<ProgresionSinPaso>();
         for (var derivada : derivation.workouts()) {
             var medida = previa.workouts().stream()
                     .filter(w -> derivada.sourcePlannedWorkoutId().equals(w.plannedWorkoutId())).findFirst();
             if (medida.isEmpty()) continue;
+            var diagnostico = new Diagnostico(derivada.sourcePlannedWorkoutId(), p);
             try {
                 var pasos = new int[1];
-                for (var paso : deLaSesion(context, derivada, medida.get(), observada, elegibles,
-                        exclusiones == null ? ExclusionesDeSeguridad.ninguna() : exclusiones, p, pasos))
+                var deEsta = deLaSesion(context, derivada, medida.get(), observada, elegibles,
+                        exclusiones == null ? ExclusionesDeSeguridad.ninguna() : exclusiones, p, pasos, diagnostico);
+                for (var paso : deEsta)
                     lista.add(new Candidato(paso, pasos[0], derivada.workout().scheduledDate()));
+                if (deEsta.isEmpty()) diagnostico.registro().ifPresent(sinPaso::add);
             } catch (RuntimeException e) {
                 // Un fallo leyendo el linaje no es motivo para no publicar: esa sesion no progresa.
                 log.warn("PROGRESION usuario {} · sesion {} sin candidato: {}", context.userId(),
                         derivada.sourcePlannedWorkoutId(), e.toString());
+                sinPaso.add(diagnostico.linajeNoLegible());
             }
         }
         // Prioridad; despues la sesion con MENOS pasos en su linaje (para que una
@@ -172,7 +196,84 @@ public class ProgresionResolver {
         if (!todos.isEmpty())
             log.info("PROGRESION_CANDIDATOS usuario {} · {}", context.userId(), todos.stream()
                     .map(x -> "%s %d/%d".formatted(x.tipo(), x.origen(), x.exerciseId())).toList());
-        return todos;
+        if (!sinPaso.isEmpty())
+            log.info("PROGRESION_SIN_PASO usuario {} · {}", context.userId(), sinPaso.stream()
+                    .map(x -> "%d %s".formatted(x.sesionOrigen(), x.motivoSesion())).toList());
+        return new Resultado(todos, sinPaso);
+    }
+
+    /**
+     * V32 · el diagnostico de UNA sesion. Solo se rellena despues de {@code cumple(...)}: si la
+     * sesion no cumplia las dos semanas (o hubo vuelta atras) no se esperaba progresion y no se
+     * registra nada. Nunca lo lee ninguna decision.
+     */
+    static final class Diagnostico {
+        private final Long sesion;
+        private final Parametros p;
+        private boolean activo;
+        private boolean perfectas = true;
+        private ProgresionSinPaso.MotivoSesion motivo;
+        private final List<ProgresionSinPaso.MotivoSesion> previos = new ArrayList<>();
+        private Integer volumen, base, techo;
+        private Double pctRecuperacion;
+        private List<ProgresionSinPaso.Ejercicio> ejercicios = List.of();
+
+        Diagnostico(Long sesion, Parametros p) {
+            this.sesion = sesion;
+            this.p = p;
+        }
+
+        void cumple(int volumen, int base, int techo) {
+            this.activo = true;
+            this.volumen = volumen;
+            this.base = base;
+            this.techo = techo;
+        }
+
+        void perfectas(boolean perfectas) {
+            this.perfectas = perfectas;
+        }
+
+        void previo(ProgresionSinPaso.MotivoSesion m) {
+            if (!previos.contains(m)) previos.add(m);
+        }
+
+        void recuperacion(Double pctMinimo) {
+            previo(ProgresionSinPaso.MotivoSesion.RECUPERACION_SUPERA_LIMITE);
+            this.pctRecuperacion = pctMinimo == null ? null : ProgresionSinPaso.redondeo(pctMinimo);
+        }
+
+        void motivo(ProgresionSinPaso.MotivoSesion m) {
+            this.motivo = m;
+        }
+
+        /** El detalle de la ULTIMA busqueda de progresion de la sesion (la que la dejo sin paso). */
+        void ejercicios(List<ProgresionSinPaso.Ejercicio> lista) {
+            this.ejercicios = List.copyOf(lista);
+        }
+
+        Optional<ProgresionSinPaso> registro() {
+            if (!activo) return Optional.empty();
+            var m = motivo;
+            var antes = new ArrayList<>(previos);
+            // La recuperacion va primero: si estaba pendiente y no cupo, ese es el motivo, salvo que
+            // despues cerrara la sesion un motivo de la reserva (reincorporacion o tiempo).
+            if (antes.contains(ProgresionSinPaso.MotivoSesion.RECUPERACION_SUPERA_LIMITE)
+                    && (m == null || m == ProgresionSinPaso.MotivoSesion.SEMANAS_NO_PERFECTAS))
+                m = ProgresionSinPaso.MotivoSesion.RECUPERACION_SUPERA_LIMITE;
+            if (m == null) m = ProgresionSinPaso.MotivoSesion.SIN_CANDIDATO;
+            if (!perfectas && m != ProgresionSinPaso.MotivoSesion.SEMANAS_NO_PERFECTAS
+                    && !antes.contains(ProgresionSinPaso.MotivoSesion.SEMANAS_NO_PERFECTAS))
+                antes.add(ProgresionSinPaso.MotivoSesion.SEMANAS_NO_PERFECTAS);
+            antes.remove(m);
+            return Optional.of(new ProgresionSinPaso(sesion, m, antes, volumen, base, techo,
+                    p.pasoOrdinarioPct(), p.pasoRecuperacionPct(), pctRecuperacion, ejercicios));
+        }
+
+        ProgresionSinPaso linajeNoLegible() {
+            return new ProgresionSinPaso(sesion, ProgresionSinPaso.MotivoSesion.LINAJE_NO_LEGIBLE, List.of(),
+                    null, null, null, p.pasoOrdinarioPct(), p.pasoRecuperacionPct(), null, List.of());
+        }
     }
 
     private static int prioridad(PasoProgresion paso) {
@@ -195,7 +296,7 @@ public class ProgresionResolver {
     private List<PasoProgresion> deLaSesion(PlanGenerationContext context, DerivedWorkout derivada,
                                             PreviousWeekSummary.WorkoutOutcome medida, BigDecimal observada,
                                             Map<Long, CandidateExercise> elegibles, ExclusionesDeSeguridad exclusiones,
-                                            Parametros p, int[] pasosPrevios) {
+                                            Parametros p, int[] pasosPrevios, Diagnostico diag) {
         var s = plannedWorkoutRepository.findById(medida.plannedWorkoutId()).orElse(null);
         if (s == null) return List.of();
         var linaje = linaje(s);
@@ -220,39 +321,47 @@ public class ProgresionResolver {
         int techo = (int) Math.floor(base * TECHO);
         var actuales = nueva.exercises();
         int v = volumen(actuales, p.divisor());
+        diag.cumple(v, base, techo);
 
         // 3 · Recuperacion pendiente.
         var referencia = referenciaDeReduccion(linaje);
         if (referencia != null) {
             var rec = recuperacion(s, nueva, referencia, context, elegibles, p, base, techo);
             if (rec.isPresent()) return List.of(rec.get());
+            var minimo = pasoMinimoDeRecuperacionPct(nueva, referencia, p);
+            if (minimo != null) diag.recuperacion(minimo);
         }
 
         // 4/5 · Progresion ordinaria, con la reserva R2 si se retiro un relleno. SOLO con
         // las dos semanas al 100 % real (UMBRAL_PROGRESION); la recuperacion de arriba y
         // la reincorporacion de abajo siguen con el umbral de siempre.
         boolean perfectas = dosSemanasPerfectas(previa, observada, ultimo);
+        diag.perfectas(perfectas);
+        if (!perfectas) diag.motivo(ProgresionSinPaso.MotivoSesion.SEMANAS_NO_PERFECTAS);
         var retirado = retirado(linaje, s);
         if (retirado == null)
-            return perfectas ? progresiones(s, nueva, context, elegibles, p, base, techo, techo, null) : List.of();
+            return perfectas ? progresiones(s, nueva, context, elegibles, p, base, techo, techo, null, diag) : List.of();
 
         var cand = elegibles.get(retirado.getExerciseId());
         boolean descartada = cand == null || exclusiones.incluye(retirado.getExerciseId())
                 || dolio(previa, retirado.getExerciseId());
         var exacta = descartada ? null : exacta(retirado, cand, context);
         if (descartada || exacta == null)
-            return perfectas ? progresiones(s, nueva, context, elegibles, p, base, techo, techo, DESCARTADA)
+            return perfectas ? progresiones(s, nueva, context, elegibles, p, base, techo, techo, DESCARTADA, diag)
                     : List.of();
 
         // §5 fila 5: con M declarada al acortar, solo vuelve si cabe en la M vigente. Sin una M
         // nueva mayor no cabe nunca: la reserva se libera (EN ESPERA DE TIEMPO), como cuando no cabe en V4.
         var m = mVigente(linaje);
-        if (m != null && minutosCon(nueva, exacta, context) > m)
-            return perfectas ? progresiones(s, nueva, context, elegibles, p, base, techo, techo, EN_ESPERA_DE_TIEMPO)
-                    : List.of();
+        if (m != null && minutosCon(nueva, exacta, context) > m) {
+            if (perfectas) diag.motivo(ProgresionSinPaso.MotivoSesion.RESERVA_EN_ESPERA_DE_TIEMPO);
+            else diag.previo(ProgresionSinPaso.MotivoSesion.RESERVA_EN_ESPERA_DE_TIEMPO);
+            return perfectas ? progresiones(s, nueva, context, elegibles, p, base, techo, techo, EN_ESPERA_DE_TIEMPO,
+                    diag) : List.of();
+        }
 
         int vRet = exacta.volume(p.divisor());
-        var conReserva = progresiones(s, nueva, context, elegibles, p, base, techo, techo - vRet, PENDIENTE);
+        var conReserva = progresiones(s, nueva, context, elegibles, p, base, techo, techo - vRet, PENDIENTE, diag);
         // Si aun cabe una progresion pero las semanas no son perfectas, la sesion se
         // MANTIENE: no se salta a reincorporar porque la progresion este bloqueada.
         if (!conReserva.isEmpty()) return perfectas ? conReserva : List.of();
@@ -261,9 +370,13 @@ public class ProgresionResolver {
         // progresion valida despues del acortamiento -> reincorporacion. Sin ningun
         // paso dado, la sesion se mantiene: la reincorporacion no sirve para saltarse
         // el limite del 5 % que bloqueo la progresion.
-        if (pasosTrasRetirada(linaje) == 0) return List.of();
+        if (pasosTrasRetirada(linaje) == 0) {
+            diag.motivo(ProgresionSinPaso.MotivoSesion.REINCORPORACION_SIN_PROGRESION_PREVIA);
+            return List.of();
+        }
 
         var lista = new ArrayList<PasoProgresion>();
+        if (v + vRet > techo) diag.motivo(ProgresionSinPaso.MotivoSesion.REINCORPORACION_SUPERA_TECHO);
         if (v + vRet <= techo) {
             var con = new ArrayList<>(actuales);
             con.add(exacta);
@@ -272,7 +385,7 @@ public class ProgresionResolver {
         }
         // Si la reincorporacion no cabe (V4, colocaciones, presupuesto) la reserva se libera.
         if (perfectas)
-            lista.addAll(progresiones(s, nueva, context, elegibles, p, base, techo, techo, EN_ESPERA_DE_TIEMPO));
+            lista.addAll(progresiones(s, nueva, context, elegibles, p, base, techo, techo, EN_ESPERA_DE_TIEMPO, diag));
         return lista;
     }
 
@@ -577,46 +690,121 @@ public class ProgresionResolver {
         return v > 0 && 100.0 * (nuevo.volume(divisor) - antes.volume(divisor)) / v <= pct;
     }
 
-    /** Progresion ordinaria: las opciones de un ejercicio, de menor a mayor cambio relativo. */
-    private List<PasoProgresion> progresiones(PlannedWorkout s, PlanDraft.DraftWorkout nueva,
-                                              PlanGenerationContext context, Map<Long, CandidateExercise> elegibles,
-                                              Parametros p, int base, int techo, int tope, String estadoReserva) {
+    /**
+     * Solo diagnostico (V32): el menor paso hacia la referencia, en % del volumen de la sesion, entre
+     * los ejercicios que {@link #recuperacion} examina. Con la recuperacion vacia, todos superan
+     * recovery_step_pct. null si ningun ejercicio estaba por debajo de su referencia.
+     */
+    static Double pasoMinimoDeRecuperacionPct(PlanDraft.DraftWorkout nueva, PlannedWorkout referencia, Parametros p) {
         var actuales = nueva.exercises();
         int v = volumen(actuales, p.divisor());
-        record Opcion(int i, PlanDraft.DraftExercise nuevo, double pctEjercicio, double pctSesion) {}
+        if (v <= 0) return null;
+        Double minimo = null;
+        for (var e : actuales) {
+            var ref = referencia.exercisesView().stream()
+                    .filter(r -> Objects.equals(r.getExerciseId(), e.exerciseId())).findFirst().orElse(null);
+            if (ref == null || !Objects.equals(ref.getRestSeconds(), e.restSeconds())
+                    || ref.getPrescriptionType() != e.prescriptionType()) continue;
+            short s = e.plannedSets() == null ? 1 : e.plannedSets();
+            short rs = ref.getPlannedSets() == null ? 1 : ref.getPlannedSets();
+            PlanDraft.DraftExercise n = null;
+            if (e.plannedReps() != null && ref.getPlannedReps() != null && e.plannedReps() < ref.getPlannedReps())
+                n = con(e, s, (short) (e.plannedReps() + 1), e.plannedDurationSeconds());
+            else if (e.plannedDurationSeconds() != null && ref.getPlannedDurationSeconds() != null
+                    && e.plannedDurationSeconds() < ref.getPlannedDurationSeconds())
+                n = con(e, s, e.plannedReps(), e.plannedDurationSeconds() + 1);
+            else if (s < rs)
+                n = con(e, (short) (s + 1), e.plannedReps(), e.plannedDurationSeconds());
+            if (n == null) continue;
+            double pct = 100.0 * (n.volume(p.divisor()) - e.volume(p.divisor())) / v;
+            if (minimo == null || pct < minimo) minimo = pct;
+        }
+        return minimo;
+    }
+
+    /** Progresion ordinaria: las opciones de un ejercicio, de menor a mayor cambio relativo. */
+    List<PasoProgresion> progresiones(PlannedWorkout s, PlanDraft.DraftWorkout nueva,
+                                              PlanGenerationContext context, Map<Long, CandidateExercise> elegibles,
+                                              Parametros p, int base, int techo, int tope, String estadoReserva,
+                                              Diagnostico diag) {
+        var actuales = nueva.exercises();
+        int v = volumen(actuales, p.divisor());
+        record Opcion(int i, PlanDraft.DraftExercise nuevo, double pctEjercicio, double pctSesion, String paso) {}
         var opciones = new ArrayList<Opcion>();
+        var motivos = new ArrayList<ProgresionSinPaso.Ejercicio>();   // solo diagnostico (V32)
         for (int i = 0; i < actuales.size(); i++) {
             var e = actuales.get(i);
-            if (e.prescriptionType() != PrescriptionType.SETS_REPS || e.plannedReps() == null) continue;
+            if (e.prescriptionType() != PrescriptionType.SETS_REPS || e.plannedReps() == null) {
+                motivos.add(ProgresionSinPaso.Ejercicio.sinPaso(e.exerciseId(),
+                        ProgresionSinPaso.MotivoEjercicio.NO_SETS_REPS, dosis(e)));
+                continue;
+            }
             var c = elegibles.get(e.exerciseId());
             var rango = rango(e, c, context);
-            if (rango == null) continue;
+            if (rango == null) {
+                motivos.add(ProgresionSinPaso.Ejercicio.sinPaso(e.exerciseId(),
+                        ProgresionSinPaso.MotivoEjercicio.SIN_RANGO, dosis(e)));
+                continue;
+            }
             short s0 = e.plannedSets() == null ? 1 : e.plannedSets();
             PlanDraft.DraftExercise n;
             double pctEj;
+            String descripcion;
             if (e.plannedReps() < rango.repsMax()) {
                 n = con(e, s0, (short) (e.plannedReps() + 1), null);
                 pctEj = 100.0 / e.plannedReps();
+                descripcion = "+1 rep";
             } else if (s0 < rango.seriesMax()) {
                 n = con(e, (short) (s0 + 1), e.plannedReps(), null);
                 pctEj = 100.0 / s0;
-            } else continue;
-            if (!rango.admite(n)) continue;
-            opciones.add(new Opcion(i, n, pctEj, v == 0 ? 100 : 100.0 * (n.volume(p.divisor()) - e.volume(p.divisor())) / v));
+                descripcion = "+1 serie";
+            } else {
+                motivos.add(ProgresionSinPaso.Ejercicio.sinPaso(e.exerciseId(),
+                        ProgresionSinPaso.MotivoEjercicio.RANGO_AGOTADO, dosis(e)));
+                continue;
+            }
+            if (!rango.admite(n)) {
+                motivos.add(new ProgresionSinPaso.Ejercicio(e.exerciseId(),
+                        ProgresionSinPaso.MotivoEjercicio.DOSIS_NO_ADMITIDA, dosis(e), descripcion,
+                        n.volume(p.divisor()) - e.volume(p.divisor()), null, null, null));
+                continue;
+            }
+            opciones.add(new Opcion(i, n, pctEj, v == 0 ? 100 : 100.0 * (n.volume(p.divisor()) - e.volume(p.divisor())) / v,
+                    descripcion));
         }
         opciones.sort(Comparator.comparingDouble(Opcion::pctEjercicio).thenComparingDouble(Opcion::pctSesion)
                 .thenComparingInt(Opcion::i));
         var pasos = new ArrayList<PasoProgresion>();
         for (var o : opciones) {
-            if (o.pctSesion() > p.pasoOrdinarioPct()) continue;   // no se fuerza
+            var e = actuales.get(o.i());
+            int delta = o.nuevo().volume(p.divisor()) - e.volume(p.divisor());
+            if (o.pctSesion() > p.pasoOrdinarioPct()) {   // no se fuerza
+                motivos.add(new ProgresionSinPaso.Ejercicio(e.exerciseId(),
+                        ProgresionSinPaso.MotivoEjercicio.PASO_SUPERA_LIMITE, dosis(e), o.paso(), delta,
+                        ProgresionSinPaso.redondeo(o.pctSesion()), null, null));
+                continue;
+            }
             var lista = new ArrayList<>(actuales);
             lista.set(o.i(), o.nuevo());
             int nv = volumen(lista, p.divisor());
-            if (nv > tope) continue;
+            if (nv > tope) {
+                motivos.add(new ProgresionSinPaso.Ejercicio(e.exerciseId(), tope < techo
+                        ? ProgresionSinPaso.MotivoEjercicio.SUPERA_TECHO_CON_RESERVA
+                        : ProgresionSinPaso.MotivoEjercicio.SUPERA_TECHO, dosis(e), o.paso(), delta,
+                        ProgresionSinPaso.redondeo(o.pctSesion()), nv, tope));
+                continue;
+            }
             pasos.add(paso(s, PasoProgresion.Tipo.PROGRESION, o.nuevo().exerciseId(), o.i(), actuales.get(o.i()),
                     o.nuevo(), v, nv, base, techo, estadoReserva, nueva, lista, context));
         }
+        if (diag != null) diag.ejercicios(motivos);
         return pasos;
+    }
+
+    /** "SxR" para el diagnostico; null si no es de series y repeticiones. */
+    private static String dosis(PlanDraft.DraftExercise e) {
+        if (e.plannedReps() == null) return null;
+        return (e.plannedSets() == null ? 1 : e.plannedSets()) + "x" + e.plannedReps();
     }
 
     /** El rango de D-P3 para la dosis actual, o null si no se reconoce su dosis base. */

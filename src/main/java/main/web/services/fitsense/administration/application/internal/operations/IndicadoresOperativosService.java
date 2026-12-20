@@ -3,6 +3,8 @@ package main.web.services.fitsense.administration.application.internal.operation
 import main.web.services.fitsense.planning.application.internal.commandservices.AdaptedWeekCommandService;
 import main.web.services.fitsense.planning.application.internal.commandservices.PlanGenerationPipeline;
 import main.web.services.fitsense.shared.infrastructure.observability.ContadoresOperativos;
+import main.web.services.fitsense.planning.infrastructure.generation.ai.ReplicateProperties;
+import main.web.services.fitsense.planning.infrastructure.generation.ai.SondaDisponibilidadModelo;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -12,6 +14,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 
 /**
  * B5.1 (P1-01): indicadores operativos del backend, para el panel ({@code GET /api/v1/admin/operations}) y las
@@ -34,7 +37,32 @@ public class IndicadoresOperativosService {
                               long operacionesHuerfanas,
                               boolean cortacircuitosGeneracionAbierto,
                               boolean cortacircuitosAdaptacionAbierto,
-                              Map<String, Long> contadores) {}
+                              Map<String, Long> contadores,
+                              OrigenIa ia) {}
+
+    /**
+     * OBSERVABILIDAD (docs/FitSense/observabilidad_origen_planes, §3.1): de donde salen los planes y como responde el
+     * proveedor. Solo recuentos, codigos y nombres de modelo: ni prompts, ni respuestas, ni personas.
+     * <p>
+     * {@code planes*}: filas de {@code weekly_training_plans} CREADAS en la ventana, por {@code generation_source}
+     * ({@code AI}, {@code RULE_ENGINE}, {@code CONSERVED}). CONSERVED (semana copiada o conservada, V32) no es una
+     * generacion y no entra en la proporcion IA/reglas. {@code planesPorModelo7d}: solo origen AI, por
+     * {@code model_name}. {@code envios*}: el libro de predicciones de la generacion (V59); los rechazos definitivos son
+     * {@code ERROR_ENVIO} con http 401/403/404/422. {@code rechazosDefinitivosDesdeArranque} incluye tambien las
+     * correcciones de sesion de la adaptacion (mismo transporte), que no pasan por el libro.
+     *
+     * @param iaUtilizable     {@code fitsense.ai.enabled=true} y token: si es false, el respaldo es lo esperado y no
+     *                         hay alertas de IA
+     * @param modeloConfigurado el modelo efectivo de la configuracion ({@code ReplicateProperties#modeloEfectivo()})
+     * @param modelo           ultima comprobacion de la sonda diaria de disponibilidad
+     */
+    public record OrigenIa(boolean iaUtilizable, String modeloConfigurado,
+                           long planesIa24h, long planesReglas24h, long planesConservados24h,
+                           long planesIa7d, long planesReglas7d, long planesConservados7d,
+                           Map<String, Long> planesPorModelo7d,
+                           long enviosRechazadosDefinitivos24h, Map<String, Long> enviosPorResultado24h,
+                           long rechazosDefinitivosDesdeArranque,
+                           SondaDisponibilidadModelo.Estado modelo) {}
 
     /** Participantes del estudio que deberian tener plan (activos, no retirados, con perfil). */
     static final String PARTICIPANTES = """
@@ -68,6 +96,15 @@ public class IndicadoresOperativosService {
     private final int semanasHaciaAtras;
     private final ObjectProvider<PlanGenerationPipeline> generacion;
     private final ObjectProvider<AdaptedWeekCommandService> adaptacion;
+    private ObjectProvider<ReplicateProperties> proveedorIa;
+    private ObjectProvider<SondaDisponibilidadModelo> sonda;
+
+    /** Opcionales (contextos de prueba sin IA): sin ellos, {@code ia.iaUtilizable=false} y la sonda DESACTIVADA. */
+    @org.springframework.beans.factory.annotation.Autowired
+    void setIa(ObjectProvider<ReplicateProperties> proveedorIa, ObjectProvider<SondaDisponibilidadModelo> sonda) {
+        this.proveedorIa = proveedorIa;
+        this.sonda = sonda;
+    }
 
     public IndicadoresOperativosService(JdbcTemplate jdbc, ContadoresOperativos contadores,
                                         ObjectProvider<PlanGenerationPipeline> generacion,
@@ -122,7 +159,41 @@ public class IndicadoresOperativosService {
         long fueraDeVentana = cierresAtrasados().stream().filter(c -> FUERA_DE_VENTANA.equals(c.status())).count();
         return new Indicadores(Instant.now(), activos, sinPlan, pendientes, fueraDeVentana, generacionesFallidas,
                 adaptacionesFallidas, enCurso, huerfanas, g != null && g.cortacircuitosAbierto(),
-                a != null && a.cortacircuitosAbierto(), contadores.todos());
+                a != null && a.cortacircuitosAbierto(), contadores.todos(), origenIa());
+    }
+
+    /** §3.1: origen de los planes, modelos y respuestas del proveedor. Consultas de solo lectura acotadas por fecha. */
+    OrigenIa origenIa() {
+        var p = proveedorIa == null ? null : proveedorIa.getIfAvailable();
+        var s = sonda == null ? null : sonda.getIfAvailable();
+        var d24 = porOrigen("24 hours");
+        var d7 = porOrigen("7 days");
+        var modelos = new TreeMap<String, Long>();
+        jdbc.query("SELECT coalesce(model_name, '-') AS m, count(*) AS n FROM weekly_training_plans"
+                        + " WHERE generation_source = 'AI' AND created_at > now() - interval '7 days' GROUP BY 1",
+                rs -> { modelos.put(rs.getString("m"), rs.getLong("n")); });
+        var envios = new TreeMap<String, Long>();
+        jdbc.query("SELECT status, count(*) AS n FROM plan_generation_predictions"
+                        + " WHERE requested_at > now() - interval '24 hours' GROUP BY 1",
+                rs -> { envios.put(rs.getString("status"), rs.getLong("n")); });
+        long definitivos = contar("SELECT count(*) FROM plan_generation_predictions WHERE status = 'ERROR_ENVIO'"
+                + " AND requested_at > now() - interval '24 hours' AND error ~ 'http (401|403|404|422)\\)'");
+        var estadoSonda = s != null ? s.estado()
+                : new SondaDisponibilidadModelo.Estado(SondaDisponibilidadModelo.Resultado.DESACTIVADA, null, null,
+                null, false, null);
+        return new OrigenIa(p != null && p.isUsable(), p == null ? null : p.modeloEfectivo(),
+                d24.getOrDefault("AI", 0L), d24.getOrDefault("RULE_ENGINE", 0L), d24.getOrDefault("CONSERVED", 0L),
+                d7.getOrDefault("AI", 0L), d7.getOrDefault("RULE_ENGINE", 0L), d7.getOrDefault("CONSERVED", 0L),
+                modelos, definitivos, envios, contadores.valor(ContadoresOperativos.IA_RECHAZO_DEFINITIVO),
+                estadoSonda);
+    }
+
+    private Map<String, Long> porOrigen(String ventana) {
+        var r = new TreeMap<String, Long>();
+        jdbc.query("SELECT generation_source AS o, count(*) AS n FROM weekly_training_plans"
+                + " WHERE created_at > now() - interval '" + ventana + "' GROUP BY 1",
+                rs -> { r.put(rs.getString("o"), rs.getLong("n")); });
+        return r;
     }
 
     /**

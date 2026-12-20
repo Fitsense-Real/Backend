@@ -3,6 +3,7 @@ package main.web.services.fitsense.planning.domain.services;
 import main.web.services.fitsense.planning.domain.model.valueobjects.CandidateExercise;
 import main.web.services.fitsense.planning.domain.model.valueobjects.PlanDraft;
 import main.web.services.fitsense.planning.domain.model.valueobjects.PlanGenerationContext;
+import main.web.services.fitsense.planning.domain.model.valueobjects.WorkoutFocus;
 
 import java.util.*;
 
@@ -27,6 +28,37 @@ public final class CalidadDosis {
 
     private CalidadDosis() {}
 
+    /**
+     * ¿Cuenta como ejercicio DE TRABAJO de una sesion? CARDIO siempre; ESTRUCTURAL o RESISTIDO si no es un
+     * complemento del objetivo. Movilidad, equilibrio, estiramientos y complementos no cuentan. Es la unica definicion:
+     * la usan {@link #evaluar} y el criterio de aceptacion de la IA ({@link AceptacionCalidadSesionIA}).
+     */
+    public static boolean esTrabajo(CandidateExercise c, Set<Long> complementos) {
+        if (c == null) return false;
+        var clase = CapabilityPrescriptionPolicy.claseDe(c);
+        return clase == CapabilityPrescriptionPolicy.Clase.CARDIO
+                || (!complementos.contains(c.exerciseId()) && (clase == CapabilityPrescriptionPolicy.Clase.ESTRUCTURAL
+                || clase == CapabilityPrescriptionPolicy.Clase.RESISTIDO));
+    }
+
+    /**
+     * Cuantos ejercicios DE TRABAJO distintos ofrece el conjunto elegible a una sesion con ese enfoque (todos, sin
+     * enfoque). El CARDIO cuenta en cualquier enfoque, como en {@link #evaluar}: ningun validador lo ata a la zona.
+     * El conjunto elegible ya excluye lo bloqueado, lo prohibido por seguridad o edad, lo que dolio y lo que el material
+     * no permite: si no llega a {@link #MIN_EJERCICIOS}, ninguna propuesta puede cumplir el minimo.
+     */
+    public static long trabajoElegible(PlanGenerationContext ctx, WorkoutFocus foco) {
+        if (ctx == null || ctx.availableExercises() == null || ctx.profile() == null) return 0;
+        var comp = CatalogEligibilityPolicy.complementos(ctx.availableExercises(), ctx.profile().goalType());
+        return ctx.availableExercises().stream()
+                .filter(c -> esTrabajo(c, comp))
+                .filter(c -> foco == null || foco.accepts(c.bodyPartCode())
+                        || CapabilityPrescriptionPolicy.claseDe(c) == CapabilityPrescriptionPolicy.Clase.CARDIO)
+                .map(CandidateExercise::exerciseId)
+                .distinct()
+                .count();
+    }
+
     public static Map<String, Object> evaluar(PlanGenerationContext ctx, List<PlanDraft.DraftWorkout> sesiones,
                                               SessionDurationEstimator estimador) {
         var porId = new HashMap<Long, CandidateExercise>();
@@ -41,18 +73,13 @@ public final class CalidadDosis {
             for (var e : w.exercises()) {
                 var c = porId.get(e.exerciseId());
                 if (c == null) continue;
-                var clase = CapabilityPrescriptionPolicy.claseDe(c);
+                if (!esTrabajo(c, comp)) continue;
                 int series = e.plannedSets() == null ? 0 : e.plannedSets();
-                if (clase == CapabilityPrescriptionPolicy.Clase.CARDIO) {
-                    trabajo++;
-                    efectivas += series;
+                trabajo++;
+                efectivas += series;
+                if (CapabilityPrescriptionPolicy.claseDe(c) == CapabilityPrescriptionPolicy.Clase.CARDIO) {
                     if (e.plannedDurationSeconds() != null) aerobico += (long) series * e.plannedDurationSeconds();
-                } else if (!comp.contains(c.exerciseId()) && (clase == CapabilityPrescriptionPolicy.Clase.ESTRUCTURAL
-                        || clase == CapabilityPrescriptionPolicy.Clase.RESISTIDO)) {
-                    trabajo++;
-                    efectivas += series;
-                    if (c.bodyPartCode() != null) semana.merge(c.bodyPartCode(), series, Integer::sum);
-                }
+                } else if (c.bodyPartCode() != null) semana.merge(c.bodyPartCode(), series, Integer::sum);
             }
             Long s = ctx.prescription() == null ? null : estimador.estimateSeconds(w, ctx.prescription());
             ClaseSesion clase = trabajo < MIN_EJERCICIOS || efectivas < MIN_SERIES_EFECTIVAS ? ClaseSesion.INSUFICIENTE

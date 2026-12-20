@@ -95,7 +95,24 @@ public record ConservationReport(List<String> problems,
                                   * Avisos que no rechazan nada pero deben constar (P-A1: fatiga persistente). Se
                                   * persisten con el informe; no cambian la clasificacion de ninguna sesion.
                                   */
-                                 List<String> avisos) {
+                                 List<String> avisos,
+                                 /**
+                                  * V32 (oraculo v1.5): las sesiones que cumplian las dos semanas y no
+                                  * tuvieron ningun paso, con el motivo. SOLO REGISTRO: nada lo lee para
+                                  * decidir. Vacio en los informes anteriores a este campo.
+                                  */
+                                 List<ProgresionSinPaso> progresionSinPaso) {
+
+    /** Sin registro de progresion sin paso (el informe anterior a este campo). */
+    public ConservationReport(List<String> problems, List<Long> aplicadas, List<Long> sinEfecto,
+                              List<Long> conservadas, Set<LocalDate> fechasConDuracionReducible,
+                              List<SustitucionSeguridad> sustituciones, List<Long> progresadas,
+                              List<PasoProgresion> pasos, Set<DosisAutorizada> dosisAutorizadas,
+                              List<String> pasosBloqueados, List<String> correccionesDelBackend,
+                              List<String> avisos) {
+        this(problems, aplicadas, sinEfecto, conservadas, fechasConDuracionReducible, sustituciones,
+                progresadas, pasos, dosisAutorizadas, pasosBloqueados, correccionesDelBackend, avisos, List.of());
+    }
 
     public ConservationReport(List<String> problems, List<Long> aplicadas, List<Long> sinEfecto,
                               List<Long> conservadas, Set<LocalDate> fechasConDuracionReducible,
@@ -144,6 +161,7 @@ public record ConservationReport(List<String> problems,
         pasosBloqueados = pasosBloqueados == null ? List.of() : List.copyOf(pasosBloqueados);
         correccionesDelBackend = correccionesDelBackend == null ? List.of() : List.copyOf(correccionesDelBackend);
         avisos = avisos == null ? List.of() : List.copyOf(avisos);
+        progresionSinPaso = progresionSinPaso == null ? List.of() : List.copyOf(progresionSinPaso);
     }
 
     public ConservationReport conAvisos(List<String> nuevos) {
@@ -151,13 +169,15 @@ public record ConservationReport(List<String> problems,
         var todos = new java.util.ArrayList<>(avisos);
         todos.addAll(nuevos);
         return new ConservationReport(problems, aplicadas, sinEfecto, conservadas, fechasConDuracionReducible,
-                sustituciones, progresadas, pasos, dosisAutorizadas, pasosBloqueados, correccionesDelBackend, todos);
+                sustituciones, progresadas, pasos, dosisAutorizadas, pasosBloqueados, correccionesDelBackend, todos,
+                progresionSinPaso);
     }
 
     /** El mismo informe, con lo que corrigio el backend (no la IA). */
     public ConservationReport conCorreccionesDelBackend(List<String> correcciones) {
         return new ConservationReport(problems, aplicadas, sinEfecto, conservadas, fechasConDuracionReducible,
-                sustituciones, progresadas, pasos, dosisAutorizadas, pasosBloqueados, correcciones, avisos);
+                sustituciones, progresadas, pasos, dosisAutorizadas, pasosBloqueados, correcciones, avisos,
+                progresionSinPaso);
     }
 
     /** El mismo informe, con el motivo de un paso que no se pudo dar. */
@@ -166,7 +186,17 @@ public record ConservationReport(List<String> problems,
         motivos.add(motivo);
         return new ConservationReport(problems, aplicadas, sinEfecto, conservadas,
                 fechasConDuracionReducible, sustituciones, progresadas, pasos, dosisAutorizadas, motivos,
-                correccionesDelBackend, avisos);
+                correccionesDelBackend, avisos, progresionSinPaso);
+    }
+
+    /** El mismo informe, con el registro de las sesiones sin paso de progresion (solo registro). */
+    public ConservationReport conProgresionSinPaso(List<ProgresionSinPaso> registros) {
+        if (registros == null || registros.isEmpty()) return this;
+        var todos = new java.util.ArrayList<>(progresionSinPaso);
+        todos.addAll(registros);
+        return new ConservationReport(problems, aplicadas, sinEfecto, conservadas, fechasConDuracionReducible,
+                sustituciones, progresadas, pasos, dosisAutorizadas, pasosBloqueados, correccionesDelBackend, avisos,
+                todos);
     }
 
     /** Si V24 puede aceptar esa dosis en esa colocacion, y de que origen viene. */
