@@ -30,13 +30,21 @@ public class LegalDocumentsController {
     public record DocumentoResource(String type, String version, String title, String url, String status,
                                     String effectiveFrom, boolean requiredForSignup) {}
 
+    /**
+     * {@code registrationOpen} (al final, compatible): si el backend acepta cuentas nuevas ahora mismo
+     * ({@code fitsense.registration.enabled} y, en STAGING/PRODUCTION, documentos vigentes). Con false el registro
+     * responde 422 {@code REGISTRO_NO_DISPONIBLE}; el inicio de sesion no cambia.
+     */
     public record DocumentosResource(boolean enforcedOnSignup, String privacyRecord,
-                                     List<DocumentoResource> documents) {}
+                                     List<DocumentoResource> documents, boolean registrationOpen) {}
 
     private final ConsentimientoService servicio;
+    private final main.web.services.fitsense.iam.application.internal.registration.ControlDeRegistro control;
 
-    public LegalDocumentsController(ConsentimientoService servicio) {
+    public LegalDocumentsController(ConsentimientoService servicio,
+                                    main.web.services.fitsense.iam.application.internal.registration.ControlDeRegistro control) {
         this.servicio = servicio;
+        this.control = control;
     }
 
     @GetMapping
@@ -50,6 +58,7 @@ public class LegalDocumentsController {
                 d.getVersion().trim(), d.getTitle(), d.getUrl().trim(), d.getStatus().name(),
                 d.getEffectiveFrom().toString(), servicio.exigidoEnRegistro(d.getType()))).toList();
         return ResponseEntity.ok().cacheControl(CacheControl.noCache())
-                .body(new DocumentosResource(servicio.exigirEnRegistro(), servicio.registroPrivacidad().name(), docs));
+                .body(new DocumentosResource(servicio.exigirEnRegistro(), servicio.registroPrivacidad().name(), docs,
+                        control.abierto()));
     }
 }

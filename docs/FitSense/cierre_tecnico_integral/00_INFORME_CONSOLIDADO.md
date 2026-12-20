@@ -1,5 +1,7 @@
 # 00 — Informe consolidado del cierre técnico integral del Backend de Kora (19/12/2026)
 
+> **Continuación (20/12/2026):** versiones de prueba de staging, registro controlado, cuentas sintéticas y cierre en [09](09_REGISTRO_CONTROLADO_Y_CIERRE.md).
+>
 > **Continuación (19/12/2026):** integración en `develop`, Render y protección de documentos legales en [08](08_INFORME_CONSOLIDADO_STAGING_Y_LEGALES.md). El procedimiento de Render de [07](07_RENDER_BLUEPRINT_Y_DESPLIEGUE_CONTROLADO.md) sustituye a los §4 y §5 de [02](02_STAGING_RENDER_Y_PR118.md).
 
 **Alcance:** cierre de la evaluación de la IA, integración de las PR pendientes, observabilidad, registro de la progresión bloqueada, preparación del reconsentimiento D6 y preparación de staging.
