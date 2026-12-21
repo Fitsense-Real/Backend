@@ -21,8 +21,9 @@ import java.util.*;
  * <p>
  * Semanas: solo las de investigacion respecto a la retirada ({@link SemanasDeInvestigacion}).
  * Poblacion de la analitica: cuentas USER con {@code is_study_participant}, como
- * exige el comentario de la columna (V1). Las cuentas ADMIN y las de prueba del
- * equipo no entran. Los retirados si: sus semanas anteriores al retiro son datos
+ * exige el comentario de la columna (V1). Las cuentas ADMIN y las SINTETICAS de prueba del
+ * equipo ({@code CuentasSinteticas}: correo {@code @*.invalid}) no entran en los agregados (resumen, distribucion,
+ * tendencias, segmentos). Las vistas de UNA cuenta (listado, detalle) son de soporte y si las muestran. Los retirados si: sus semanas anteriores al retiro son datos
  * del estudio que se conservan.
  */
 @Service
@@ -63,9 +64,14 @@ public class AdminAnalyticsQueryService {
     /** Que semanas son de investigacion respecto a la retirada (misma regla que la exportacion). */
     private final SemanasDeInvestigacion investigacion;
 
-    public AdminAnalyticsQueryService(NamedParameterJdbcTemplate jdbc, SemanasDeInvestigacion investigacion) {
+    /** Las cuentas sinteticas (pruebas del equipo) no entran en las metricas agregadas. */
+    private final main.web.services.fitsense.iam.application.internal.registration.CuentasSinteticas sinteticas;
+
+    public AdminAnalyticsQueryService(NamedParameterJdbcTemplate jdbc, SemanasDeInvestigacion investigacion,
+                                      main.web.services.fitsense.iam.application.internal.registration.CuentasSinteticas sinteticas) {
         this.jdbc = jdbc;
         this.investigacion = investigacion;
+        this.sinteticas = sinteticas;
     }
 
     // ---------------------------------------------------------------- analitica
@@ -76,8 +82,8 @@ public class AdminAnalyticsQueryService {
                 SELECT count(*) AS inscritos,
                        count(*) FILTER (WHERE status = 'ACTIVE' AND withdrawn_at IS NULL) AS activos,
                        count(*) FILTER (WHERE withdrawn_at IS NOT NULL) AS retirados
-                  FROM users WHERE is_study_participant AND role = 'USER'
-                """, Map.of(), (rs, i) -> new AnalyticsOverviewResource.Enrollment(
+                  FROM users u WHERE u.is_study_participant AND u.role = 'USER'
+                """ + sinteticas.excluir("u"), Map.of(), (rs, i) -> new AnalyticsOverviewResource.Enrollment(
                 rs.getLong("inscritos"), rs.getLong("activos"), rs.getLong("retirados")));
 
         var p = new MapSqlParameterSource();
@@ -283,7 +289,7 @@ public class AdminAnalyticsQueryService {
                   FROM weekly_user_metrics m
                   JOIN users u ON u.user_id = m.user_id
                 """.formatted(SemanasDeInvestigacion.ES_SEMANA_DE_RETIRADA,
-                SemanasDeInvestigacion.SESIONES_TRAS_RETIRADA, SemanasDeInvestigacion.ELEGIBLE) + where + " ORDER BY m.week_start_date", p,
+                SemanasDeInvestigacion.SESIONES_TRAS_RETIRADA, investigacion.elegible()) + where + " ORDER BY m.week_start_date", p,
                 (rs, i) -> new ParticipantAdherenceResource.Week(
                         rs.getObject("week_start_date", LocalDate.class), rs.getInt("week_number"),
                         rs.getBoolean("has_active_plan"), rs.getInt("scheduled_workouts"),
@@ -302,6 +308,7 @@ public class AdminAnalyticsQueryService {
 
     private String where(AnalyticsFilters f, MapSqlParameterSource p) {
         var w = new StringBuilder(" WHERE u.is_study_participant AND u.role = 'USER'")
+                .append(sinteticas.excluir("u"))
                 .append(investigacion.condicionAgregados());
         if (f.from() != null) {
             w.append(" AND m.week_start_date >= :from");

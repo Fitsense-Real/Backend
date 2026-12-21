@@ -1,9 +1,14 @@
 package main.web.services.fitsense.administration.application.internal.queryservices;
 
+import main.web.services.fitsense.iam.application.internal.consent.ConsentimientoService;
+import main.web.services.fitsense.iam.application.internal.consent.DocumentosLegales;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Locale;
+import java.util.stream.Collectors;
 
 /**
  * Que semanas medidas ({@code weekly_user_metrics}) son OBSERVACIONES DEL ESTUDIO respecto a la retirada. Una sola regla,
@@ -43,11 +48,28 @@ import java.util.Locale;
  * {@code ExecutionContextFacade.fetchCountedSessionsOf}) cuyo {@code started_at} es igual o posterior a
  * {@code withdrawn_at}. Se comparan instantes, asi que la zona horaria no altera el orden. No se cuentan sesiones de
  * otra semana, intentos desplazados ni entrenamientos reemplazados.
+ * <p>
+ * <b>D6 · reconsentimiento</b> (B13). Cada semana lleva la version del consentimiento informado que la persona tenia
+ * aceptada al final de esa semana ({@link #versionEnSemana()}) y si tenia un reconsentimiento PENDIENTE al empezarla
+ * ({@link #reconsentimientoPendiente()}): una version marcada con {@code reconsent-required} ya vigente ese dia y sin
+ * aceptar antes de ese dia (la semana en que se acepta cuenta como pendiente, igual que la de la retirada). Solo las
+ * versiones marcadas cuentan: un cambio editorial no marca nada. Que se haga con esas semanas es la decision
+ * academica D6 (datos entre la version nueva y la aceptacion) y se elige con {@code fitsense.research.reconsent-pending-week}
+ * ({@code FITSENSE_RESEARCH_RECONSENT_PENDING_WEEK}):
+ * <ul>
+ *   <li>{@code IGNORE} (por omision): solo se informa ({@code reconsent_pending}); la elegibilidad no cambia;</li>
+ *   <li>{@code FLAG}: las semanas pendientes no son elegibles (aparecen marcadas en los registros);</li>
+ *   <li>{@code EXCLUDE}: tampoco aparecen en los registros.</li>
+ * </ul>
+ * La linea temporal de versiones sale de {@code fitsense.legal-documents}: no hace falta una migracion.
  */
 @Component
 public class SemanasDeInvestigacion {
 
     public enum SemanaDeRetirada { FLAG, EXCLUDE }
+
+    /** D6: que se hace con una semana con el reconsentimiento pendiente (decision academica pendiente). */
+    public enum SemanaConReconsentimiento { IGNORE, FLAG, EXCLUDE }
 
     /** Fecha local de la retirada; requiere el alias {@code u} (users). */
     public static final String FECHA_RETIRADA = "(u.withdrawn_at AT TIME ZONE u.timezone)::date";
@@ -76,14 +98,89 @@ public class SemanasDeInvestigacion {
             + " AND " + SESIONES_TRAS_RETIRADA + " = 0))";
 
     private final SemanaDeRetirada semanaDeRetirada;
+    private final SemanaConReconsentimiento semanaConReconsentimiento;
+    /** Condicion SQL del reconsentimiento pendiente, fijada al arrancar con la linea temporal de versiones. */
+    private final String pendiente;
 
-    public SemanasDeInvestigacion(@Value("${fitsense.research.withdrawal-week:FLAG}") String semanaDeRetirada) {
+    /** Sin documentos ni politica de reconsentimiento (pruebas unitarias). */
+    public SemanasDeInvestigacion(String semanaDeRetirada) {
+        this(semanaDeRetirada, "IGNORE", null);
+    }
+
+    @Autowired
+    public SemanasDeInvestigacion(@Value("${fitsense.research.withdrawal-week:FLAG}") String semanaDeRetirada,
+                                  @Value("${fitsense.research.reconsent-pending-week:IGNORE}") String reconsentimiento,
+                                  DocumentosLegales documentos) {
         try {
             this.semanaDeRetirada = SemanaDeRetirada.valueOf(semanaDeRetirada.trim().toUpperCase(Locale.ROOT));
         } catch (IllegalArgumentException e) {
             throw new IllegalStateException("fitsense.research.withdrawal-week debe ser FLAG o EXCLUDE (era "
                     + semanaDeRetirada + ")");
         }
+        try {
+            this.semanaConReconsentimiento = SemanaConReconsentimiento.valueOf(
+                    reconsentimiento.trim().toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            throw new IllegalStateException("fitsense.research.reconsent-pending-week debe ser IGNORE, FLAG o EXCLUDE"
+                    + " (era " + reconsentimiento + ")");
+        }
+        this.pendiente = condicionPendiente(documentos == null ? List.of()
+                : documentos.publicados(ConsentimientoService.Tipo.STUDY_PARTICIPATION));
+    }
+
+    /**
+     * La condicion SQL "reconsentimiento pendiente al empezar la semana {@code m}" para esta linea temporal. Las
+     * versiones y fechas vienen de la configuracion validada (no de una peticion); aun asi se escapan como literales.
+     * Requiere los alias {@code m} y {@code u}.
+     */
+    static String condicionPendiente(List<DocumentosLegales.Documento> publicados) {
+        var marcadas = publicados.stream().filter(DocumentosLegales.Documento::isReconsentRequired).toList();
+        if (marcadas.isEmpty()) return "FALSE";
+        String validas = ConsentimientoService.EVIDENCIAS_VALIDAS.stream().sorted().map(SemanasDeInvestigacion::texto)
+                .collect(Collectors.joining(", "));
+        String linea = publicados.stream().map(d -> "(" + texto(d.getVersion().trim()) + ", DATE "
+                + texto(d.getEffectiveFrom().toString()) + ")").collect(Collectors.joining(", "));
+        String desdes = marcadas.stream().map(d -> "(DATE " + texto(d.getEffectiveFrom().toString()) + ")")
+                .collect(Collectors.joining(", "));
+        String antesDeLaSemana = "(%s.granted_at AT TIME ZONE u.timezone)::date < m.week_start_date";
+        return "(EXISTS (SELECT 1 FROM user_consents c0 WHERE c0.user_id = m.user_id"
+                + " AND c0.consent_type = 'STUDY_PARTICIPATION' AND c0.affirmative_action IN (" + validas + ")"
+                + " AND " + antesDeLaSemana.formatted("c0") + ")"
+                + " AND EXISTS (SELECT 1 FROM (VALUES " + desdes + ") AS r(desde) WHERE r.desde <= m.week_start_date"
+                + " AND NOT EXISTS (SELECT 1 FROM user_consents c JOIN (VALUES " + linea + ") AS t(version, desde)"
+                + " ON t.version = c.document_version WHERE c.user_id = m.user_id"
+                + " AND c.consent_type = 'STUDY_PARTICIPATION' AND c.affirmative_action IN (" + validas + ")"
+                + " AND t.desde >= r.desde AND " + antesDeLaSemana.formatted("c") + ")))";
+    }
+
+    private static String texto(String s) {
+        return "'" + s.replace("'", "''") + "'";
+    }
+
+    public SemanaConReconsentimiento semanaConReconsentimiento() {
+        return semanaConReconsentimiento;
+    }
+
+    /** D6: la version del consentimiento informado aceptada al final de la semana {@code m} (alias {@code m}, {@code u}). */
+    public String versionEnSemana() {
+        return "(SELECT c.document_version FROM user_consents c WHERE c.user_id = m.user_id"
+                + " AND c.consent_type = 'STUDY_PARTICIPATION'"
+                + " AND (c.granted_at AT TIME ZONE u.timezone)::date <= m.week_end_date"
+                + " ORDER BY c.granted_at DESC, c.consent_id DESC LIMIT 1)";
+    }
+
+    /** D6: verdadero si la semana {@code m} empezo con un reconsentimiento pendiente (alias {@code m}, {@code u}). */
+    public String reconsentimientoPendiente() {
+        return pendiente;
+    }
+
+    /**
+     * Elegible para el analisis principal: la regla de la retirada ({@link #ELEGIBLE}) y, con la politica de
+     * reconsentimiento FLAG o EXCLUDE, sin reconsentimiento pendiente. Con IGNORE (por omision) es {@link #ELEGIBLE}.
+     */
+    public String elegible() {
+        return semanaConReconsentimiento == SemanaConReconsentimiento.IGNORE || "FALSE".equals(pendiente) ? ELEGIBLE
+                : "(" + ELEGIBLE + " AND NOT " + pendiente + ")";
     }
 
     public SemanaDeRetirada semanaDeRetirada() {
@@ -95,7 +192,7 @@ public class SemanasDeInvestigacion {
      * politica. Requiere los alias {@code m} (weekly_user_metrics) y {@code u} (users).
      */
     public String condicionAgregados() {
-        return " AND " + ELEGIBLE;
+        return " AND " + elegible();
     }
 
     /**
@@ -103,6 +200,9 @@ public class SemanasDeInvestigacion {
      * posteriores; con {@code EXCLUDE}, solo las elegibles. Requiere los alias {@code m} y {@code u}.
      */
     public String condicionRegistros() {
-        return semanaDeRetirada == SemanaDeRetirada.EXCLUDE ? condicionAgregados() : " AND NOT " + ES_SEMANA_POSTERIOR;
+        String retirada = semanaDeRetirada == SemanaDeRetirada.EXCLUDE ? " AND " + ELEGIBLE
+                : " AND NOT " + ES_SEMANA_POSTERIOR;
+        return semanaConReconsentimiento == SemanaConReconsentimiento.EXCLUDE && !"FALSE".equals(pendiente)
+                ? retirada + " AND NOT " + pendiente : retirada;
     }
 }

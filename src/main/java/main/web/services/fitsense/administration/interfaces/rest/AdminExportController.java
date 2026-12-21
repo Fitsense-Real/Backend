@@ -37,7 +37,8 @@ import java.time.ZoneOffset;
  *       {@code calculation_version} y {@code calculated_at} (fecha del PRIMER calculo, ADHERENCIA.md);</li>
  *   <li>el plan medido: su origen ({@code AI}, {@code RULE_ENGINE}, {@code CONSERVED}) y su version.</li>
  * </ul>
- * Solo participantes ({@code is_study_participant}); los retirados se incluyen con {@code study_status=WITHDRAWN}
+ * Solo participantes ({@code is_study_participant}) que no sean cuentas SINTETICAS ({@code CuentasSinteticas}, correo
+ * {@code @*.invalid} por omision: pruebas del equipo); los retirados se incluyen con {@code study_status=WITHDRAWN}
  * porque que hacer con sus datos previos es una decision pendiente (P-2 / D-B3).
  * <p>
  * <b>Retirada</b> ({@link SemanasDeInvestigacion}): las semanas posteriores a la retirada NUNCA se exportan. Cada fila
@@ -46,6 +47,10 @@ import java.time.ZoneOffset;
  * ({@code primary_analysis_eligible}). Con {@code FLAG} las filas no elegibles aparecen marcadas (auditoria y
  * sensibilidad: el analisis principal debe filtrar {@code primary_analysis_eligible=true}); con {@code EXCLUDE} no
  * aparecen. Las columnas nuevas van al final: los lectores anteriores no cambian.
+ * <p>
+ * <b>D6</b>: {@code consent_version_at_week} (la version del consentimiento informado aceptada al final de la semana)
+ * y {@code reconsent_pending} (la semana empezo con un reconsentimiento pendiente), tambien al final. Si eso cambia la
+ * elegibilidad lo decide {@code fitsense.research.reconsent-pending-week} (por omision, no la cambia).
  * <p>
  * <b>Clasificacion:</b> registros INDIVIDUALES SEUDONIMIZADOS ({@code X-Kora-Data-Classification}). {@code P-xxx} no
  * anonimiza: la serie semanal permite reidentificar en una cohorte pequena. No es un dato anonimo ni un agregado.
@@ -66,17 +71,21 @@ public class AdminExportController {
             + "skipped_workouts,weighted_adherence_pct,frequency_adherence_pct,workout_adherence_pct,"
             + "exercise_adherence_pct,total_training_minutes,average_session_rpe,consecutive_skips,"
             + "dominant_skip_reason,risk_level,is_dropout,calculation_version,calculated_at,"
-            + "withdrawal_date,withdrawal_week,post_withdrawal_sessions,primary_analysis_eligible";
+            + "withdrawal_date,withdrawal_week,post_withdrawal_sessions,primary_analysis_eligible,"
+            + "consent_version_at_week,reconsent_pending";
 
     /** Que contiene el archivo: registros individuales seudonimizados (no anonimos, no agregados). */
     static final String CLASIFICACION = "PSEUDONYMIZED_INDIVIDUAL_RECORDS";
 
     private final NamedParameterJdbcTemplate jdbc;
     private final SemanasDeInvestigacion investigacion;
+    private final main.web.services.fitsense.iam.application.internal.registration.CuentasSinteticas sinteticas;
 
-    public AdminExportController(NamedParameterJdbcTemplate jdbc, SemanasDeInvestigacion investigacion) {
+    public AdminExportController(NamedParameterJdbcTemplate jdbc, SemanasDeInvestigacion investigacion,
+                                 main.web.services.fitsense.iam.application.internal.registration.CuentasSinteticas sinteticas) {
         this.jdbc = jdbc;
         this.investigacion = investigacion;
+        this.sinteticas = sinteticas;
     }
 
     @GetMapping(value = "/weekly-metrics", produces = "text/csv")
@@ -101,17 +110,19 @@ public class AdminExportController {
                        m.consecutive_skips, m.dominant_skip_reason, m.risk_level, m.is_dropout,
                        m.calculation_version, m.calculated_at,
                        %s AS withdrawal_date, %s AS withdrawal_week, %s AS post_withdrawal_sessions,
-                       %s AS primary_analysis_eligible
+                       %s AS primary_analysis_eligible,
+                       %s AS consent_version_at_week, %s AS reconsent_pending
                   FROM weekly_user_metrics m
                   JOIN users u ON u.user_id = m.user_id
                   LEFT JOIN weekly_training_plans w ON w.plan_id = m.plan_id
                  WHERE u.is_study_participant AND u.role = 'USER'
                    AND m.week_start_date BETWEEN :desde AND :hasta
-                   %s
+                   %s %s
                  ORDER BY u.participant_code, m.week_start_date
                 """.formatted(SemanasDeInvestigacion.FECHA_RETIRADA, SemanasDeInvestigacion.ES_SEMANA_DE_RETIRADA,
-                SemanasDeInvestigacion.SESIONES_TRAS_RETIRADA, SemanasDeInvestigacion.ELEGIBLE,
-                investigacion.condicionRegistros()), p, rs -> {
+                SemanasDeInvestigacion.SESIONES_TRAS_RETIRADA, investigacion.elegible(),
+                investigacion.versionEnSemana(), investigacion.reconsentimientoPendiente(),
+                investigacion.condicionRegistros(), sinteticas.excluir("u")), p, rs -> {
             filas[0]++;
             int n = rs.getMetaData().getColumnCount();
             for (int c = 1; c <= n; c++) {
@@ -126,13 +137,15 @@ public class AdminExportController {
         var exportId = UUID.randomUUID();
         AdminAudit.exported(admin.getUserId(), "weekly-metrics", filas[0], exportId, CLASIFICACION,
                 "desde=" + p.getValue("desde") + " hasta=" + p.getValue("hasta") + " semanaDeRetirada="
-                        + investigacion.semanaDeRetirada());
+                        + investigacion.semanaDeRetirada() + " semanaConReconsentimiento="
+                        + investigacion.semanaConReconsentimiento());
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"weekly_metrics.csv\"")
                 .header(HttpHeaders.CACHE_CONTROL, "no-store")
                 .header("X-Kora-Data-Classification", CLASIFICACION)
                 .header("X-Kora-Export-Id", exportId.toString())
                 .header("X-Kora-Withdrawal-Week", investigacion.semanaDeRetirada().name())
+                .header("X-Kora-Reconsent-Pending-Week", investigacion.semanaConReconsentimiento().name())
                 .contentType(new MediaType("text", "csv", java.nio.charset.StandardCharsets.UTF_8))
                 .body(csv.toString());
     }
@@ -153,8 +166,8 @@ public class AdminExportController {
         var p = new MapSqlParameterSource("t", exportedAt);
         long eliminaciones = jdbc.queryForObject("SELECT count(*) FROM account_deletions WHERE status = 'COMPLETADA'"
                 + " AND completed_at > :t", p, Long.class);
-        long retiradas = jdbc.queryForObject("SELECT count(*) FROM users WHERE is_study_participant AND role = 'USER'"
-                + " AND withdrawn_at > :t", p, Long.class);
+        long retiradas = jdbc.queryForObject("SELECT count(*) FROM users u WHERE u.is_study_participant"
+                + " AND u.role = 'USER' AND u.withdrawn_at > :t" + sinteticas.excluir("u"), p, Long.class);
         AdminAudit.exportStalenessChecked(admin.getUserId(), exportedAt.toString());
         var r = new LinkedHashMap<String, Object>();
         r.put("exportedAt", exportedAt.withOffsetSameInstant(ZoneOffset.UTC).toInstant());

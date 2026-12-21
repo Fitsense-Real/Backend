@@ -1,0 +1,8 @@
+# Exclusiones del contexto de la imagen de Render (deploy/render/Dockerfile). Las rutas son relativas a la raiz
+# del repositorio (dockerContext: .). Va junto al Dockerfile y no en la raiz para no alterar el build de Railway.
+.git
+.github
+target
+*.md
+deploy
+render.yaml

@@ -125,8 +125,13 @@ public record PlanGenerationContext(
      * <p>
      * GEN-IN-1.13 (26/10/2026): {@code slot} viaja tambien en los objetivos por
      * capacidades que exigen los slots de 4C (INCREASE_STRENGTH, GENERAL_FITNESS).
+     * <p>
+     * GEN-IN-1.14 (16/12/2026): minimizacion M1. {@code user.goal_text} y
+     * {@code user.health_notes} (texto libre del participante) dejan de viajar.
+     * El objetivo llega solo como {@code user.goal_type}. Ningun otro campo
+     * cambia; la lista cerrada de claves esta en {@code AiInputAllowlist}.
      */
-    public static final String SCHEMA_VERSION = "GEN-IN-1.13";
+    public static final String SCHEMA_VERSION = "GEN-IN-1.14";
 
     /**
      * Dificultad maxima efectiva: la del perfil, salvo que el ajuste ordene
