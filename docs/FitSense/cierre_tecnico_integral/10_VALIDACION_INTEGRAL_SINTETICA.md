@@ -25,7 +25,7 @@ Lo que no se hizo, por orden expresa:
 | Producción (Railway) | Sin cambios: UP, registro cerrado, sin documentos | `api.koralabs.fit` |
 | Gasto de Luna | **6 predicciones**, con cota ≤ USD 1,1 (real estimado USD 0,2–0,4) | Panel de Replicate |
 
-No se encontró ningún error de código. Hay dos hallazgos para decidir (§5) y dos comprobaciones que no se pudieron hacer porque faltan credenciales (§6).
+No se encontró ningún error en el código de la aplicación. Se encontró **un error real en una prueba**: una prueba de integración depende de la semana del calendario y hace fallar la CI durante esta semana (§5.0). Además hay dos hallazgos para decidir (§5) y dos comprobaciones que no se pudieron hacer porque faltan credenciales (§6).
 
 ## 1. Código validado
 
@@ -152,7 +152,36 @@ La cota máxima es de USD 0,18 por predicción, así que el gasto queda **por de
   - Pruebas: versiones 33/33, rutas 25/25, traslado 9/9, eliminación 31/31 y API de producción 24/24, no destructiva.
   - koralabs.fit no ha cambiado: las copias fijas y `/eliminar-cuenta.html` dan 404.
 
-## 5. Hallazgos para decidir (no son errores de código; no se cambió nada)
+## 5. Error real en las pruebas y hallazgos para decidir (no se cambió nada)
+
+### 5.0 Error real: `PendientesProgresionIT.serieNoRecuperableYProgresionDeOtros` depende del calendario
+
+**Qué pasa:** la CI de esta PR de documentación (`a27f9c71`) falló con 1050 pruebas y **1 fallo**, en la línea 149: «devolver la serie supera el 10 %: no hay recuperacion».
+
+**Causa:**
+- La prueba fija `S1 = TrainingWeek.containing(LocalDate.now()).startDate().plusWeeks(1)`.
+- El motor de reglas toma como semilla `userId * 1_000_003 + weekStartDate.toEpochDay()`, así que **el plan cambia según la semana real** en que corre la prueba.
+- Con S1 = 28/12/2026, la IA simulada quita una serie de un ejercicio 3×6. Devolverla supone el 4,3 % de la sesión (6/140), que **cabe** en el 10 %, y el motor la recupera **correctamente**.
+- La premisa aritmética que la prueba da por cumplida (que el ejercicio sea 3×18, un 16,8 %) no se cumple en esa semana.
+
+El producto se comporta bien. Lo que falla es que la prueba no fija su propia premisa.
+
+**Reproducción** en local, con la misma prueba (Testcontainers y PostgreSQL 16), cambiando solo el reloj de la JVM:
+
+| Reloj | S1 | Resultado |
+|---|---|---|
+| Real (22/12) | 28/12 | **FALLA** (mismo mensaje que en la CI) |
+| −7 días | 21/12 | Pasa (la CI del 20/12 en `generation` pasó) |
+| +7 días | 04/01 | Pasa |
+| +14 días | 11/01 | Pasa |
+
+**Efecto:** **cualquier** PR o push que ejecute `verify -Pintegration` hasta el domingo 27/12 (UTC) saldrá en rojo por esta prueba. Desde el lunes 28/12 vuelve a pasar sola.
+
+**No afecta** a producción, a `main` ya desplegado ni a la validación de este informe.
+
+**Corrección propuesta** (solo de prueba, sin aplicar): fijar S1 en una semana constante que cumpla la premisa (por ejemplo, la del 21/12/2026) o elegir el participante o la semana comprobando primero la premisa. No se aplicó por la orden de no hacer cambios de código innecesarios. Requiere autorización.
+
+### 5.1 Hallazgos de producto
 
 1. **El código de recuperación es largo.** Son 43 caracteres en base64url (32 bytes aleatorios) y la app pide escribirlo («Introduce el siguiente código en la aplicación»). En un móvil solo es práctico copiarlo y pegarlo desde el correo.
    - La seguridad es correcta: un solo uso, 30 min, solo vale el último y la respuesta es la misma exista o no la cuenta.
