@@ -142,9 +142,19 @@ La cota máxima es de USD 0,18 por predicción, así que el gasto queda **por de
 - **Producción:** `api.koralabs.fit` sigue con `main` `a6422505`. Health UP; `documents: []`; `registrationOpen: false`; `enforcedOnSignup: true`. Sin ningún cambio en esta validación.
 - **Mobile**, según su informe, que es información de esa sesión:
   - Kora 19 está compilada desde `main` `c93ac15` y cubre sin cambios el push por FID, la recuperación con código, la eliminación y el registro.
-  - Prepara la compilación interna «Kora Staging» (`pe.fit.kora.staging`) contra Render, sin Firebase App Distribution.
+  - **Compilación interna «Kora Staging»**, sin distribuir:
+    - `pe.fit.kora.staging`, versionCode 4, de MobileApp `develop` `ec885ff` (PR #59), compilada desde `88cb166`.
+    - Artefacto `kora-staging-1.0.0-4.apk`, SHA-256 `dbdb3571…690ff`, con firma de depuración.
+    - API solo de Render, sin Firebase, D6 apagado y recuperación activada.
+    - `flutter test`: 721 pasan; parámetros de staging: 26 pasan.
+  - **Pruebas en vivo contra Render**, con 0 USD:
+    - Consentimientos 11/11: `VERSION_NO_VIGENTE`, `CONSENTIMIENTO_REQUERIDO`, `PARTICIPACION_REQUERIDA`, 201 y generación tras la retirada → `PARTICIPACION_NO_VIGENTE`.
+    - Login con claves erróneas repetidas → 429.
+    - Privacidad 1/1: retirada idempotente; eliminación con 403 y luego 200.
+    - Contrato de push 1/1 y recuperación con 202 neutro y 400.
+  - **Errores reales en la app: ninguno.** Corrigió en #59 un detalle del script de staging: la recuperación ahora solo se activa con «true».
   - En staging no se puede validar FCM: `pe.fit.kora.staging` no está registrado en Firebase.
-  - Su resultado en el dispositivo está pendiente de que lo envíe.
+  - Quedan en Render algunas cuentas sintéticas `@pruebas.invalid` de Mobile (I-04, I-11 a I-13 y «otra-cuenta»).
 - **Landing**, según su informe, que es información de esa sesión:
   - T-1, P-1 y C-1 siguen en BORRADOR y son coherentes, en la rama `eliminar-cuenta` `fb63788` (PR #1 sin fusionar).
   - Faltan: en T-1 y C-1, la revisión legal (el acta); en P-1, D4-IDENTIFICACION, D4-ANPD, D7-GARANTIAS, D7-MODELO y la revisión legal. La inscripción en el RNPD está pendiente porque la plataforma de la ANPD no funciona.
