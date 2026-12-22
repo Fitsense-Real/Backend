@@ -1,0 +1,49 @@
+ok    health -> 200 {"groups":["liveness","readiness"],"status":"UP"}
+info  http:// -> 301 (Render redirige o HTTPS obligatorio)
+ok    GET /legal-documents -> 200
+ok    nuevo commit: aceptacion obligatoria en STAGING (enforcedOnSignup=true)
+ok    nuevo commit: registro abierto en STAGING (registrationOpen=true)
+ok    documentos del panel sin cambios (T-STG, P-STG, CI-STG)
+ok    POST /auth/register -> 422
+ok    sin aceptar los documentos: CONSENTIMIENTO_REQUERIDO
+ok    POST /auth/register -> 201
+ok    POST /auth/register -> 422
+ok    POST /auth/login -> 401
+ok    POST /auth/login -> 200
+ok    GET /users/me/plan/current -> 401
+ok    GET /users/me/plan/current -> 401
+ok    GET /users/me/consents -> 200
+ok    D6 inactivo: sin reconsentimiento pendiente (NOT_REQUIRED con consentimiento valido)
+ok    consentimiento informado aceptado con CASILLA_REGISTRO y la version CI-STG
+ok    POST /users/me/profile -> 201
+ok    POST /users/me/plan/generate -> 201
+ok    GET /users/me/plan/current -> 200
+ok    plan del motor de reglas, sin modelo de IA
+ok    plan con 3 entrenamientos y ejercicios
+ok    POST /workouts/16/start -> 201
+ok    PUT /sessions/5/exercises/103 -> 200
+ok    POST /sessions/5/finish -> 200
+ok    POST /workouts/17/skip -> 204
+ok    POST /workouts/18/skip -> 204
+ok    GET /users/me/pain-exclusions -> 200
+ok    GET /users/me/pain-exclusions/effective -> 200
+ok    GET /users/me/plan/adaptations -> 200
+ok    POST /auth/login -> 200
+ok    GET /users/me/plan/current -> 200
+ok    persistencia: mismo plan tras un nuevo login
+ok    GET /admin/operations -> 403
+ok    PUT /users/me/push-devices -> 201
+ok    PUT /users/me/push-devices -> 200
+ok    GET /users/me/push-devices -> 200
+ok    GET /users/me/notification-preferences -> 200
+ok    POST /auth/password-reset/request -> 202
+ok    POST /auth/password-reset/request -> 202
+ok    recuperacion: misma respuesta exista o no la cuenta
+ok    POST /auth/password-reset/confirm -> 400
+ok    DELETE /users/me/push-devices/fid-sintetico-1797914684 -> 204
+FALLO DELETE /users/me: esperado 400 y fue 403 {"timestamp":"2026-12-22T04:45:10.363626711Z","status":403,"error":"Forbidden","message":"La contrasena no es correcta. La cuenta no se ha eliminado.","details":["REAUTENTICACION_FALLIDA"]}
+ok    DELETE /users/me -> 200
+ok    cuenta eliminada (DELETED)
+ok    POST /auth/login -> 401
+ok    GET /users/me -> 401
+RESULTADO: 47 comprobaciones, 1 fallos
