@@ -1,0 +1,666 @@
+{
+ "O19": {
+  "identico": true,
+  "campos": {
+   "origen": true,
+   "intentos": true,
+   "politica": true,
+   "sesiones": true
+  },
+  "grabado": {
+   "origen": "AI",
+   "intentos": "1",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "FULL_BODY",
+     "minutos": "50",
+     "ejercicios": [
+      [
+       "1133",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1093",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1097",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1138",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "939",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1073",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 6,
+     "series_efectivas": 18
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "FULL_BODY",
+     "minutos": "50",
+     "ejercicios": [
+      [
+       "1135",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "253",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1098",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1179",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1103",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1114",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 6,
+     "series_efectivas": 18
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "FULL_BODY",
+     "minutos": "50",
+     "ejercicios": [
+      [
+       "1117",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "853",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1099",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1334",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1076",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1264",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 6,
+     "series_efectivas": 18
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  },
+  "reproducido": {
+   "origen": "AI",
+   "intentos": "1",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "FULL_BODY",
+     "minutos": "50",
+     "ejercicios": [
+      [
+       "1133",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1093",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1097",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1138",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "939",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1073",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 6,
+     "series_efectivas": 18
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "FULL_BODY",
+     "minutos": "50",
+     "ejercicios": [
+      [
+       "1135",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "253",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1098",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1179",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1103",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1114",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 6,
+     "series_efectivas": 18
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "FULL_BODY",
+     "minutos": "50",
+     "ejercicios": [
+      [
+       "1117",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "853",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1099",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1334",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1076",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1264",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 6,
+     "series_efectivas": 18
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  }
+ },
+ "O20": {
+  "identico": false,
+  "campos": {
+   "origen": false,
+   "intentos": false,
+   "politica": true,
+   "sesiones": false
+  },
+  "grabado": {
+   "origen": "AI",
+   "intentos": "2",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "FULL_BODY",
+     "minutos": "18",
+     "ejercicios": [
+      [
+       "1155",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "116",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 6
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "FULL_BODY",
+     "minutos": "22",
+     "ejercicios": [
+      [
+       "1263",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "147",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1256",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 8
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "FULL_BODY",
+     "minutos": "18",
+     "ejercicios": [
+      [
+       "1096",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "114",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 6
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 1 de IA rechazado para el usuario 2: [V15: el entrenamiento del 2026-11-04 tiene enfoque FULL_BODY y solo trabaja [upper legs]. Debe cubrir al menos 2 grupos distintos de: [chest, back, upper legs, shoulders, waist].]"
+    },
+    {
+     "intento": "2",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  },
+  "reproducido": {
+   "origen": "RULE_ENGINE",
+   "intentos": "4",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "FULL_BODY",
+     "minutos": "37",
+     "ejercicios": [
+      [
+       "1265",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1073",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1096",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1156",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "702",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 5,
+     "series_efectivas": 15
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "FULL_BODY",
+     "minutos": "32",
+     "ejercicios": [
+      [
+       "1100",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "114",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1076",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "136",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 12
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "FULL_BODY",
+     "minutos": "32",
+     "ejercicios": [
+      [
+       "56",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "673",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "554",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "664",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 12
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 1 de IA rechazado para el usuario 2: [V15: el entrenamiento del 2026-11-04 tiene enfoque FULL_BODY y solo trabaja [upper legs]. Debe cubrir al menos 2 grupos distintos de: [chest, back, upper legs, shoulders, waist]., V29: el grupo shoulders suma 0 series directas en la semana y su objetivo semanal es 4; con estos dias, minutos, material y restricciones el objetivo es alcanzable. Anade trabajo directo de shoulders en las sesiones cuyo enfoque lo admite (2026-11-02 FULL_BODY, 2026-11-04 FULL_BODY, 2026-11-06 FULL_BODY) hasta llegar a 4 series en la semana: un ejercicio de available_exercises de ese grupo o series dentro de la dosis de su clase. No pases de 10 series del grupo por sesion ni de 20 por semana, ni de constraints.max_colocaciones_dia, ni de los minutos de la sesion, y no quites trabajo de otros grupos.]"
+    },
+    {
+     "intento": "2",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 2 de IA rechazado para el usuario 2: [V29: el grupo shoulders suma 0 series directas en la semana y su objetivo semanal es 4; con estos dias, minutos, material y restricciones el objetivo es alcanzable. Anade trabajo directo de shoulders en las sesiones cuyo enfoque lo admite (2026-11-02 FULL_BODY, 2026-11-04 FULL_BODY, 2026-11-06 FULL_BODY) hasta llegar a 4 series en la semana: un ejercicio de available_exercises de ese grupo o series dentro de la dosis de su clase. No pases de 10 series del grupo por sesion ni de 20 por semana, ni de constraints.max_colocaciones_dia, ni de los minutos de la sesion, y no quites trabajo de otros grupos.]"
+    },
+    {
+     "intento": "3",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 3 de IA rechazado para el usuario 2: [V29: el grupo shoulders suma 0 series directas en la semana y su objetivo semanal es 4; con estos dias, minutos, material y restricciones el objetivo es alcanzable. Anade trabajo directo de shoulders en las sesiones cuyo enfoque lo admite (2026-11-02 FULL_BODY, 2026-11-04 FULL_BODY, 2026-11-06 FULL_BODY) hasta llegar a 4 series en la semana: un ejercicio de available_exercises de ese grupo o series dentro de la dosis de su clase. No pases de 10 series del grupo por sesion ni de 20 por semana, ni de constraints.max_colocaciones_dia, ni de los minutos de la sesion, y no quites trabajo de otros grupos.]"
+    }
+   ]
+  }
+ }
+}

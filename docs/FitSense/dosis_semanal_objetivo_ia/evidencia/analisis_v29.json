@@ -1,0 +1,2904 @@
+{
+ "ENFORCE_R1_B_G": {
+  "modo": "ENFORCE",
+  "celda": "R1_B_G",
+  "replay": {
+   "O01": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "series": {
+     "back": 9,
+     "chest": 12,
+     "waist": 4,
+     "shoulders": 9,
+     "upper legs": 11
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     82.2,
+     61.8,
+     66.2
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O04": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "series": {
+     "back": 9,
+     "chest": 6,
+     "waist": 3,
+     "shoulders": 6,
+     "lower legs": 6,
+     "upper arms": 8,
+     "upper legs": 9
+    },
+    "aer": 60,
+    "aer_obj": 60,
+    "pct_m": [
+     86.5,
+     79.7,
+     86.5,
+     86.7,
+     79.7
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O05": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "chest",
+     "shoulders",
+     "upper arms"
+    ],
+    "series": {
+     "back": 4,
+     "chest": 6,
+     "waist": 4,
+     "shoulders": 2,
+     "lower legs": 4,
+     "upper arms": 8,
+     "upper legs": 12
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     55.0,
+     56.5,
+     55.0,
+     56.5
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O06": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "back": 3,
+     "chest": 6,
+     "shoulders": 3,
+     "upper legs": 6
+    },
+    "aer": 18,
+    "aer_obj": 150,
+    "pct_m": [
+     76.6,
+     76.6,
+     76.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O07": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "series": {
+     "back": 4,
+     "chest": 4,
+     "waist": 4,
+     "shoulders": 4,
+     "lower legs": 4,
+     "upper arms": 4,
+     "upper legs": 8
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     37.2,
+     38.4,
+     37.2,
+     38.4
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE"
+    ]
+   },
+   "O08": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [],
+    "series": {
+     "back": 4,
+     "chest": 4,
+     "waist": 2,
+     "shoulders": 4,
+     "lower legs": 4,
+     "upper arms": 4,
+     "upper legs": 6
+    },
+    "aer": 18,
+    "aer_obj": 30,
+    "pct_m": [
+     91.8,
+     82.0,
+     90.0,
+     78.3
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O13": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "series": {
+     "back": 6,
+     "chest": 12,
+     "waist": 6,
+     "shoulders": 6,
+     "upper legs": 12
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     61.3,
+     43.0,
+     43.0
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE"
+    ]
+   },
+   "O14": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "series": {
+     "back": 4,
+     "chest": 4,
+     "shoulders": 4,
+     "upper arms": 4,
+     "upper legs": 4
+    },
+    "aer": 45,
+    "aer_obj": 45,
+    "pct_m": [
+     85.5,
+     75.8,
+     85.5,
+     75.8
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   }
+  },
+  "grabado": {
+   "O01": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders"
+    ],
+    "series": {
+     "back": 6,
+     "chest": 6,
+     "waist": 2,
+     "shoulders": 3,
+     "upper legs": 12
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     57.8,
+     29.6,
+     57.8
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "INSUFICIENTE",
+     "COMPLETA"
+    ]
+   },
+   "O04": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders",
+     "upper arms"
+    ],
+    "series": {
+     "back": 6,
+     "chest": 6,
+     "waist": 3,
+     "shoulders": 3,
+     "lower legs": 3,
+     "upper arms": 3,
+     "upper legs": 6
+    },
+    "aer": 30,
+    "aer_obj": 60,
+    "pct_m": [
+     54.7,
+     54.7,
+     54.7,
+     54.7,
+     53.3
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O05": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "chest",
+     "shoulders",
+     "upper arms"
+    ],
+    "series": {
+     "back": 4,
+     "chest": 6,
+     "waist": 4,
+     "shoulders": 2,
+     "lower legs": 4,
+     "upper arms": 8,
+     "upper legs": 12
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     55.0,
+     56.5,
+     55.0,
+     56.5
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O06": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "back": 3,
+     "chest": 6,
+     "shoulders": 3,
+     "upper legs": 6
+    },
+    "aer": 18,
+    "aer_obj": 150,
+    "pct_m": [
+     76.6,
+     76.6,
+     76.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O07": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "series": {
+     "back": 4,
+     "chest": 4,
+     "waist": 4,
+     "shoulders": 4,
+     "lower legs": 4,
+     "upper arms": 4,
+     "upper legs": 8
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     37.2,
+     38.4,
+     37.2,
+     38.4
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE"
+    ]
+   },
+   "O08": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 4,
+     "lower legs": 4,
+     "upper arms": 4,
+     "upper legs": 4
+    },
+    "aer": 18,
+    "aer_obj": 30,
+    "pct_m": [
+     69.3,
+     69.3,
+     69.3,
+     69.3
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O13": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 9,
+     "waist": 10,
+     "upper legs": 12
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     40.5,
+     37.7,
+     37.7
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE"
+    ]
+   },
+   "O14": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders",
+     "upper arms"
+    ],
+    "series": {
+     "back": 4,
+     "chest": 4,
+     "upper legs": 4
+    },
+    "aer": 36,
+    "aer_obj": 45,
+    "pct_m": [
+     66.5,
+     57.0,
+     66.5,
+     57.0
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   }
+  },
+  "predicciones": {
+   "EXACTO": 11,
+   "REPITE_ANTERIOR": 8,
+   "NO_GRABADA": 2,
+   "CONTINUACION_GRABADA": 2
+  },
+  "observaciones": [
+   "DOSIS_SEMANAL_IA user=1 semana=1 intento=1 modo=ENFORCE exigibles=[shoulders] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=1 semana=1 intento=2 modo=ENFORCE exigibles=[shoulders] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=1 semana=1 intento=3 modo=ENFORCE exigibles=[shoulders] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=2 semana=1 intento=1 modo=ENFORCE exigibles=[shoulders, upper arms, aerobico] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=2 semana=1 intento=2 modo=ENFORCE exigibles=[shoulders, upper arms, aerobico] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=2 semana=1 intento=3 modo=ENFORCE exigibles=[shoulders, upper arms, aerobico] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=3 semana=1 intento=1 modo=ENFORCE exigibles=[] no_factibles=[back, chest, shoulders, upper arms] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=4 semana=1 intento=1 modo=ENFORCE exigibles=[] no_factibles=[back, shoulders, aerobico] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=4 semana=1 intento=2 modo=ENFORCE exigibles=[] no_factibles=[back, shoulders, aerobico] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=6 semana=1 intento=1 modo=ENFORCE exigibles=[back, shoulders] no_factibles=[aerobico] (rechaza)",
+   "DOSIS_SEMANAL_IA user=6 semana=1 intento=2 modo=ENFORCE exigibles=[back, shoulders] no_factibles=[aerobico] (rechaza)",
+   "DOSIS_SEMANAL_IA user=6 semana=1 intento=3 modo=ENFORCE exigibles=[back, shoulders] no_factibles=[aerobico] (rechaza)",
+   "DOSIS_SEMANAL_IA user=7 semana=1 intento=1 modo=ENFORCE exigibles=[back, shoulders] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=7 semana=1 intento=2 modo=ENFORCE exigibles=[back, shoulders] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=7 semana=1 intento=3 modo=ENFORCE exigibles=[back, shoulders] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=8 semana=1 intento=1 modo=ENFORCE exigibles=[shoulders, upper arms, aerobico] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=8 semana=1 intento=2 modo=ENFORCE exigibles=[shoulders, upper arms, aerobico] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=8 semana=1 intento=3 modo=ENFORCE exigibles=[shoulders, upper arms, aerobico] no_factibles=[] (rechaza)"
+  ]
+ },
+ "ENFORCE_R1_B_P": {
+  "modo": "ENFORCE",
+  "celda": "R1_B_P",
+  "replay": {
+   "O19": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 9,
+     "upper legs": 9
+    },
+    "aer": 36,
+    "aer_obj": 150,
+    "pct_m": [
+     71.6,
+     71.6,
+     71.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O20": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "series": {
+     "back": 9,
+     "chest": 9,
+     "shoulders": 9,
+     "upper legs": 12
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     82.4,
+     70.2,
+     70.2
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   }
+  },
+  "grabado": {
+   "O19": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 9,
+     "upper legs": 9
+    },
+    "aer": 36,
+    "aer_obj": 150,
+    "pct_m": [
+     71.6,
+     71.6,
+     71.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O20": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "back": 3,
+     "chest": 6,
+     "waist": 6,
+     "shoulders": 3,
+     "upper legs": 12
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     63.3,
+     48.0,
+     63.3
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "CORTA_RAZONABLE",
+     "COMPLETA"
+    ]
+   }
+  },
+  "predicciones": {
+   "EXACTO": 3,
+   "REPITE_ANTERIOR": 2,
+   "NO_GRABADA": 1
+  },
+  "observaciones": [
+   "DOSIS_SEMANAL_IA user=1 semana=1 intento=1 modo=ENFORCE exigibles=[] no_factibles=[back, shoulders, aerobico] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=2 semana=1 intento=1 modo=ENFORCE exigibles=[back, shoulders] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=2 semana=1 intento=2 modo=ENFORCE exigibles=[back, shoulders] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=2 semana=1 intento=3 modo=ENFORCE exigibles=[back, shoulders] no_factibles=[] (rechaza)"
+  ]
+ },
+ "ENFORCE_R2_B_G": {
+  "modo": "ENFORCE",
+  "celda": "R2_B_G",
+  "replay": {
+   "O01": {
+    "origen": "AI",
+    "intentos": 3,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "series": {
+     "back": 9,
+     "chest": 6,
+     "waist": 6,
+     "shoulders": 6,
+     "upper legs": 6
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     54.0,
+     54.0,
+     54.0
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O04": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "series": {
+     "back": 9,
+     "chest": 6,
+     "waist": 3,
+     "shoulders": 6,
+     "lower legs": 6,
+     "upper arms": 8,
+     "upper legs": 9
+    },
+    "aer": 60,
+    "aer_obj": 60,
+    "pct_m": [
+     86.5,
+     79.7,
+     86.5,
+     86.7,
+     79.7
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O05": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "chest",
+     "shoulders",
+     "upper arms"
+    ],
+    "series": {
+     "back": 8,
+     "chest": 9,
+     "waist": 8,
+     "shoulders": 4,
+     "lower legs": 8,
+     "upper arms": 9,
+     "upper legs": 12
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     77.5,
+     75.5,
+     77.5,
+     75.5
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O06": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders",
+     "upper legs"
+    ],
+    "series": {
+     "chest": 6,
+     "upper legs": 3
+    },
+    "aer": 36,
+    "aer_obj": 150,
+    "pct_m": [
+     82.6,
+     82.6,
+     82.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O07": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "series": {
+     "back": 6,
+     "chest": 4,
+     "waist": 4,
+     "shoulders": 4,
+     "lower legs": 4,
+     "upper arms": 4,
+     "upper legs": 8
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     45.4,
+     38.4,
+     38.4,
+     38.4
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE"
+    ]
+   },
+   "O08": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [],
+    "series": {
+     "back": 4,
+     "chest": 4,
+     "waist": 2,
+     "shoulders": 4,
+     "lower legs": 4,
+     "upper arms": 4,
+     "upper legs": 6
+    },
+    "aer": 18,
+    "aer_obj": 30,
+    "pct_m": [
+     91.8,
+     82.0,
+     90.0,
+     78.3
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O13": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "series": {
+     "back": 6,
+     "chest": 12,
+     "waist": 6,
+     "shoulders": 6,
+     "upper legs": 12
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     61.3,
+     43.0,
+     43.0
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE"
+    ]
+   },
+   "O14": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "series": {
+     "back": 4,
+     "chest": 4,
+     "shoulders": 4,
+     "upper arms": 4,
+     "upper legs": 4
+    },
+    "aer": 45,
+    "aer_obj": 45,
+    "pct_m": [
+     85.5,
+     75.8,
+     85.5,
+     75.8
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   }
+  },
+  "grabado": {
+   "O01": {
+    "origen": "AI",
+    "intentos": 3,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "series": {
+     "back": 9,
+     "chest": 6,
+     "waist": 6,
+     "shoulders": 6,
+     "upper legs": 6
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     54.0,
+     54.0,
+     54.0
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O04": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "chest",
+     "upper arms"
+    ],
+    "series": {
+     "back": 6,
+     "chest": 3,
+     "shoulders": 6,
+     "lower legs": 5,
+     "upper arms": 3,
+     "upper legs": 9
+    },
+    "aer": 30,
+    "aer_obj": 60,
+    "pct_m": [
+     54.7,
+     54.7,
+     60.9,
+     54.7,
+     55.2
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O05": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "chest",
+     "shoulders",
+     "upper arms",
+     "upper legs"
+    ],
+    "series": {
+     "back": 4,
+     "chest": 6,
+     "waist": 2,
+     "shoulders": 2,
+     "lower legs": 2,
+     "upper arms": 2,
+     "upper legs": 9
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     41.3,
+     47.0,
+     41.3,
+     33.3
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE",
+     "INSUFICIENTE"
+    ]
+   },
+   "O06": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders",
+     "upper legs"
+    ],
+    "series": {
+     "chest": 6,
+     "upper legs": 3
+    },
+    "aer": 36,
+    "aer_obj": 150,
+    "pct_m": [
+     82.6,
+     82.6,
+     82.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O07": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders",
+     "upper arms"
+    ],
+    "series": {
+     "back": 4,
+     "chest": 4,
+     "lower legs": 4,
+     "upper legs": 8
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     23.2,
+     30.8,
+     23.2,
+     30.8
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "INSUFICIENTE",
+     "CORTA_RAZONABLE",
+     "INSUFICIENTE",
+     "CORTA_RAZONABLE"
+    ]
+   },
+   "O08": {
+    "origen": "AI",
+    "intentos": 3,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 4,
+     "lower legs": 4,
+     "upper arms": 4,
+     "upper legs": 4
+    },
+    "aer": 18,
+    "aer_obj": 30,
+    "pct_m": [
+     69.3,
+     70.2,
+     69.3,
+     70.2
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O13": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 6,
+     "waist": 6,
+     "upper legs": 6
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     22.2,
+     31.3,
+     22.2
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "INSUFICIENTE",
+     "CORTA_RAZONABLE",
+     "INSUFICIENTE"
+    ]
+   },
+   "O14": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders",
+     "upper arms"
+    ],
+    "series": {
+     "back": 2,
+     "chest": 4,
+     "shoulders": 2,
+     "upper legs": 8
+    },
+    "aer": 36,
+    "aer_obj": 45,
+    "pct_m": [
+     66.5,
+     66.5,
+     66.5,
+     66.5
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   }
+  },
+  "predicciones": {
+   "EXACTO": 10,
+   "CONTINUACION_GRABADA": 4,
+   "REPITE_ANTERIOR": 10,
+   "NO_GRABADA": 3
+  },
+  "observaciones": [
+   "DOSIS_SEMANAL_IA user=1 semana=1 intento=1 modo=ENFORCE exigibles=[shoulders] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=1 semana=1 intento=2 modo=ENFORCE exigibles=[shoulders] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=2 semana=1 intento=1 modo=ENFORCE exigibles=[chest, upper arms, aerobico] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=2 semana=1 intento=2 modo=ENFORCE exigibles=[chest, upper arms, aerobico] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=2 semana=1 intento=3 modo=ENFORCE exigibles=[chest, upper arms, aerobico] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=3 semana=1 intento=1 modo=ENFORCE exigibles=[upper legs] no_factibles=[back, chest, shoulders, upper arms] (rechaza)",
+   "DOSIS_SEMANAL_IA user=3 semana=1 intento=2 modo=ENFORCE exigibles=[upper legs] no_factibles=[back, chest, shoulders, upper arms] (rechaza)",
+   "DOSIS_SEMANAL_IA user=3 semana=1 intento=3 modo=ENFORCE exigibles=[upper legs] no_factibles=[back, chest, shoulders, upper arms] (rechaza)",
+   "DOSIS_SEMANAL_IA user=4 semana=1 intento=1 modo=ENFORCE exigibles=[] no_factibles=[shoulders, upper legs, aerobico] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=4 semana=1 intento=2 modo=ENFORCE exigibles=[] no_factibles=[back, shoulders, upper legs, aerobico] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=5 semana=1 intento=1 modo=ENFORCE exigibles=[shoulders, upper arms] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=5 semana=1 intento=2 modo=ENFORCE exigibles=[shoulders, upper arms] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=5 semana=1 intento=3 modo=ENFORCE exigibles=[shoulders, upper arms] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=6 semana=1 intento=1 modo=ENFORCE exigibles=[back, shoulders] no_factibles=[aerobico] (rechaza)",
+   "DOSIS_SEMANAL_IA user=6 semana=1 intento=2 modo=ENFORCE exigibles=[back, shoulders] no_factibles=[aerobico] (rechaza)",
+   "DOSIS_SEMANAL_IA user=6 semana=1 intento=3 modo=ENFORCE exigibles=[back, shoulders] no_factibles=[aerobico] (rechaza)",
+   "DOSIS_SEMANAL_IA user=7 semana=1 intento=1 modo=ENFORCE exigibles=[back, shoulders] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=7 semana=1 intento=2 modo=ENFORCE exigibles=[back, shoulders] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=7 semana=1 intento=3 modo=ENFORCE exigibles=[back, shoulders] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=8 semana=1 intento=1 modo=ENFORCE exigibles=[back, shoulders, upper arms, aerobico] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=8 semana=1 intento=2 modo=ENFORCE exigibles=[back, shoulders, upper arms, aerobico] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=8 semana=1 intento=3 modo=ENFORCE exigibles=[back, shoulders, upper arms, aerobico] no_factibles=[] (rechaza)"
+  ]
+ },
+ "ENFORCE_R2_B_P": {
+  "modo": "ENFORCE",
+  "celda": "R2_B_P",
+  "replay": {
+   "O19": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 18,
+     "upper legs": 18
+    },
+    "aer": 36,
+    "aer_obj": 150,
+    "pct_m": [
+     99.2,
+     99.2,
+     99.2
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O20": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "series": {
+     "back": 9,
+     "chest": 9,
+     "shoulders": 9,
+     "upper legs": 12
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     82.4,
+     70.2,
+     70.2
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   }
+  },
+  "grabado": {
+   "O19": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 18,
+     "upper legs": 18
+    },
+    "aer": 36,
+    "aer_obj": 150,
+    "pct_m": [
+     99.2,
+     99.2,
+     99.2
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O20": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders"
+    ],
+    "series": {
+     "back": 6,
+     "chest": 6,
+     "waist": 2,
+     "upper legs": 6
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     39.6,
+     48.0,
+     39.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "INSUFICIENTE",
+     "CORTA_RAZONABLE",
+     "INSUFICIENTE"
+    ]
+   }
+  },
+  "predicciones": {
+   "EXACTO": 3,
+   "CONTINUACION_GRABADA": 1,
+   "REPITE_ANTERIOR": 1,
+   "NO_GRABADA": 1
+  },
+  "observaciones": [
+   "DOSIS_SEMANAL_IA user=1 semana=1 intento=1 modo=ENFORCE exigibles=[] no_factibles=[back, shoulders, aerobico] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=2 semana=1 intento=1 modo=ENFORCE exigibles=[shoulders] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=2 semana=1 intento=2 modo=ENFORCE exigibles=[shoulders] no_factibles=[] (rechaza)",
+   "DOSIS_SEMANAL_IA user=2 semana=1 intento=3 modo=ENFORCE exigibles=[shoulders] no_factibles=[] (rechaza)"
+  ]
+ },
+ "OBSERVE_R1_B_G": {
+  "modo": "OBSERVE",
+  "celda": "R1_B_G",
+  "replay": {
+   "O01": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders"
+    ],
+    "series": {
+     "back": 6,
+     "chest": 6,
+     "waist": 2,
+     "shoulders": 3,
+     "upper legs": 12
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     57.8,
+     29.6,
+     57.8
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "INSUFICIENTE",
+     "COMPLETA"
+    ]
+   },
+   "O04": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders",
+     "upper arms"
+    ],
+    "series": {
+     "back": 6,
+     "chest": 6,
+     "waist": 3,
+     "shoulders": 3,
+     "lower legs": 3,
+     "upper arms": 3,
+     "upper legs": 6
+    },
+    "aer": 30,
+    "aer_obj": 60,
+    "pct_m": [
+     54.7,
+     54.7,
+     54.7,
+     54.7,
+     53.3
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O05": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "chest",
+     "shoulders",
+     "upper arms"
+    ],
+    "series": {
+     "back": 4,
+     "chest": 6,
+     "waist": 4,
+     "shoulders": 2,
+     "lower legs": 4,
+     "upper arms": 8,
+     "upper legs": 12
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     55.0,
+     56.5,
+     55.0,
+     56.5
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O06": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "back": 3,
+     "chest": 6,
+     "shoulders": 3,
+     "upper legs": 6
+    },
+    "aer": 18,
+    "aer_obj": 150,
+    "pct_m": [
+     76.6,
+     76.6,
+     76.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O07": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "series": {
+     "back": 4,
+     "chest": 4,
+     "waist": 4,
+     "shoulders": 4,
+     "lower legs": 4,
+     "upper arms": 4,
+     "upper legs": 8
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     37.2,
+     38.4,
+     37.2,
+     38.4
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE"
+    ]
+   },
+   "O08": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 4,
+     "lower legs": 4,
+     "upper arms": 4,
+     "upper legs": 4
+    },
+    "aer": 18,
+    "aer_obj": 30,
+    "pct_m": [
+     69.3,
+     69.3,
+     69.3,
+     69.3
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O13": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 9,
+     "waist": 10,
+     "upper legs": 12
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     40.5,
+     37.7,
+     37.7
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE"
+    ]
+   },
+   "O14": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders",
+     "upper arms"
+    ],
+    "series": {
+     "back": 4,
+     "chest": 4,
+     "upper legs": 4
+    },
+    "aer": 36,
+    "aer_obj": 45,
+    "pct_m": [
+     66.5,
+     57.0,
+     66.5,
+     57.0
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   }
+  },
+  "grabado": {
+   "O01": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders"
+    ],
+    "series": {
+     "back": 6,
+     "chest": 6,
+     "waist": 2,
+     "shoulders": 3,
+     "upper legs": 12
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     57.8,
+     29.6,
+     57.8
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "INSUFICIENTE",
+     "COMPLETA"
+    ]
+   },
+   "O04": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders",
+     "upper arms"
+    ],
+    "series": {
+     "back": 6,
+     "chest": 6,
+     "waist": 3,
+     "shoulders": 3,
+     "lower legs": 3,
+     "upper arms": 3,
+     "upper legs": 6
+    },
+    "aer": 30,
+    "aer_obj": 60,
+    "pct_m": [
+     54.7,
+     54.7,
+     54.7,
+     54.7,
+     53.3
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O05": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "chest",
+     "shoulders",
+     "upper arms"
+    ],
+    "series": {
+     "back": 4,
+     "chest": 6,
+     "waist": 4,
+     "shoulders": 2,
+     "lower legs": 4,
+     "upper arms": 8,
+     "upper legs": 12
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     55.0,
+     56.5,
+     55.0,
+     56.5
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O06": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "back": 3,
+     "chest": 6,
+     "shoulders": 3,
+     "upper legs": 6
+    },
+    "aer": 18,
+    "aer_obj": 150,
+    "pct_m": [
+     76.6,
+     76.6,
+     76.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O07": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "series": {
+     "back": 4,
+     "chest": 4,
+     "waist": 4,
+     "shoulders": 4,
+     "lower legs": 4,
+     "upper arms": 4,
+     "upper legs": 8
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     37.2,
+     38.4,
+     37.2,
+     38.4
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE"
+    ]
+   },
+   "O08": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 4,
+     "lower legs": 4,
+     "upper arms": 4,
+     "upper legs": 4
+    },
+    "aer": 18,
+    "aer_obj": 30,
+    "pct_m": [
+     69.3,
+     69.3,
+     69.3,
+     69.3
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O13": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 9,
+     "waist": 10,
+     "upper legs": 12
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     40.5,
+     37.7,
+     37.7
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE"
+    ]
+   },
+   "O14": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders",
+     "upper arms"
+    ],
+    "series": {
+     "back": 4,
+     "chest": 4,
+     "upper legs": 4
+    },
+    "aer": 36,
+    "aer_obj": 45,
+    "pct_m": [
+     66.5,
+     57.0,
+     66.5,
+     57.0
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   }
+  },
+  "predicciones": {
+   "EXACTO": 15
+  },
+  "observaciones": [
+   "DOSIS_SEMANAL_IA user=1 semana=1 intento=1 modo=OBSERVE exigibles=[shoulders] no_factibles=[] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=2 semana=1 intento=1 modo=OBSERVE exigibles=[shoulders, upper arms, aerobico] no_factibles=[] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=3 semana=1 intento=1 modo=OBSERVE exigibles=[] no_factibles=[back, chest, shoulders, upper arms] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=4 semana=1 intento=1 modo=OBSERVE exigibles=[] no_factibles=[back, shoulders, aerobico] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=4 semana=1 intento=2 modo=OBSERVE exigibles=[] no_factibles=[back, shoulders, aerobico] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=6 semana=1 intento=1 modo=OBSERVE exigibles=[back, shoulders] no_factibles=[aerobico] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=7 semana=1 intento=1 modo=OBSERVE exigibles=[back, shoulders] no_factibles=[] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=7 semana=1 intento=2 modo=OBSERVE exigibles=[back, shoulders] no_factibles=[] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=8 semana=1 intento=1 modo=OBSERVE exigibles=[shoulders, upper arms, aerobico] no_factibles=[] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=8 semana=1 intento=2 modo=OBSERVE exigibles=[shoulders, upper arms, aerobico] no_factibles=[] (no rechaza)"
+  ]
+ },
+ "OBSERVE_R1_B_P": {
+  "modo": "OBSERVE",
+  "celda": "R1_B_P",
+  "replay": {
+   "O19": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 9,
+     "upper legs": 9
+    },
+    "aer": 36,
+    "aer_obj": 150,
+    "pct_m": [
+     71.6,
+     71.6,
+     71.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O20": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "back": 3,
+     "chest": 6,
+     "waist": 6,
+     "shoulders": 3,
+     "upper legs": 12
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     63.3,
+     48.0,
+     63.3
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "CORTA_RAZONABLE",
+     "COMPLETA"
+    ]
+   }
+  },
+  "grabado": {
+   "O19": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 9,
+     "upper legs": 9
+    },
+    "aer": 36,
+    "aer_obj": 150,
+    "pct_m": [
+     71.6,
+     71.6,
+     71.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O20": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "back": 3,
+     "chest": 6,
+     "waist": 6,
+     "shoulders": 3,
+     "upper legs": 12
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     63.3,
+     48.0,
+     63.3
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "CORTA_RAZONABLE",
+     "COMPLETA"
+    ]
+   }
+  },
+  "predicciones": {
+   "EXACTO": 4
+  },
+  "observaciones": [
+   "DOSIS_SEMANAL_IA user=1 semana=1 intento=1 modo=OBSERVE exigibles=[] no_factibles=[back, shoulders, aerobico] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=2 semana=1 intento=1 modo=OBSERVE exigibles=[back, shoulders] no_factibles=[] (no rechaza)"
+  ]
+ },
+ "OBSERVE_R2_B_G": {
+  "modo": "OBSERVE",
+  "celda": "R2_B_G",
+  "replay": {
+   "O01": {
+    "origen": "AI",
+    "intentos": 3,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "series": {
+     "back": 9,
+     "chest": 6,
+     "waist": 6,
+     "shoulders": 6,
+     "upper legs": 6
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     54.0,
+     54.0,
+     54.0
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O04": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "chest",
+     "upper arms"
+    ],
+    "series": {
+     "back": 6,
+     "chest": 3,
+     "shoulders": 6,
+     "lower legs": 5,
+     "upper arms": 3,
+     "upper legs": 9
+    },
+    "aer": 30,
+    "aer_obj": 60,
+    "pct_m": [
+     54.7,
+     54.7,
+     60.9,
+     54.7,
+     55.2
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O05": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "chest",
+     "shoulders",
+     "upper arms",
+     "upper legs"
+    ],
+    "series": {
+     "back": 4,
+     "chest": 6,
+     "waist": 2,
+     "shoulders": 2,
+     "lower legs": 2,
+     "upper arms": 2,
+     "upper legs": 9
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     41.3,
+     47.0,
+     41.3,
+     33.3
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE",
+     "INSUFICIENTE"
+    ]
+   },
+   "O06": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders",
+     "upper legs"
+    ],
+    "series": {
+     "chest": 6,
+     "upper legs": 3
+    },
+    "aer": 36,
+    "aer_obj": 150,
+    "pct_m": [
+     82.6,
+     82.6,
+     82.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O07": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders",
+     "upper arms"
+    ],
+    "series": {
+     "back": 4,
+     "chest": 4,
+     "lower legs": 4,
+     "upper legs": 8
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     23.2,
+     30.8,
+     23.2,
+     30.8
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "INSUFICIENTE",
+     "CORTA_RAZONABLE",
+     "INSUFICIENTE",
+     "CORTA_RAZONABLE"
+    ]
+   },
+   "O08": {
+    "origen": "AI",
+    "intentos": 3,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 4,
+     "lower legs": 4,
+     "upper arms": 4,
+     "upper legs": 4
+    },
+    "aer": 18,
+    "aer_obj": 30,
+    "pct_m": [
+     69.3,
+     70.2,
+     69.3,
+     70.2
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O13": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 6,
+     "waist": 6,
+     "upper legs": 6
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     22.2,
+     31.3,
+     22.2
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "INSUFICIENTE",
+     "CORTA_RAZONABLE",
+     "INSUFICIENTE"
+    ]
+   },
+   "O14": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders",
+     "upper arms"
+    ],
+    "series": {
+     "back": 2,
+     "chest": 4,
+     "shoulders": 2,
+     "upper legs": 8
+    },
+    "aer": 36,
+    "aer_obj": 45,
+    "pct_m": [
+     66.5,
+     66.5,
+     66.5,
+     66.5
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   }
+  },
+  "grabado": {
+   "O01": {
+    "origen": "AI",
+    "intentos": 3,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "series": {
+     "back": 9,
+     "chest": 6,
+     "waist": 6,
+     "shoulders": 6,
+     "upper legs": 6
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     54.0,
+     54.0,
+     54.0
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O04": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "chest",
+     "upper arms"
+    ],
+    "series": {
+     "back": 6,
+     "chest": 3,
+     "shoulders": 6,
+     "lower legs": 5,
+     "upper arms": 3,
+     "upper legs": 9
+    },
+    "aer": 30,
+    "aer_obj": 60,
+    "pct_m": [
+     54.7,
+     54.7,
+     60.9,
+     54.7,
+     55.2
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O05": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "chest",
+     "shoulders",
+     "upper arms",
+     "upper legs"
+    ],
+    "series": {
+     "back": 4,
+     "chest": 6,
+     "waist": 2,
+     "shoulders": 2,
+     "lower legs": 2,
+     "upper arms": 2,
+     "upper legs": 9
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     41.3,
+     47.0,
+     41.3,
+     33.3
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE",
+     "CORTA_RAZONABLE",
+     "INSUFICIENTE"
+    ]
+   },
+   "O06": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders",
+     "upper legs"
+    ],
+    "series": {
+     "chest": 6,
+     "upper legs": 3
+    },
+    "aer": 36,
+    "aer_obj": 150,
+    "pct_m": [
+     82.6,
+     82.6,
+     82.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O07": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders",
+     "upper arms"
+    ],
+    "series": {
+     "back": 4,
+     "chest": 4,
+     "lower legs": 4,
+     "upper legs": 8
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     23.2,
+     30.8,
+     23.2,
+     30.8
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "INSUFICIENTE",
+     "CORTA_RAZONABLE",
+     "INSUFICIENTE",
+     "CORTA_RAZONABLE"
+    ]
+   },
+   "O08": {
+    "origen": "AI",
+    "intentos": 3,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 4,
+     "lower legs": 4,
+     "upper arms": 4,
+     "upper legs": 4
+    },
+    "aer": 18,
+    "aer_obj": 30,
+    "pct_m": [
+     69.3,
+     70.2,
+     69.3,
+     70.2
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O13": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 6,
+     "waist": 6,
+     "upper legs": 6
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     22.2,
+     31.3,
+     22.2
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "INSUFICIENTE",
+     "CORTA_RAZONABLE",
+     "INSUFICIENTE"
+    ]
+   },
+   "O14": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders",
+     "upper arms"
+    ],
+    "series": {
+     "back": 2,
+     "chest": 4,
+     "shoulders": 2,
+     "upper legs": 8
+    },
+    "aer": 36,
+    "aer_obj": 45,
+    "pct_m": [
+     66.5,
+     66.5,
+     66.5,
+     66.5
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   }
+  },
+  "predicciones": {
+   "EXACTO": 17
+  },
+  "observaciones": [
+   "DOSIS_SEMANAL_IA user=1 semana=1 intento=1 modo=OBSERVE exigibles=[shoulders] no_factibles=[] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=1 semana=1 intento=2 modo=OBSERVE exigibles=[shoulders] no_factibles=[] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=2 semana=1 intento=1 modo=OBSERVE exigibles=[chest, upper arms, aerobico] no_factibles=[] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=3 semana=1 intento=1 modo=OBSERVE exigibles=[upper legs] no_factibles=[back, chest, shoulders, upper arms] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=4 semana=1 intento=1 modo=OBSERVE exigibles=[] no_factibles=[shoulders, upper legs, aerobico] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=4 semana=1 intento=2 modo=OBSERVE exigibles=[] no_factibles=[back, shoulders, upper legs, aerobico] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=5 semana=1 intento=1 modo=OBSERVE exigibles=[shoulders, upper arms] no_factibles=[] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=6 semana=1 intento=1 modo=OBSERVE exigibles=[back, shoulders] no_factibles=[aerobico] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=6 semana=1 intento=2 modo=OBSERVE exigibles=[back, shoulders] no_factibles=[aerobico] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=6 semana=1 intento=3 modo=OBSERVE exigibles=[back, shoulders] no_factibles=[aerobico] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=7 semana=1 intento=1 modo=OBSERVE exigibles=[back, shoulders] no_factibles=[] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=8 semana=1 intento=1 modo=OBSERVE exigibles=[back, shoulders, upper arms, aerobico] no_factibles=[] (no rechaza)"
+  ]
+ },
+ "OBSERVE_R2_B_P": {
+  "modo": "OBSERVE",
+  "celda": "R2_B_P",
+  "replay": {
+   "O19": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 18,
+     "upper legs": 18
+    },
+    "aer": 36,
+    "aer_obj": 150,
+    "pct_m": [
+     99.2,
+     99.2,
+     99.2
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O20": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders"
+    ],
+    "series": {
+     "back": 6,
+     "chest": 6,
+     "waist": 2,
+     "upper legs": 6
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     39.6,
+     48.0,
+     39.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "INSUFICIENTE",
+     "CORTA_RAZONABLE",
+     "INSUFICIENTE"
+    ]
+   }
+  },
+  "grabado": {
+   "O19": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "series": {
+     "chest": 18,
+     "upper legs": 18
+    },
+    "aer": 36,
+    "aer_obj": 150,
+    "pct_m": [
+     99.2,
+     99.2,
+     99.2
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "COMPLETA",
+     "COMPLETA",
+     "COMPLETA"
+    ]
+   },
+   "O20": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders"
+    ],
+    "series": {
+     "back": 6,
+     "chest": 6,
+     "waist": 2,
+     "upper legs": 6
+    },
+    "aer": 0,
+    "aer_obj": 0,
+    "pct_m": [
+     39.6,
+     48.0,
+     39.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ],
+    "clases": [
+     "INSUFICIENTE",
+     "CORTA_RAZONABLE",
+     "INSUFICIENTE"
+    ]
+   }
+  },
+  "predicciones": {
+   "EXACTO": 6
+  },
+  "observaciones": [
+   "DOSIS_SEMANAL_IA user=1 semana=1 intento=1 modo=OBSERVE exigibles=[] no_factibles=[back, shoulders, aerobico] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=2 semana=1 intento=1 modo=OBSERVE exigibles=[shoulders] no_factibles=[] (no rechaza)",
+   "DOSIS_SEMANAL_IA user=2 semana=1 intento=2 modo=OBSERVE exigibles=[shoulders] no_factibles=[] (no rechaza)"
+  ]
+ }
+}
