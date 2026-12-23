@@ -89,13 +89,32 @@ class PendientesProgresionIT {
     @Autowired JdbcTemplate jdbc;
 
     static final AtomicInteger SECUENCIA = new AtomicInteger();
-    static final LocalDate S1 = TrainingWeek.containing(LocalDate.now()).startDate().plusWeeks(1);
+    /**
+     * Semana 1 FIJA. El motor de reglas siembra cada semana con {@code userId * 1_000_003 + weekStartDate}, de modo
+     * que una S1 calculada desde {@code LocalDate.now()} cambiaba el plan cada semana del calendario: con S1 =
+     * 28/12/2026 el ejercicio al que la IA simulada quita una serie era un 3x6 (6/140 = 4,3 %, recuperable) y
+     * {@link #serieNoRecuperableYProgresionDeOtros} fallaba sin que cambiara el codigo. No puede ser una fecha pasada:
+     * {@code PlannedWorkout.isExpired(now)} usa el reloj real y rechazaria iniciar las sesiones. Por eso es una
+     * semana futura lejana; {@link #s1SigueSiendoFutura} avisa si algun dia deja de serlo.
+     */
+    static final LocalDate S1 = LocalDate.of(2036, 1, 7);
+    /** Semanas que recorre el escenario mas largo (S1 .. S1 + 9) mas margen. */
+    static final int SEMANAS_DEL_ESCENARIO = 12;
     static final List<String> GIMNASIO = List.of("body weight", "dumbbell", "barbell", "cable", "leverage machine",
             "bench", "band", "stationary bike", "treadmill", "kettlebell", "ez barbell", "smith machine");
 
     enum Dia { HECHO, FATIGA, TIEMPO, NADA, PARCIAL_FATIGA }
 
     record Ej(long id, String tipo, Short series, Short reps, Integer segundos, Short descanso) {}
+
+    @Test
+    @DisplayName("la semana fija S1 es un lunes y sigue siendo futura durante todo el escenario")
+    void s1SigueSiendoFutura() {
+        assertEquals(S1, TrainingWeek.containing(S1).startDate(), "S1 tiene que ser el lunes de su semana");
+        assertTrue(LocalDate.now().plusWeeks(1).isBefore(S1.minusWeeks(SEMANAS_DEL_ESCENARIO)),
+                "S1 = " + S1 + " ya no queda lejos en el futuro: muevela a otro lunes lejano y comprueba que las"
+                        + " premisas aritmeticas de las pruebas siguen cumpliendose");
+    }
 
     @BeforeEach
     void iaSimulada() {
