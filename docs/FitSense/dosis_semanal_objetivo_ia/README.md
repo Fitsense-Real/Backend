@@ -84,4 +84,4 @@ Lectura:
 
 ## 5. Regresión
 
-Ver la descripción de la PR: pruebas unitarias y de integración completas en local (`./mvnw -Pintegration verify`) y CI.
+Local, sobre esta rama con generation al día (`e8cc003c`, incluye #139), `./mvnw -Pintegration verify`: unitarias **1925, 0 fallos** (1 omitida); integración **1054, 0 fallos** (72 omitidas); BUILD SUCCESS. Con V29 en OFF por omisión, el resto del comportamiento no cambia: los planes del replay en OBSERVE son idénticos a la etapa 1 (§3).
