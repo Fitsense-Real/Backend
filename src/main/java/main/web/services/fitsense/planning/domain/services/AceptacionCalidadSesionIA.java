@@ -104,6 +104,17 @@ public final class AceptacionCalidadSesionIA {
     private AceptacionCalidadSesionIA() {
     }
 
+    /**
+     * ¿Lleva el contexto alguna orden de REDUCCION? Orden de volumen negativa, adaptacion localizada, minutos o dias
+     * forzados o un tipo de ajuste distinto de NONE. Con cualquiera de ellas, los criterios de aceptacion que piden
+     * MAS trabajo a la IA (V28 y V29) no aplican: la reduccion autorizada manda.
+     */
+    static boolean ordenDeReduccion(main.web.services.fitsense.planning.domain.model.valueobjects.PlanAdjustment ajuste) {
+        return ajuste != null && ((ajuste.isActive() && ajuste.targetVolumeChangePct() < 0) || ajuste.adapta()
+                || ajuste.forcedSessionMinutes() != null || ajuste.forcedDaysPerWeek() != null
+                || (ajuste.types() != null && ajuste.types().stream().anyMatch(t -> t != AdjustmentType.NONE)));
+    }
+
     public static Evaluacion evaluar(PlanDraft draft, PlanGenerationContext ctx, SessionDurationEstimator estimador) {
         if (draft == null || draft.workouts() == null || ctx == null || ctx.profile() == null
                 || ctx.availableExercises() == null) return Evaluacion.noEvaluable("SIN_DATOS");
@@ -112,11 +123,7 @@ public final class AceptacionCalidadSesionIA {
         // Solo hay tipos de reduccion: la progresion es NONE, y entonces el volumen objetivo y los minutos o dias
         // forzados no viajan (WeeklyCycleService.toAdjustment, AdjustmentDecisionTable). Una semana de progresion SE
         // evalua, y un volumen objetivo solo exime si es una reduccion.
-        var ajuste = ctx.adjustment();
-        if (ajuste != null && ((ajuste.isActive() && ajuste.targetVolumeChangePct() < 0) || ajuste.adapta() || ajuste.forcedSessionMinutes() != null
-                || ajuste.forcedDaysPerWeek() != null
-                || (ajuste.types() != null && ajuste.types().stream().anyMatch(t -> t != AdjustmentType.NONE))))
-            return Evaluacion.noAplica("ORDEN_DE_REDUCCION");
+        if (ordenDeReduccion(ctx.adjustment())) return Evaluacion.noAplica("ORDEN_DE_REDUCCION");
 
         var sesiones = draft.workouts();
         if (sesiones.stream().anyMatch(w -> w == null || w.exercises() == null
