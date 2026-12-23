@@ -162,7 +162,7 @@ La cota máxima es de USD 0,18 por predicción, así que el gasto queda **por de
   - Pruebas: versiones 33/33, rutas 25/25, traslado 9/9, eliminación 31/31 y API de producción 24/24, no destructiva.
   - koralabs.fit no ha cambiado: las copias fijas y `/eliminar-cuenta.html` dan 404.
 
-## 5. Error real en las pruebas y hallazgos para decidir (no se cambió nada)
+## 5. Error real en las pruebas y hallazgos (seguimiento del 23/12)
 
 ### 5.0 Error real: `PendientesProgresionIT.serieNoRecuperableYProgresionDeOtros` depende del calendario
 
@@ -189,14 +189,87 @@ El producto se comporta bien. Lo que falla es que la prueba no fija su propia pr
 
 **No afecta** a producción, a `main` ya desplegado ni a la validación de este informe.
 
-**Corrección propuesta** (solo de prueba, sin aplicar): fijar S1 en una semana constante que cumpla la premisa (por ejemplo, la del 21/12/2026) o elegir el participante o la semana comprobando primero la premisa. No se aplicó por la orden de no hacer cambios de código innecesarios. Requiere autorización.
+**Corregido (23/12, autorizado) en [Fitsense-Real/Backend#138](https://github.com/Fitsense-Real/Backend/pull/138)**, solo en la prueba:
+- S1 es ahora un lunes **fijo**, el 07/01/2036.
+- No puede ser una fecha pasada: `PlannedWorkout.isExpired(now)` usa el reloj real y rechazaría iniciar las sesiones.
+- Una prueba nueva, `s1SigueSiendoFutura`, falla con un mensaje claro si algún día S1 deja de quedar en el futuro.
+- Ninguna aserción cambia y no se toca código de producción.
+- La clase pasa 7/7 con el reloj real, a −7 días, a +14 días y a +200 días.
+- Hay otras 41 pruebas que calculan su semana desde `LocalDate.now()`. Hoy pasan, pero comparten el mismo patrón.
 
-### 5.1 Hallazgos de producto
+### 5.1 Recuperación: copiar y pegar el código (revisado el 23/12)
 
-1. **El código de recuperación es largo.** Son 43 caracteres en base64url (32 bytes aleatorios) y la app pide escribirlo («Introduce el siguiente código en la aplicación»). En un móvil solo es práctico copiarlo y pegarlo desde el correo.
-   - La seguridad es correcta: un solo uso, 30 min, solo vale el último y la respuesta es la misma exista o no la cuenta.
-   - Si el estudio necesita teclearlo, haría falta un código corto, con un límite de intentos más estricto. Eso es un cambio de producto que no se ha hecho.
-2. **Las sesiones duran menos que el tiempo declarado.** Con 45 min (A) los entrenamientos duran 21 min; con 60 min (B), 22–23 min. Es coherente con la política `PLAN-REV-2.0` («duración por dosis», V4 ≤ 100 %) y con V28, que no marcó ninguna sesión insuficiente. Pero conviene que producto confirme que es lo que se quiere comunicar a los participantes.
+**Problema real, medido:**
+- El código va en base64url, así que incluye `-` y `_`. Aparece al menos un `-` en cerca de la **mitad** de los códigos: 1−(63/64)^43 ≈ 49 %.
+- El guion corta la selección por palabras. En el HTML real del correo (Chromium de escritorio y móvil Pixel 7), un doble clic, el equivalente a tocar y mantener, seleccionaba **38 de 43** caracteres.
+- Al pegar ese tramo, la confirmación da 400.
+
+**Lo que ya estaba bien:**
+- `confirmar` quitaba los espacios de los extremos.
+- La versión de texto pone el código solo en su línea.
+- El HTML lo pone en una celda monoespaciada que se parte sin desbordar en 320 px.
+
+**Cambio propuesto en [Fitsense-Real/Backend#139](https://github.com/Fitsense-Real/Backend/pull/139)**, pendiente de tu aprobación (no se ha fusionado):
+
+| | Antes | Después |
+|---|---|---|
+| Alfabeto | base64url (`A-Z a-z 0-9 - _`) | `A-Z a-z 0-9`, subconjunto del anterior: el contrato `[A-Za-z0-9_-]{43}` de Mobile y Landing no cambia |
+| Longitud y entropía | 43 caracteres, 256 bits | 43 caracteres, 43·log2(62) = **256,03 bits** |
+| Espacios y saltos de línea al pegar | Solo se quitaban los de los extremos | Se quitan todos: el código no tiene ninguno, así que no se acepta nada nuevo, porque el hash tiene que coincidir |
+| Celda del código en el HTML | — | `user-select:all`: un toque lo selecciona entero |
+| Doble clic / un clic en el navegador | 38/43 / — | **43/43** / **43/43** |
+
+**No cambian:** vigencia de 30 min, un solo uso, solo vale el más reciente, límite por hora, hash SHA-256 y respuesta neutra. Los códigos ya emitidos siguen valiendo.
+
+**Pruebas:**
+- Unitarias nuevas: formato, uniformidad en 20 000 códigos, entropía y espacios.
+- Integración nueva: el código pegado con saltos de línea da 204; un código alterado, 400.
+- Todas las de recuperación siguen en verde.
+
+### 5.2 Duración: por qué 45–60 min se quedan en 21–23 min (explicación; la política no se cambia)
+
+**1. Los minutos son un máximo, no un objetivo.** Con `PLAN-REV-2.0` (diseño A, `DOSIS_SEMANAL`):
+- `sessionMinutes` es el **tiempo máximo disponible**;
+- el piso del 70 % (V20) está desactivado;
+- V4 solo limita por arriba (≤ 100 %);
+- el contenido lo deciden la cobertura de patrones y una **dosis semanal por objetivo**, no el reloj (`DosisSemanalPolicy`).
+
+**2. La duración se calcula sobre el contenido** (`SessionDurationEstimator`: 5 min de calentamiento, 3 s por repetición, descansos y 60 s por transición). Una sesión de A, recalculada a mano:
+
+| Ejercicio | Trabajo | Descansos |
+|---|---|---|
+| Pecho 2×8 | 48 s | 120 s |
+| Piernas 2×15 | 90 s | 45 s |
+| Cardio 3×90 s | 270 s | 120 s |
+| Piernas 2×30 s | 60 s | 15 s |
+
+300 s de calentamiento + 468 s de trabajo + 300 s de descanso + 180 s de transiciones = **1248 s = 20,8 min**, que se declara como 21. B, con 4 ejercicios y descansos más largos, da 22,0–22,6 min. Lo declarado coincide con el contenido.
+
+**3. La diferencia la marca el generador, no la política.** Con la **misma política** y un perfil casi igual al de A (GENERAL_FITNESS, principiante, casa, 3 días de 45 min), el motor de reglas de staging:
+- generó sesiones de **39–42 min**, con 8 ejercicios y 18–19 series;
+- llegó a la dosis objetivo: 6 series semanales en pecho, espalda y hombros (objetivo 4) y 36 min de trabajo aeróbico (objetivo 30).
+
+Las propuestas de Luna, en cambio, se quedaron por **debajo de la dosis semanal objetivo**:
+
+| Plan | Series/semana por grupo grande (objetivo) | Aeróbico/semana (objetivo) | Ejercicios por sesión (máximo permitido) |
+|---|---|---|---|
+| A, Luna | Pecho 4, piernas 8, hombros 2, espalda 2, brazos 0 (4) | 13,5 min (30) | 4 (6) |
+| B, Luna | Pecho 6, espalda 6, hombros 4, brazos 4, piernas 12 (10) | — | 4 (7) |
+| Motor de reglas (perfil casi igual a A) | Pecho 6, espalda 6, hombros 6, piernas 12 (4) | 36 min (30) | 8 (8) |
+
+**4. Por qué ningún validador lo detecta:**
+- Con la IA, la dosis objetivo **solo se clasifica**: `CalidadDosis` marca la semana como `DOSIS_LIMITADA`, pero no rechaza.
+- V28 solo rechaza sesiones **insuficientes** (menos de 3 ejercicios de trabajo o menos de 6 series efectivas). Las de A tienen 4 ejercicios y 9 series y las de B, 4 ejercicios y 10 series. Ambas son `CORTA_RAZONABLE`: duran menos de la mitad del máximo, pero son eficaces según el criterio [HP][PRO].
+- El motor de reglas sí llena hasta la dosis objetivo cuando hay tiempo.
+
+**Consecuencia para el estudio:** con estos perfiles, el brazo de IA prescribe aproximadamente la **mitad del volumen** y del tiempo que el brazo de reglas, con la misma política. No es un fallo de código: es el comportamiento de cada generador dentro de lo que la política permite.
+
+**Decisiones posibles** (no se ha aplicado ninguna):
+- **(a)** Aceptarlo y explicar a los participantes que la duración es «hasta» sus minutos.
+- **(b)** Pedir en el prompt que la IA llegue a la dosis semanal objetivo.
+- **(c)** Añadir un criterio que rechace `DOSIS_LIMITADA` cuando hay ejercicios y tiempo disponibles.
+
+(b) y (c) cambian la planificación y requerirían una evaluación pareada antes de activarse.
 
 ## 6. Lo que no se pudo verificar, por falta de credenciales
 
