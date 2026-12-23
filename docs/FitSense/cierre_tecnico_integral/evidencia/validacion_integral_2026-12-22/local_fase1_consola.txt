@@ -1,0 +1,19 @@
+ok    POST /auth/register -> 201
+ok    POST /auth/login -> 200
+ok    POST /users/me/profile -> 201
+ok    POST /users/me/plan/generation -> 202
+info  A operacion 49d7e297-429e-423d-9de3-98e5676f3da4 -> COMPLETED
+ok    A: generacion asincrona COMPLETED
+ok    GET /users/me/plan/current -> 200
+info  A plan: origen=AI modelo=gpt-5.6-luna semana=2026-12-21 entrenos=3
+ok    A: plan de Luna (AI, gpt-5.6-luna)
+ok    POST /auth/register -> 201
+ok    POST /auth/login -> 200
+ok    POST /users/me/profile -> 201
+ok    POST /users/me/plan/generation -> 202
+info  B operacion e54c6265-5306-4ac3-aa2d-f6aab377f9ba -> COMPLETED
+ok    B: generacion asincrona COMPLETED
+ok    GET /users/me/plan/current -> 200
+info  B plan: origen=AI modelo=gpt-5.6-luna semana=2026-12-21 entrenos=4
+ok    B: plan de Luna (AI, gpt-5.6-luna)
+RESULTADO fase1: 22 comprobaciones, 0 fallos
