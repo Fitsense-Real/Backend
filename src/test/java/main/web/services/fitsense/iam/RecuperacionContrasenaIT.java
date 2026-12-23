@@ -112,6 +112,21 @@ class RecuperacionContrasenaIT {
     }
 
     @Test
+    @DisplayName("el codigo pegado con espacios o saltos de linea (como sale de un correo en el movil) sirve; uno alterado no")
+    void pegadoConEspacios() throws Exception {
+        var email = registrar();
+        solicitar(email).andExpect(status().isAccepted());
+        var token = ultimo(email);
+        assertTrue(token.matches("[A-Za-z0-9]{43}"), "sin '-' ni '_': " + token);
+        var otro = token.substring(0, 42) + (token.charAt(42) == 'A' ? 'B' : 'A');
+        confirmar(otro, "clave-nueva-456").andExpect(status().isBadRequest());
+        var pegado = " " + token.substring(0, 20) + "\n" + token.substring(20, 35) + " " + token.substring(35) + "\n";
+        confirmar(pegado, "clave-nueva-456").andExpect(status().isNoContent());
+        login(email, "clave-nueva-456").andExpect(status().isOk());
+        confirmar(token, "otra-clave-789").andExpect(status().isBadRequest());
+    }
+
+    @Test
     @DisplayName("confirmar cambia la contrasena; el codigo es de un solo uso e invalida los demas")
     void unSoloUso() throws Exception {
         var email = registrar();
