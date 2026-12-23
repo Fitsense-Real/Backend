@@ -110,7 +110,8 @@ class MensajeDeRecuperacionTest {
         assertTrue(i > 0, "el codigo completo, solo, en su celda");
         String celda = h.substring(h.lastIndexOf("<td", i), i);
         assertTrue(celda.contains("class=\"k-code\"") && celda.contains("monospace")
-                && celda.contains("word-break:break-all") && celda.contains("overflow-wrap:anywhere"), celda);
+                && celda.contains("word-break:break-all") && celda.contains("overflow-wrap:anywhere")
+                && celda.contains("user-select:all"), "un toque selecciona el codigo entero: " + celda);
         assertEquals(1, h.split(java.util.regex.Pattern.quote(LARGO), -1).length - 1, "una sola vez en el HTML");
     }
 

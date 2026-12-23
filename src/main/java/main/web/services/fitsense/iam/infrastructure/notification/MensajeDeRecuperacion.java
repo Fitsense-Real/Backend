@@ -219,7 +219,8 @@ final class MensajeDeRecuperacion {
                     .append(";border:1px solid ").append(BORDE).append(";border-radius:12px;\"><tr>")
                     .append("<td align=\"center\" class=\"k-code\" style=\"padding:18px 16px;").append(MONO)
                     .append("font-size:20px;line-height:30px;font-weight:600;letter-spacing:0.04em;color:").append(BOSQUE)
-                    .append(";word-break:break-all;overflow-wrap:anywhere;\">").append(escapar(token))
+                    .append(";word-break:break-all;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all;\">")
+                    .append(escapar(token))
                     .append("</td></tr></table></td></tr>\n");
         });
         // Condiciones: tres lineas cortas con un acento lima discreto.

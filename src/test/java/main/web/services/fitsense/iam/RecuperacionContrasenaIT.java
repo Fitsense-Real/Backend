@@ -112,6 +112,50 @@ class RecuperacionContrasenaIT {
     }
 
     @Test
+    @DisplayName("el codigo pegado con espacios o saltos de linea (como sale de un correo en el movil) sirve; uno alterado no")
+    void pegadoConEspacios() throws Exception {
+        var email = registrar();
+        solicitar(email).andExpect(status().isAccepted());
+        var token = ultimo(email);
+        assertTrue(token.matches("[A-Za-z0-9]{43}"), "sin '-' ni '_': " + token);
+        var otro = token.substring(0, 42) + (token.charAt(42) == 'A' ? 'B' : 'A');
+        confirmar(otro, "clave-nueva-456").andExpect(status().isBadRequest());
+        var pegado = " " + token.substring(0, 20) + "\n" + token.substring(20, 35) + " " + token.substring(35) + "\n";
+        confirmar(pegado, "clave-nueva-456").andExpect(status().isNoContent());
+        login(email, "clave-nueva-456").andExpect(status().isOk());
+        confirmar(token, "otra-clave-789").andExpect(status().isBadRequest());
+    }
+
+    @Test
+    @DisplayName("compatibilidad: un codigo base64url emitido antes del cambio (con '-' y '_') sigue valiendo una vez;"
+            + " alterado, sin su guion o caducado, no")
+    void codigoAnteriorSigueValiendo() throws Exception {
+        var email = registrar();
+        long u = jdbc.queryForObject("SELECT user_id FROM users WHERE email = ?", Long.class, email);
+        var anterior = "Xq3vT9-kLm2_Pz8aB4cD6eF1gH5iJ7kL0mN2oP4qR6s"; // formato antiguo: 43 caracteres base64url
+        var caducado = "Ab-_Cd3vT9kLm2Pz8aB4cD6eF1gH5iJ7kL0mN2oP4qR";
+        jdbc.update("INSERT INTO password_reset_tokens (user_id, token_hash, created_at, expires_at)"
+                + " VALUES (?, ?, now() - interval '5 minutes', now() + interval '25 minutes')", u, sha256Hex(anterior));
+        jdbc.update("INSERT INTO password_reset_tokens (user_id, token_hash, created_at, expires_at)"
+                + " VALUES (?, ?, now() - interval '40 minutes', now() - interval '10 minutes')", u, sha256Hex(caducado));
+
+        confirmar(caducado, "clave-nueva-456").andExpect(status().isBadRequest());
+        confirmar(anterior.replace("-", ""), "clave-nueva-456").andExpect(status().isBadRequest());
+        confirmar(anterior.replace('_', 'A'), "clave-nueva-456").andExpect(status().isBadRequest());
+        assertTrue(entra(email, CLAVE), "ningun intento fallido cambio la contrasena");
+
+        confirmar(" " + anterior.substring(0, 21) + "\n" + anterior.substring(21) + " ", "clave-nueva-456")
+                .andExpect(status().isNoContent());
+        login(email, "clave-nueva-456").andExpect(status().isOk());
+        confirmar(anterior, "otra-clave-789").andExpect(status().isBadRequest());
+    }
+
+    private static String sha256Hex(String texto) throws Exception {
+        return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
+                .digest(texto.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+    }
+
+    @Test
     @DisplayName("confirmar cambia la contrasena; el codigo es de un solo uso e invalida los demas")
     void unSoloUso() throws Exception {
         var email = registrar();
