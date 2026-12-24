@@ -1,0 +1,2 @@
+DOSIS_SEMANAL_IA user=1 semana=1 intento=1 modo=OBSERVE exigibles=[] no_factibles=[back, shoulders, aerobico] (no rechaza)
+DOSIS_SEMANAL_IA user=2 semana=1 intento=1 modo=OBSERVE exigibles=[back, shoulders] no_factibles=[] (no rechaza)

@@ -1,0 +1,2606 @@
+{
+ "O01": {
+  "identico": true,
+  "campos": {
+   "origen": true,
+   "intentos": true,
+   "politica": true,
+   "sesiones": true
+  },
+  "grabado": {
+   "origen": "AI",
+   "intentos": "3",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "FULL_BODY",
+     "minutos": "24",
+     "ejercicios": [
+      [
+       "1264",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "503",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ],
+      [
+       "548",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "357",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 11
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "FULL_BODY",
+     "minutos": "24",
+     "ejercicios": [
+      [
+       "309",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1061",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ],
+      [
+       "739",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "77",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 11
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "FULL_BODY",
+     "minutos": "24",
+     "ejercicios": [
+      [
+       "740",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "993",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ],
+      [
+       "991",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "433",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 11
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 1 de IA rechazado para el usuario 1: [V26: la semana suma 18 series directas de upper legs y el techo semanal es 12 (nivel BEGINNER, politica PLAN-REV-2.0). Reparte o quita trabajo de ese grupo.]"
+    },
+    {
+     "intento": "2",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 2 de IA rechazado para el usuario 1: [V23: la semana no cubre LOWER_HIP. Step 4C exige que la semana toque los cuatro patrones obligatorios cuando hay ejercicios para ellos. Hay LOWER_HIP=19 elegibles para esos patrones. Cambia algun ejercicio por uno de ese patron sin tocar series, repeticiones ni descansos: el volumen total no debe cambiar.]"
+    },
+    {
+     "intento": "3",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  },
+  "reproducido": {
+   "origen": "AI",
+   "intentos": "3",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "FULL_BODY",
+     "minutos": "24",
+     "ejercicios": [
+      [
+       "1264",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "503",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ],
+      [
+       "548",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "357",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 11
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "FULL_BODY",
+     "minutos": "24",
+     "ejercicios": [
+      [
+       "309",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1061",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ],
+      [
+       "739",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "77",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 11
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "FULL_BODY",
+     "minutos": "24",
+     "ejercicios": [
+      [
+       "740",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "993",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ],
+      [
+       "991",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "433",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 11
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 1 de IA rechazado para el usuario 1: [V26: la semana suma 18 series directas de upper legs y el techo semanal es 12 (nivel BEGINNER, politica PLAN-REV-2.0). Reparte o quita trabajo de ese grupo.]"
+    },
+    {
+     "intento": "2",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 2 de IA rechazado para el usuario 1: [V23: la semana no cubre LOWER_HIP. Step 4C exige que la semana toque los cuatro patrones obligatorios cuando hay ejercicios para ellos. Hay LOWER_HIP=19 elegibles para esos patrones. Cambia algun ejercicio por uno de ese patron sin tocar series, repeticiones ni descansos: el volumen total no debe cambiar.]"
+    },
+    {
+     "intento": "3",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  }
+ },
+ "O04": {
+  "identico": true,
+  "campos": {
+   "origen": true,
+   "intentos": true,
+   "politica": true,
+   "sesiones": true
+  },
+  "grabado": {
+   "origen": "AI",
+   "intentos": "1",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "PUSH",
+     "minutos": "27",
+     "ejercicios": [
+      [
+       "1333",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "456",
+       "DURATION",
+       "2",
+       "",
+       "30",
+       "15"
+      ],
+      [
+       "1058",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "973",
+       "SETS_REPS",
+       "3",
+       "18",
+       "",
+       "45"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 9
+    },
+    {
+     "fecha": "2026-11-03",
+     "enfoque": "PULL",
+     "minutos": "27",
+     "ejercicios": [
+      [
+       "1093",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "938",
+       "DURATION",
+       "2",
+       "",
+       "30",
+       "15"
+      ],
+      [
+       "119",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "568",
+       "SETS_REPS",
+       "3",
+       "18",
+       "",
+       "45"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 9
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "LEGS",
+     "minutos": "30",
+     "ejercicios": [
+      [
+       "1117",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1149",
+       "DURATION",
+       "2",
+       "",
+       "30",
+       "15"
+      ],
+      [
+       "554",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1077",
+       "DURATION",
+       "3",
+       "",
+       "40",
+       "45"
+      ],
+      [
+       "695",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 11
+    },
+    {
+     "fecha": "2026-11-05",
+     "enfoque": "UPPER_BODY",
+     "minutos": "27",
+     "ejercicios": [
+      [
+       "1293",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "773",
+       "DURATION",
+       "2",
+       "",
+       "30",
+       "15"
+      ],
+      [
+       "116",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "709",
+       "SETS_REPS",
+       "3",
+       "18",
+       "",
+       "45"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 9
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "LOWER_BODY",
+     "minutos": "28",
+     "ejercicios": [
+      [
+       "1135",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1102",
+       "SETS_REPS",
+       "2",
+       "10",
+       "",
+       "30"
+      ],
+      [
+       "789",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "294",
+       "SETS_REPS",
+       "3",
+       "18",
+       "",
+       "45"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 9
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  },
+  "reproducido": {
+   "origen": "AI",
+   "intentos": "1",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "PUSH",
+     "minutos": "27",
+     "ejercicios": [
+      [
+       "1333",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "456",
+       "DURATION",
+       "2",
+       "",
+       "30",
+       "15"
+      ],
+      [
+       "1058",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "973",
+       "SETS_REPS",
+       "3",
+       "18",
+       "",
+       "45"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 9
+    },
+    {
+     "fecha": "2026-11-03",
+     "enfoque": "PULL",
+     "minutos": "27",
+     "ejercicios": [
+      [
+       "1093",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "938",
+       "DURATION",
+       "2",
+       "",
+       "30",
+       "15"
+      ],
+      [
+       "119",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "568",
+       "SETS_REPS",
+       "3",
+       "18",
+       "",
+       "45"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 9
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "LEGS",
+     "minutos": "30",
+     "ejercicios": [
+      [
+       "1117",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1149",
+       "DURATION",
+       "2",
+       "",
+       "30",
+       "15"
+      ],
+      [
+       "554",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "1077",
+       "DURATION",
+       "3",
+       "",
+       "40",
+       "45"
+      ],
+      [
+       "695",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 11
+    },
+    {
+     "fecha": "2026-11-05",
+     "enfoque": "UPPER_BODY",
+     "minutos": "27",
+     "ejercicios": [
+      [
+       "1293",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "773",
+       "DURATION",
+       "2",
+       "",
+       "30",
+       "15"
+      ],
+      [
+       "116",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "709",
+       "SETS_REPS",
+       "3",
+       "18",
+       "",
+       "45"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 9
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "LOWER_BODY",
+     "minutos": "28",
+     "ejercicios": [
+      [
+       "1135",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1102",
+       "SETS_REPS",
+       "2",
+       "10",
+       "",
+       "30"
+      ],
+      [
+       "789",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ],
+      [
+       "294",
+       "SETS_REPS",
+       "3",
+       "18",
+       "",
+       "45"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 9
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  }
+ },
+ "O05": {
+  "identico": true,
+  "campos": {
+   "origen": true,
+   "intentos": true,
+   "politica": true,
+   "sesiones": true
+  },
+  "grabado": {
+   "origen": "AI",
+   "intentos": "1",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "UPPER_BODY",
+     "minutos": "17",
+     "ejercicios": [
+      [
+       "1096",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1259",
+       "SETS_REPS",
+       "2",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "973",
+       "SETS_REPS",
+       "2",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 7
+    },
+    {
+     "fecha": "2026-11-03",
+     "enfoque": "LOWER_BODY",
+     "minutos": "19",
+     "ejercicios": [
+      [
+       "507",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1073",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1057",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 8
+    },
+    {
+     "fecha": "2026-11-05",
+     "enfoque": "UPPER_BODY",
+     "minutos": "17",
+     "ejercicios": [
+      [
+       "1334",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1261",
+       "SETS_REPS",
+       "2",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "319",
+       "SETS_REPS",
+       "2",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 7
+    },
+    {
+     "fecha": "2026-11-07",
+     "enfoque": "LOWER_BODY",
+     "minutos": "13",
+     "ejercicios": [
+      [
+       "878",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "503",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 5
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  },
+  "reproducido": {
+   "origen": "AI",
+   "intentos": "1",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "UPPER_BODY",
+     "minutos": "17",
+     "ejercicios": [
+      [
+       "1096",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1259",
+       "SETS_REPS",
+       "2",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "973",
+       "SETS_REPS",
+       "2",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 7
+    },
+    {
+     "fecha": "2026-11-03",
+     "enfoque": "LOWER_BODY",
+     "minutos": "19",
+     "ejercicios": [
+      [
+       "507",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1073",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1057",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 8
+    },
+    {
+     "fecha": "2026-11-05",
+     "enfoque": "UPPER_BODY",
+     "minutos": "17",
+     "ejercicios": [
+      [
+       "1334",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1261",
+       "SETS_REPS",
+       "2",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "319",
+       "SETS_REPS",
+       "2",
+       "10",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 7
+    },
+    {
+     "fecha": "2026-11-07",
+     "enfoque": "LOWER_BODY",
+     "minutos": "13",
+     "ejercicios": [
+      [
+       "878",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "503",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 5
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  }
+ },
+ "O06": {
+  "identico": true,
+  "campos": {
+   "origen": true,
+   "intentos": true,
+   "politica": true,
+   "sesiones": true
+  },
+  "grabado": {
+   "origen": "AI",
+   "intentos": "2",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "FULL_BODY",
+     "minutos": "29",
+     "ejercicios": [
+      [
+       "853",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1135",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "988",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 9
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "FULL_BODY",
+     "minutos": "29",
+     "ejercicios": [
+      [
+       "1054",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1093",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1017",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 9
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "FULL_BODY",
+     "minutos": "29",
+     "ejercicios": [
+      [
+       "53",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1117",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "583",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 9
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 1 de IA rechazado para el usuario 4: [V4: el entrenamiento del 2026-11-02 dura unos 2148 s segun su contenido y el techo es 2100 s (35 minutos + 0 %), declare lo que declare. Quita trabajo hasta caber., V4: el entrenamiento del 2026-11-04 dura unos 2148 s segun su contenido y el techo es 2100 s (35 minutos + 0 %), declare lo que declare. Quita trabajo hasta caber., V4: el entrenamiento del 2026-11-06 dura unos 2148 s segun su contenido y el techo es 2100 s (35 minutos + 0 %), declare lo que declare. Quita trabajo hasta caber.]"
+    },
+    {
+     "intento": "2",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  },
+  "reproducido": {
+   "origen": "AI",
+   "intentos": "2",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "FULL_BODY",
+     "minutos": "29",
+     "ejercicios": [
+      [
+       "853",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1135",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "988",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 9
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "FULL_BODY",
+     "minutos": "29",
+     "ejercicios": [
+      [
+       "1054",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1093",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1017",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 9
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "FULL_BODY",
+     "minutos": "29",
+     "ejercicios": [
+      [
+       "53",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "1117",
+       "DURATION",
+       "3",
+       "",
+       "120",
+       "60"
+      ],
+      [
+       "583",
+       "SETS_REPS",
+       "3",
+       "6",
+       "",
+       "150"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 9
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 1 de IA rechazado para el usuario 4: [V4: el entrenamiento del 2026-11-02 dura unos 2148 s segun su contenido y el techo es 2100 s (35 minutos + 0 %), declare lo que declare. Quita trabajo hasta caber., V4: el entrenamiento del 2026-11-04 dura unos 2148 s segun su contenido y el techo es 2100 s (35 minutos + 0 %), declare lo que declare. Quita trabajo hasta caber., V4: el entrenamiento del 2026-11-06 dura unos 2148 s segun su contenido y el techo es 2100 s (35 minutos + 0 %), declare lo que declare. Quita trabajo hasta caber.]"
+    },
+    {
+     "intento": "2",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  }
+ },
+ "O07": {
+  "identico": true,
+  "campos": {
+   "origen": true,
+   "intentos": true,
+   "politica": true,
+   "sesiones": true
+  },
+  "grabado": {
+   "origen": "AI",
+   "intentos": "1",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "UPPER_BODY",
+     "minutos": "12",
+     "ejercicios": [
+      [
+       "1097",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "114",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 4
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "LOWER_BODY",
+     "minutos": "15",
+     "ejercicios": [
+      [
+       "1114",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "1118",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "695",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 6
+    },
+    {
+     "fecha": "2026-11-05",
+     "enfoque": "UPPER_BODY",
+     "minutos": "12",
+     "ejercicios": [
+      [
+       "1155",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "119",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 4
+    },
+    {
+     "fecha": "2026-11-07",
+     "enfoque": "LOWER_BODY",
+     "minutos": "15",
+     "ejercicios": [
+      [
+       "144",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "147",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "294",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 6
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  },
+  "reproducido": {
+   "origen": "AI",
+   "intentos": "1",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "UPPER_BODY",
+     "minutos": "12",
+     "ejercicios": [
+      [
+       "1097",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "114",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 4
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "LOWER_BODY",
+     "minutos": "15",
+     "ejercicios": [
+      [
+       "1114",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "1118",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "695",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 6
+    },
+    {
+     "fecha": "2026-11-05",
+     "enfoque": "UPPER_BODY",
+     "minutos": "12",
+     "ejercicios": [
+      [
+       "1155",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "119",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 4
+    },
+    {
+     "fecha": "2026-11-07",
+     "enfoque": "LOWER_BODY",
+     "minutos": "15",
+     "ejercicios": [
+      [
+       "144",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "147",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "294",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 6
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  }
+ },
+ "O08": {
+  "identico": true,
+  "campos": {
+   "origen": true,
+   "intentos": true,
+   "politica": true,
+   "sesiones": true
+  },
+  "grabado": {
+   "origen": "AI",
+   "intentos": "3",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "UPPER_BODY",
+     "minutos": "21",
+     "ejercicios": [
+      [
+       "1097",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "509",
+       "SETS_REPS",
+       "2",
+       "15",
+       "",
+       "45"
+      ],
+      [
+       "853",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "1137",
+       "DURATION",
+       "2",
+       "",
+       "30",
+       "15"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 7
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "LOWER_BODY",
+     "minutos": "21",
+     "ejercicios": [
+      [
+       "939",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "294",
+       "SETS_REPS",
+       "2",
+       "15",
+       "",
+       "45"
+      ],
+      [
+       "853",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "1102",
+       "SETS_REPS",
+       "2",
+       "10",
+       "",
+       "30"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 7
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "UPPER_BODY",
+     "minutos": "21",
+     "ejercicios": [
+      [
+       "933",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "1320",
+       "SETS_REPS",
+       "2",
+       "15",
+       "",
+       "45"
+      ],
+      [
+       "1093",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "938",
+       "DURATION",
+       "2",
+       "",
+       "30",
+       "15"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 7
+    },
+    {
+     "fecha": "2026-11-07",
+     "enfoque": "LOWER_BODY",
+     "minutos": "21",
+     "ejercicios": [
+      [
+       "1112",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "294",
+       "SETS_REPS",
+       "2",
+       "15",
+       "",
+       "45"
+      ],
+      [
+       "253",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "1102",
+       "SETS_REPS",
+       "2",
+       "10",
+       "",
+       "30"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 7
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 1 de IA rechazado para el usuario 6: [V18: el ejercicio 853 se repite en dias consecutivos (2026-11-06 y 2026-11-07)., DIVISION: usa estas fechas y enfoques, que cumplen V13 y V18: 2026-11-02 UPPER_BODY, 2026-11-04 LOWER_BODY, 2026-11-06 UPPER_BODY, 2026-11-07 LOWER_BODY.]"
+    },
+    {
+     "intento": "2",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 2 de IA rechazado para el usuario 6: [V7: el ejercicio 1102 es SETS_REPS y le faltan series o repeticiones., V7: el ejercicio 1102 es SETS_REPS y le faltan series o repeticiones., V24: el ejercicio 1102 del 2026-11-04 no lleva la dosis de ninguna capacidad de GENERAL_FITNESS. Usa exactamente una de: [MOBILITY 2x10, descanso 30 s]., V24: el ejercicio 1102 del 2026-11-07 no lleva la dosis de ninguna capacidad de GENERAL_FITNESS. Usa exactamente una de: [MOBILITY 2x10, descanso 30 s].]"
+    },
+    {
+     "intento": "3",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  },
+  "reproducido": {
+   "origen": "AI",
+   "intentos": "3",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "UPPER_BODY",
+     "minutos": "21",
+     "ejercicios": [
+      [
+       "1097",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "509",
+       "SETS_REPS",
+       "2",
+       "15",
+       "",
+       "45"
+      ],
+      [
+       "853",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "1137",
+       "DURATION",
+       "2",
+       "",
+       "30",
+       "15"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 7
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "LOWER_BODY",
+     "minutos": "21",
+     "ejercicios": [
+      [
+       "939",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "294",
+       "SETS_REPS",
+       "2",
+       "15",
+       "",
+       "45"
+      ],
+      [
+       "853",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "1102",
+       "SETS_REPS",
+       "2",
+       "10",
+       "",
+       "30"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 7
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "UPPER_BODY",
+     "minutos": "21",
+     "ejercicios": [
+      [
+       "933",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "1320",
+       "SETS_REPS",
+       "2",
+       "15",
+       "",
+       "45"
+      ],
+      [
+       "1093",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "938",
+       "DURATION",
+       "2",
+       "",
+       "30",
+       "15"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 7
+    },
+    {
+     "fecha": "2026-11-07",
+     "enfoque": "LOWER_BODY",
+     "minutos": "21",
+     "ejercicios": [
+      [
+       "1112",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "294",
+       "SETS_REPS",
+       "2",
+       "15",
+       "",
+       "45"
+      ],
+      [
+       "253",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "1102",
+       "SETS_REPS",
+       "2",
+       "10",
+       "",
+       "30"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 7
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 1 de IA rechazado para el usuario 6: [V18: el ejercicio 853 se repite en dias consecutivos (2026-11-06 y 2026-11-07)., DIVISION: usa estas fechas y enfoques, que cumplen V13 y V18: 2026-11-02 UPPER_BODY, 2026-11-04 LOWER_BODY, 2026-11-06 UPPER_BODY, 2026-11-07 LOWER_BODY.]"
+    },
+    {
+     "intento": "2",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "SI",
+     "motivos": "Intento 2 de IA rechazado para el usuario 6: [V7: el ejercicio 1102 es SETS_REPS y le faltan series o repeticiones., V7: el ejercicio 1102 es SETS_REPS y le faltan series o repeticiones., V24: el ejercicio 1102 del 2026-11-04 no lleva la dosis de ninguna capacidad de GENERAL_FITNESS. Usa exactamente una de: [MOBILITY 2x10, descanso 30 s]., V24: el ejercicio 1102 del 2026-11-07 no lleva la dosis de ninguna capacidad de GENERAL_FITNESS. Usa exactamente una de: [MOBILITY 2x10, descanso 30 s].]"
+    },
+    {
+     "intento": "3",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  }
+ },
+ "O13": {
+  "identico": true,
+  "campos": {
+   "origen": true,
+   "intentos": true,
+   "politica": true,
+   "sesiones": true
+  },
+  "grabado": {
+   "origen": "AI",
+   "intentos": "1",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "FULL_BODY",
+     "minutos": "13",
+     "ejercicios": [
+      [
+       "1098",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "503",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 5
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "FULL_BODY",
+     "minutos": "19",
+     "ejercicios": [
+      [
+       "1114",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1073",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1101",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 8
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "FULL_BODY",
+     "minutos": "13",
+     "ejercicios": [
+      [
+       "1097",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1101",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 5
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  },
+  "reproducido": {
+   "origen": "AI",
+   "intentos": "1",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "FULL_BODY",
+     "minutos": "13",
+     "ejercicios": [
+      [
+       "1098",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "503",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 5
+    },
+    {
+     "fecha": "2026-11-04",
+     "enfoque": "FULL_BODY",
+     "minutos": "19",
+     "ejercicios": [
+      [
+       "1114",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1073",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1101",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "CORTA_RAZONABLE",
+     "ejercicios_trabajo": 3,
+     "series_efectivas": 8
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "FULL_BODY",
+     "minutos": "13",
+     "ejercicios": [
+      [
+       "1097",
+       "SETS_REPS",
+       "3",
+       "10",
+       "",
+       "90"
+      ],
+      [
+       "1101",
+       "SETS_REPS",
+       "2",
+       "13",
+       "",
+       "90"
+      ]
+     ],
+     "clase": "INSUFICIENTE",
+     "ejercicios_trabajo": 2,
+     "series_efectivas": 5
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  }
+ },
+ "O14": {
+  "identico": true,
+  "campos": {
+   "origen": true,
+   "intentos": true,
+   "politica": true,
+   "sesiones": true
+  },
+  "grabado": {
+   "origen": "AI",
+   "intentos": "1",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "UPPER_BODY",
+     "minutos": "27",
+     "ejercicios": [
+      [
+       "1054",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "253",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "988",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "357",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 10
+    },
+    {
+     "fecha": "2026-11-03",
+     "enfoque": "LOWER_BODY",
+     "minutos": "27",
+     "ejercicios": [
+      [
+       "853",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "1093",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "1017",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "1046",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 10
+    },
+    {
+     "fecha": "2026-11-05",
+     "enfoque": "UPPER_BODY",
+     "minutos": "27",
+     "ejercicios": [
+      [
+       "1054",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "253",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "1026",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "1023",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 10
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "LOWER_BODY",
+     "minutos": "27",
+     "ejercicios": [
+      [
+       "853",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "1093",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "791",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "1157",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 10
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  },
+  "reproducido": {
+   "origen": "AI",
+   "intentos": "1",
+   "politica": "PLAN-REV-2.0",
+   "sesiones": [
+    {
+     "fecha": "2026-11-02",
+     "enfoque": "UPPER_BODY",
+     "minutos": "27",
+     "ejercicios": [
+      [
+       "1054",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "253",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "988",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "357",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 10
+    },
+    {
+     "fecha": "2026-11-03",
+     "enfoque": "LOWER_BODY",
+     "minutos": "27",
+     "ejercicios": [
+      [
+       "853",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "1093",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "1017",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "1046",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 10
+    },
+    {
+     "fecha": "2026-11-05",
+     "enfoque": "UPPER_BODY",
+     "minutos": "27",
+     "ejercicios": [
+      [
+       "1054",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "253",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "1026",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "1023",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 10
+    },
+    {
+     "fecha": "2026-11-06",
+     "enfoque": "LOWER_BODY",
+     "minutos": "27",
+     "ejercicios": [
+      [
+       "853",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "1093",
+       "DURATION",
+       "3",
+       "",
+       "90",
+       "60"
+      ],
+      [
+       "791",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ],
+      [
+       "1157",
+       "SETS_REPS",
+       "2",
+       "8",
+       "",
+       "120"
+      ]
+     ],
+     "clase": "COMPLETA",
+     "ejercicios_trabajo": 4,
+     "series_efectivas": 10
+    }
+   ],
+   "intentos_ia": [
+    {
+     "intento": "1",
+     "resultado_proveedor": "RESPUESTA",
+     "rechazada_por_el_backend": "NO",
+     "motivos": ""
+    }
+   ]
+  }
+ }
+}
