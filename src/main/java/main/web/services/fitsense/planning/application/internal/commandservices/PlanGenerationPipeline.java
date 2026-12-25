@@ -15,6 +15,7 @@ import main.web.services.fitsense.planning.infrastructure.generation.ai.AiRetryF
 import main.web.services.fitsense.planning.infrastructure.generation.ai.PlazoDeGeneracion;
 import main.web.services.fitsense.planning.domain.services.FactibilidadGeneracionIA;
 import main.web.services.fitsense.planning.domain.services.AceptacionCalidadSesionIA;
+import main.web.services.fitsense.planning.domain.services.AceptacionDosisSemanalIA;
 import main.web.services.fitsense.planning.domain.services.SessionDurationEstimator;
 import main.web.services.fitsense.planning.infrastructure.generation.ai.ReplicateTrainingPlanGenerator;
 import org.slf4j.Logger;
@@ -93,6 +94,11 @@ public class PlanGenerationPipeline {
      * reglas, que es el respaldo y ya cumple el criterio por construccion.
      */
     private final AceptacionCalidadSesionIA.Modo calidadSesionIA;
+    /**
+     * V29 ({@code fitsense.ai.acceptance.weekly-dose}): dosis semanal objetivo de la propuesta de la IA cuando el
+     * motor de reglas demuestra que es factible. Por omision OFF: no se activa sin validarlo.
+     */
+    private final AceptacionCalidadSesionIA.Modo dosisSemanalIA;
     private static final SessionDurationEstimator ESTIMADOR = new SessionDurationEstimator();
 
     private final Clock reloj;
@@ -120,21 +126,40 @@ public class PlanGenerationPipeline {
                                   @org.springframework.beans.factory.annotation.Value(
                                           "${fitsense.ai.generate.feasibility-precheck:true}") boolean factibilidadPrevia,
                                   @org.springframework.beans.factory.annotation.Value(
-                                          "${fitsense.ai.acceptance.session-quality:OFF}") String calidadSesionIA) {
+                                          "${fitsense.ai.acceptance.session-quality:OFF}") String calidadSesionIA,
+                                  @org.springframework.beans.factory.annotation.Value(
+                                          "${fitsense.ai.acceptance.weekly-dose:OFF}") String dosisSemanalIA) {
         this(aiGenerator, ruleGenerator, validator, normalizer, new AirCircuitBreaker(), Clock.systemUTC(),
                 presupuestoSegundos, minimoPorIntentoSegundos, factibilidadPrevia,
-                AceptacionCalidadSesionIA.Modo.parse(calidadSesionIA));
-        log.info("Aceptacion de propuestas de la IA: criterio de calidad de sesion (V28, CalidadDosis) en modo {}",
-                this.calidadSesionIA);
+                AceptacionCalidadSesionIA.Modo.parse(calidadSesionIA), AceptacionDosisSemanalIA.parse(dosisSemanalIA));
+        log.info("Aceptacion de propuestas de la IA: criterio de calidad de sesion (V28, CalidadDosis) en modo {};"
+                + " dosis semanal objetivo factible (V29) en modo {}", this.calidadSesionIA, this.dosisSemanalIA);
         if (calidadSesionIA != null && !calidadSesionIA.isBlank()
                 && !calidadSesionIA.trim().equalsIgnoreCase(this.calidadSesionIA.name()))
             log.warn("fitsense.ai.acceptance.session-quality tiene un valor no reconocido; se aplica OFF."
+                    + " Valores validos: OFF, OBSERVE, ENFORCE");
+        if (dosisSemanalIA != null && !dosisSemanalIA.isBlank()
+                && !dosisSemanalIA.trim().equalsIgnoreCase(this.dosisSemanalIA.name()))
+            log.warn("fitsense.ai.acceptance.weekly-dose tiene un valor no reconocido; se aplica OFF."
                     + " Valores validos: OFF, OBSERVE, ENFORCE");
         log.info("Generacion con IA: presupuesto total {}, comprobacion previa de factibilidad {}",
                 presupuesto == null ? "desactivado (solo los limites por llamada)"
                         : presupuesto.toSeconds() + " s, sin empezar un intento con menos de "
                         + minimoPorIntento.toSeconds() + " s",
                 this.factibilidadPrevia ? "activa" : "apagada");
+    }
+
+    /** Pruebas y arneses anteriores a V29: V29 en OFF. */
+    public PlanGenerationPipeline(ReplicateTrainingPlanGenerator aiGenerator,
+                                  TrainingPlanGenerator ruleGenerator,
+                                  PlanDraftValidator validator,
+                                  PlanDraftNormalizer normalizer,
+                                  int presupuestoSegundos,
+                                  int minimoPorIntentoSegundos,
+                                  boolean factibilidadPrevia,
+                                  String calidadSesionIA) {
+        this(aiGenerator, ruleGenerator, validator, normalizer, presupuestoSegundos, minimoPorIntentoSegundos,
+                factibilidadPrevia, calidadSesionIA, null);
     }
 
     /** Con los valores por omision (pruebas). */
@@ -184,7 +209,24 @@ public class PlanGenerationPipeline {
                            int minimoPorIntentoSegundos,
                            boolean factibilidadPrevia,
                            AceptacionCalidadSesionIA.Modo calidadSesionIA) {
+        this(aiGenerator, ruleGenerator, validator, normalizer, breaker, reloj, presupuestoSegundos,
+                minimoPorIntentoSegundos, factibilidadPrevia, calidadSesionIA, AceptacionCalidadSesionIA.Modo.OFF);
+    }
+
+    /** Para pruebas: con los modos de V28 y de V29. */
+    PlanGenerationPipeline(ReplicateTrainingPlanGenerator aiGenerator,
+                           TrainingPlanGenerator ruleGenerator,
+                           PlanDraftValidator validator,
+                           PlanDraftNormalizer normalizer,
+                           AirCircuitBreaker breaker,
+                           Clock reloj,
+                           int presupuestoSegundos,
+                           int minimoPorIntentoSegundos,
+                           boolean factibilidadPrevia,
+                           AceptacionCalidadSesionIA.Modo calidadSesionIA,
+                           AceptacionCalidadSesionIA.Modo dosisSemanalIA) {
         this.calidadSesionIA = calidadSesionIA == null ? AceptacionCalidadSesionIA.Modo.OFF : calidadSesionIA;
+        this.dosisSemanalIA = dosisSemanalIA == null ? AceptacionCalidadSesionIA.Modo.OFF : dosisSemanalIA;
         this.aiGenerator = aiGenerator;
         this.ruleGenerator = ruleGenerator;
         this.validator = validator;
@@ -247,6 +289,7 @@ public class PlanGenerationPipeline {
         } else if (aiGenerator.isEnabled() && proveedorDisponible(context.userId())) {
             tiempos.motivo = "RECHAZOS";
             var plazo = presupuesto == null ? null : reloj.instant().plus(presupuesto);
+            var testigo = new TestigoDosis(context, durationToRepsDivisor);
             for (int attempt = 1; attempt <= AI_ATTEMPTS; attempt++) {
                 var restante = plazo == null ? null : Duration.between(reloj.instant(), plazo);
                 if (restante != null && restante.compareTo(minimoPorIntento) < 0) {
@@ -290,7 +333,7 @@ public class PlanGenerationPipeline {
                     long t1 = System.nanoTime();
                     try {
                         var draft = normalizer.normalize(aiGenerator.toDraft(output), context).draft();
-                        validarPropuestaIA(draft, context, durationToRepsDivisor, attempt);
+                        validarPropuestaIA(draft, context, durationToRepsDivisor, attempt, testigo);
                         breaker.registrarRespuestaDelProveedor();
                         registrarCobertura(draft, context);
                         tiempos.motivo = null;
@@ -375,7 +418,7 @@ public class PlanGenerationPipeline {
     }
 
     /**
-     * La validacion de siempre y, en la propuesta de la IA, el criterio V28. Con ENFORCE sus motivos se SUMAN a los
+     * La validacion de siempre y, en la propuesta de la IA, los criterios V28 y V29. Con ENFORCE sus motivos se SUMAN a los
      * del validador en una sola {@link InvalidPlanDraftException}, para que el reintento los corrija todos a la vez
      * con el mecanismo existente (propuesta anterior y motivos acumulados). Con OBSERVE solo se registra.
      * <p>
@@ -385,7 +428,94 @@ public class PlanGenerationPipeline {
      * insuficiente: en el peor caso se agotan los intentos y publica el motor de reglas, que no la produce.
      */
     private void validarPropuestaIA(PlanDraft draft, PlanGenerationContext context, int durationToRepsDivisor,
-                                    int attempt) {
+                                    int attempt, TestigoDosis testigo) {
+        var motivos = new ArrayList<String>(motivosV28(draft, context, attempt));
+        motivos.addAll(motivosV29(draft, context, attempt, testigo));
+        try {
+            validator.validate(draft, context, durationToRepsDivisor);
+        } catch (InvalidPlanDraftException e) {
+            if (motivos.isEmpty()) throw e;
+            var todos = new ArrayList<>(e.problems());
+            todos.addAll(motivos);
+            throw new InvalidPlanDraftException(todos);
+        }
+        if (!motivos.isEmpty()) throw new InvalidPlanDraftException(motivos);
+    }
+
+    /**
+     * V29 · el TESTIGO de factibilidad de la dosis semanal: el borrador del motor de reglas para el mismo contexto,
+     * solo si pasa el validador completo. Se calcula una vez por generacion y solo cuando una propuesta de la IA queda
+     * bajo su objetivo. Determinista, local y sin llamadas a la IA.
+     */
+    private final class TestigoDosis {
+        private final PlanGenerationContext context;
+        private final int divisor;
+        private boolean calculado;
+        private PlanDraft draft;
+
+        TestigoDosis(PlanGenerationContext context, int divisor) {
+            this.context = context;
+            this.divisor = divisor;
+        }
+
+        PlanDraft get() {
+            if (!calculado) {
+                calculado = true;
+                try {
+                    var d = ruleGenerator.generate(context, List.of());
+                    validator.validate(d, context, divisor);
+                    draft = d;
+                } catch (InvalidPlanDraftException e) {
+                    log.info("DOSIS_SEMANAL_IA user={} semana={} sin testigo: el borrador del motor de reglas no pasa"
+                            + " la validacion ({} motivos); no se exige la dosis objetivo", context.userId(),
+                            context.weekNumber(), e.problems().size());
+                } catch (RuntimeException e) {
+                    log.warn("DOSIS_SEMANAL_IA user={} semana={} sin testigo: {}; no se exige la dosis objetivo",
+                            context.userId(), context.weekNumber(), e.toString());
+                }
+            }
+            return draft;
+        }
+    }
+
+    /**
+     * V29 en la propuesta de la IA. ENFORCE: los grupos (y el aerobico) bajo su objetivo semanal que el testigo
+     * alcanza son motivos de rechazo; los que el testigo tampoco alcanza no se exigen. OBSERVE: solo se registra.
+     * FALLO CERRADO EN ENFORCE: si el criterio lanza o la propuesta no se puede evaluar, se rechaza con
+     * {@link AceptacionDosisSemanalIA#MOTIVO_NO_VERIFICABLE}. Un testigo que no se puede producir NO es un fallo: sin
+     * prueba de factibilidad no se exige nada.
+     */
+    private List<String> motivosV29(PlanDraft draft, PlanGenerationContext context, int attempt, TestigoDosis testigo) {
+        if (dosisSemanalIA == AceptacionCalidadSesionIA.Modo.OFF) return List.of();
+        AceptacionDosisSemanalIA.Evaluacion ev = null;
+        String noVerificada;
+        try {
+            ev = AceptacionDosisSemanalIA.evaluar(draft, context, ESTIMADOR, null);
+            if (AceptacionDosisSemanalIA.SIN_TESTIGO.equals(ev.noAplica()))
+                ev = AceptacionDosisSemanalIA.evaluar(draft, context, ESTIMADOR, testigo.get());
+            noVerificada = ev.noEvaluable();
+        } catch (RuntimeException e) {
+            noVerificada = "ERROR_INTERNO " + e.getClass().getSimpleName();
+            log.error("DOSIS_SEMANAL_IA user={} semana={} intento={} modo={} error interno del criterio: {}",
+                    context.userId(), context.weekNumber(), attempt, dosisSemanalIA, e.toString());
+        }
+        boolean enforce = dosisSemanalIA == AceptacionCalidadSesionIA.Modo.ENFORCE;
+        if (noVerificada != null) {
+            log.warn("DOSIS_SEMANAL_IA user={} semana={} intento={} modo={} no_verificable={} ({})",
+                    context.userId(), context.weekNumber(), attempt, dosisSemanalIA, noVerificada,
+                    enforce ? "rechaza" : "no rechaza");
+            return enforce ? List.of(AceptacionDosisSemanalIA.MOTIVO_NO_VERIFICABLE) : List.of();
+        }
+        if (ev.noAplica() != null && !AceptacionDosisSemanalIA.SIN_TESTIGO.equals(ev.noAplica())) return List.of();
+        if (ev.rechaza() || !ev.noFactibles().isEmpty() || AceptacionDosisSemanalIA.SIN_TESTIGO.equals(ev.noAplica()))
+            log.warn("DOSIS_SEMANAL_IA user={} semana={} intento={} modo={} exigibles={} no_factibles={}{} ({})",
+                    context.userId(), context.weekNumber(), attempt, dosisSemanalIA, ev.exigibles(), ev.noFactibles(),
+                    ev.noAplica() == null ? "" : " sin_testigo", ev.rechaza() && enforce ? "rechaza" : "no rechaza");
+        return enforce ? ev.problemas() : List.of();
+    }
+
+    /** V28 en la propuesta de la IA (motivos de rechazo; vacio si no rechaza). */
+    private List<String> motivosV28(PlanDraft draft, PlanGenerationContext context, int attempt) {
         var motivos = List.<String>of();
         if (calidadSesionIA != AceptacionCalidadSesionIA.Modo.OFF) {
             AceptacionCalidadSesionIA.Evaluacion calidad = null;
@@ -416,15 +546,7 @@ public class PlanGenerationPipeline {
                 motivos = List.of();
             }
         }
-        try {
-            validator.validate(draft, context, durationToRepsDivisor);
-        } catch (InvalidPlanDraftException e) {
-            if (motivos.isEmpty()) throw e;
-            var todos = new ArrayList<>(e.problems());
-            todos.addAll(motivos);
-            throw new InvalidPlanDraftException(todos);
-        }
-        if (!motivos.isEmpty()) throw new InvalidPlanDraftException(motivos);
+        return motivos;
     }
 
     /**

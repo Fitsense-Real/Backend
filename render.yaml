@@ -47,9 +47,15 @@ services:
         value: https://api.replicate.com/v1/models/openai/gpt-5.6-luna/predictions
       - key: FITSENSE_AI_MODEL
         value: gpt-5.6-luna
-      # V28 solo observa (registra CALIDAD_SESION_IA y no rechaza). ENFORCE solo tras su validacion.
+      # V28 (sesion insuficiente) y V29 (dosis semanal objetivo cuando es factible) en ENFORCE para validarlos juntos
+      # en staging (orden del 25/12/2026): rechazan la propuesta de la IA y piden la correccion con el reintento; si no
+      # se corrige, publica el motor de reglas. Sin efecto mientras FITSENSE_AI_ENABLED sea "false". V29 sin V28 no se
+      # activa (docs/FitSense/dosis_semanal_objetivo_ia/evaluacion_pareada/01_RESULTADOS.md en generation). Volver a
+      # OBSERVE/OFF es solo cambiar estos valores. Produccion (Railway) no lee este archivo: alli siguen en OFF.
       - key: FITSENSE_AI_SESSION_QUALITY
-        value: OBSERVE
+        value: ENFORCE
+      - key: FITSENSE_AI_WEEKLY_DOSE
+        value: ENFORCE
       # Sonda gratuita de la ficha del modelo tambien al arrancar (GET, nunca POST). Solo actua con la IA utilizable.
       - key: FITSENSE_AI_AVAILABILITY_PROBE_ON_STARTUP
         value: "true"
