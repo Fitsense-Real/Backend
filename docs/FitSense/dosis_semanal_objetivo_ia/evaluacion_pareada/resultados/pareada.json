@@ -1,0 +1,1223 @@
+{
+ "filas": [
+  {
+   "celda": "R1_B_G",
+   "perfil": "O01",
+   "deficit_factible": true,
+   "exigibles_intento1": "shoulders",
+   "no_factibles_intento1": "",
+   "rechazos_v29": 1,
+   "off": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders"
+    ],
+    "aer": 0,
+    "pct_m": [
+     57.8,
+     29.6,
+     57.8
+    ]
+   },
+   "enforce_real": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "aer": 0,
+    "pct_m": [
+     65.6,
+     37.3,
+     65.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": []
+   }
+  },
+  {
+   "celda": "R1_B_G",
+   "perfil": "O04",
+   "deficit_factible": true,
+   "exigibles_intento1": "shoulders, upper arms, aerobico",
+   "no_factibles_intento1": "",
+   "rechazos_v29": 1,
+   "off": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders",
+     "upper arms"
+    ],
+    "aer": 30,
+    "pct_m": [
+     54.7,
+     54.7,
+     54.7,
+     54.7,
+     53.3
+    ]
+   },
+   "enforce_real": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "aer": 60,
+    "pct_m": [
+     79.7,
+     72.7,
+     72.7,
+     86.7,
+     71.3
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": []
+   }
+  },
+  {
+   "celda": "R1_B_G",
+   "perfil": "O05",
+   "deficit_factible": false,
+   "exigibles_intento1": "",
+   "no_factibles_intento1": "back, chest, shoulders, upper arms",
+   "rechazos_v29": 0,
+   "off": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "chest",
+     "shoulders",
+     "upper arms"
+    ],
+    "aer": 0,
+    "pct_m": [
+     55.0,
+     56.5,
+     55.0,
+     56.5
+    ]
+   },
+   "enforce_real": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "chest",
+     "shoulders",
+     "upper arms"
+    ],
+    "aer": 0,
+    "pct_m": [
+     55.0,
+     56.5,
+     55.0,
+     56.5
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "chest",
+     "shoulders",
+     "upper arms"
+    ]
+   }
+  },
+  {
+   "celda": "R1_B_G",
+   "perfil": "O06",
+   "deficit_factible": false,
+   "exigibles_intento1": "",
+   "no_factibles_intento1": "back, shoulders, aerobico",
+   "rechazos_v29": 0,
+   "off": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "aer": 18,
+    "pct_m": [
+     76.6,
+     76.6,
+     76.6
+    ]
+   },
+   "enforce_real": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "aer": 18,
+    "pct_m": [
+     76.6,
+     76.6,
+     76.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ]
+   }
+  },
+  {
+   "celda": "R1_B_G",
+   "perfil": "O07",
+   "deficit_factible": false,
+   "exigibles_intento1": "",
+   "no_factibles_intento1": "",
+   "rechazos_v29": 0,
+   "off": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "aer": 0,
+    "pct_m": [
+     37.2,
+     38.4,
+     37.2,
+     38.4
+    ]
+   },
+   "enforce_real": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "aer": 0,
+    "pct_m": [
+     37.2,
+     38.4,
+     37.2,
+     38.4
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": []
+   }
+  },
+  {
+   "celda": "R1_B_G",
+   "perfil": "O08",
+   "deficit_factible": true,
+   "exigibles_intento1": "back, shoulders",
+   "no_factibles_intento1": "aerobico",
+   "rechazos_v29": 3,
+   "off": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "aer": 18,
+    "pct_m": [
+     69.3,
+     69.3,
+     69.3,
+     69.3
+    ]
+   },
+   "enforce_real": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [],
+    "aer": 18,
+    "pct_m": [
+     91.8,
+     82.0,
+     90.0,
+     78.3
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": []
+   }
+  },
+  {
+   "celda": "R1_B_G",
+   "perfil": "O13",
+   "deficit_factible": true,
+   "exigibles_intento1": "back, shoulders",
+   "no_factibles_intento1": "",
+   "rechazos_v29": 1,
+   "off": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "aer": 0,
+    "pct_m": [
+     40.5,
+     37.7,
+     37.7
+    ]
+   },
+   "enforce_real": {
+    "origen": "AI",
+    "intentos": 3,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "aer": 0,
+    "pct_m": [
+     52.2,
+     49.3,
+     49.3
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": []
+   }
+  },
+  {
+   "celda": "R1_B_G",
+   "perfil": "O14",
+   "deficit_factible": true,
+   "exigibles_intento1": "shoulders, upper arms, aerobico",
+   "no_factibles_intento1": "",
+   "rechazos_v29": 1,
+   "off": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders",
+     "upper arms"
+    ],
+    "aer": 36,
+    "pct_m": [
+     66.5,
+     57.0,
+     66.5,
+     57.0
+    ]
+   },
+   "enforce_real": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "aer": 45,
+    "pct_m": [
+     85.5,
+     75.8,
+     85.5,
+     75.8
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": []
+   }
+  },
+  {
+   "celda": "R1_B_P",
+   "perfil": "O19",
+   "deficit_factible": false,
+   "exigibles_intento1": "",
+   "no_factibles_intento1": "back, shoulders, aerobico",
+   "rechazos_v29": 0,
+   "off": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "aer": 36,
+    "pct_m": [
+     71.6,
+     71.6,
+     71.6
+    ]
+   },
+   "enforce_real": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "aer": 36,
+    "pct_m": [
+     71.6,
+     71.6,
+     71.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ]
+   }
+  },
+  {
+   "celda": "R1_B_P",
+   "perfil": "O20",
+   "deficit_factible": true,
+   "exigibles_intento1": "back, shoulders",
+   "no_factibles_intento1": "",
+   "rechazos_v29": 1,
+   "off": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "aer": 0,
+    "pct_m": [
+     63.3,
+     48.0,
+     63.3
+    ]
+   },
+   "enforce_real": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "aer": 0,
+    "pct_m": [
+     78.9,
+     48.0,
+     63.3
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": []
+   }
+  },
+  {
+   "celda": "R2_B_G",
+   "perfil": "O01",
+   "deficit_factible": true,
+   "exigibles_intento1": "shoulders",
+   "no_factibles_intento1": "",
+   "rechazos_v29": 1,
+   "off": {
+    "origen": "AI",
+    "intentos": 3,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "aer": 0,
+    "pct_m": [
+     54.0,
+     54.0,
+     54.0
+    ]
+   },
+   "enforce_real": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "aer": 0,
+    "pct_m": [
+     57.8,
+     54.0,
+     57.8
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "AI",
+    "intentos": 3,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": []
+   }
+  },
+  {
+   "celda": "R2_B_G",
+   "perfil": "O04",
+   "deficit_factible": true,
+   "exigibles_intento1": "chest, upper arms, aerobico",
+   "no_factibles_intento1": "",
+   "rechazos_v29": 2,
+   "off": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "chest",
+     "upper arms"
+    ],
+    "aer": 30,
+    "pct_m": [
+     54.7,
+     54.7,
+     60.9,
+     54.7,
+     55.2
+    ]
+   },
+   "enforce_real": {
+    "origen": "AI",
+    "intentos": 3,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "aer": 60,
+    "pct_m": [
+     90.7,
+     79.7,
+     81.7,
+     90.7,
+     73.2
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": []
+   }
+  },
+  {
+   "celda": "R2_B_G",
+   "perfil": "O05",
+   "deficit_factible": true,
+   "exigibles_intento1": "upper legs",
+   "no_factibles_intento1": "back, chest, shoulders, upper arms",
+   "rechazos_v29": 1,
+   "off": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "chest",
+     "shoulders",
+     "upper arms",
+     "upper legs"
+    ],
+    "aer": 0,
+    "pct_m": [
+     41.3,
+     47.0,
+     41.3,
+     33.3
+    ]
+   },
+   "enforce_real": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "chest",
+     "shoulders",
+     "upper arms"
+    ],
+    "aer": 0,
+    "pct_m": [
+     41.3,
+     47.0,
+     41.3,
+     42.0
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "chest",
+     "shoulders",
+     "upper arms"
+    ]
+   }
+  },
+  {
+   "celda": "R2_B_G",
+   "perfil": "O06",
+   "deficit_factible": false,
+   "exigibles_intento1": "",
+   "no_factibles_intento1": "shoulders, upper legs, aerobico",
+   "rechazos_v29": 0,
+   "off": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders",
+     "upper legs"
+    ],
+    "aer": 36,
+    "pct_m": [
+     82.6,
+     82.6,
+     82.6
+    ]
+   },
+   "enforce_real": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders",
+     "upper legs"
+    ],
+    "aer": 36,
+    "pct_m": [
+     82.6,
+     82.6,
+     82.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders",
+     "upper legs"
+    ]
+   }
+  },
+  {
+   "celda": "R2_B_G",
+   "perfil": "O07",
+   "deficit_factible": true,
+   "exigibles_intento1": "shoulders, upper arms",
+   "no_factibles_intento1": "",
+   "rechazos_v29": 1,
+   "off": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders",
+     "upper arms"
+    ],
+    "aer": 0,
+    "pct_m": [
+     23.2,
+     30.8,
+     23.2,
+     30.8
+    ]
+   },
+   "enforce_real": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "aer": 0,
+    "pct_m": [
+     38.4,
+     30.8,
+     38.4,
+     30.8
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": []
+   }
+  },
+  {
+   "celda": "R2_B_G",
+   "perfil": "O08",
+   "deficit_factible": true,
+   "exigibles_intento1": "back, shoulders",
+   "no_factibles_intento1": "aerobico",
+   "rechazos_v29": 2,
+   "off": {
+    "origen": "AI",
+    "intentos": 3,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "aer": 18,
+    "pct_m": [
+     69.3,
+     70.2,
+     69.3,
+     70.2
+    ]
+   },
+   "enforce_real": {
+    "origen": "AI",
+    "intentos": 3,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [],
+    "aer": 18,
+    "pct_m": [
+     92.7,
+     70.2,
+     92.7,
+     70.2
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": []
+   }
+  },
+  {
+   "celda": "R2_B_G",
+   "perfil": "O13",
+   "deficit_factible": true,
+   "exigibles_intento1": "back, shoulders",
+   "no_factibles_intento1": "",
+   "rechazos_v29": 1,
+   "off": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "aer": 0,
+    "pct_m": [
+     22.2,
+     31.3,
+     22.2
+    ]
+   },
+   "enforce_real": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "aer": 0,
+    "pct_m": [
+     33.8,
+     43.0,
+     33.8
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": []
+   }
+  },
+  {
+   "celda": "R2_B_G",
+   "perfil": "O14",
+   "deficit_factible": true,
+   "exigibles_intento1": "back, shoulders, upper arms, aerobico",
+   "no_factibles_intento1": "",
+   "rechazos_v29": 1,
+   "off": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders",
+     "upper arms"
+    ],
+    "aer": 36,
+    "pct_m": [
+     66.5,
+     66.5,
+     66.5,
+     66.5
+    ]
+   },
+   "enforce_real": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "aer": 45,
+    "pct_m": [
+     85.5,
+     85.3,
+     85.5,
+     85.3
+    ],
+    "v4": [
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": []
+   }
+  },
+  {
+   "celda": "R2_B_P",
+   "perfil": "O19",
+   "deficit_factible": false,
+   "exigibles_intento1": "",
+   "no_factibles_intento1": "back, shoulders, aerobico",
+   "rechazos_v29": 0,
+   "off": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "aer": 36,
+    "pct_m": [
+     99.2,
+     99.2,
+     99.2
+    ]
+   },
+   "enforce_real": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ],
+    "aer": 36,
+    "pct_m": [
+     99.2,
+     99.2,
+     99.2
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "AI",
+    "intentos": 1,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "back",
+     "shoulders"
+    ]
+   }
+  },
+  {
+   "celda": "R2_B_P",
+   "perfil": "O20",
+   "deficit_factible": true,
+   "exigibles_intento1": "shoulders",
+   "no_factibles_intento1": "",
+   "rechazos_v29": 1,
+   "off": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_LIMITADA",
+    "bajo": [
+     "shoulders"
+    ],
+    "aer": 0,
+    "pct_m": [
+     39.6,
+     48.0,
+     39.6
+    ]
+   },
+   "enforce_real": {
+    "origen": "AI",
+    "intentos": 2,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": [],
+    "aer": 0,
+    "pct_m": [
+     47.3,
+     54.9,
+     39.6
+    ],
+    "v4": [
+     true,
+     true,
+     true
+    ]
+   },
+   "enforce_peor": {
+    "origen": "RULE_ENGINE",
+    "intentos": 4,
+    "estado": "DOSIS_OBJETIVO",
+    "bajo": []
+   }
+  }
+ ],
+ "reales": [
+  {
+   "n": "2",
+   "id_real": "zbeybcjvc1rzt0d2nbmvvnzf7w",
+   "estado": "succeeded",
+   "predict_time_s": "16.20221",
+   "total_time_s": "16.284796",
+   "espera_s": "17.3",
+   "sha256_prompt": "99b6bd77daa96a199c43eddd12fe6c7d86750508aba3b3b6ca2964e69fc0cb34",
+   "error": "",
+   "cota_usd_acumulada": "0.2258",
+   "celda": "R1_B_G"
+  },
+  {
+   "n": "4",
+   "id_real": "e1qwzrd7w1rzy0d2nbmvwteb14",
+   "estado": "succeeded",
+   "predict_time_s": "29.943112",
+   "total_time_s": "30.025694",
+   "espera_s": "32.5",
+   "sha256_prompt": "ad0687a14b65a2441d48a9d77e35774111cda9fd1edc2f996f8b08a5db033721",
+   "error": "",
+   "cota_usd_acumulada": "0.4777",
+   "celda": "R1_B_G"
+  },
+  {
+   "n": "13",
+   "id_real": "ynhh7macgsrzt0d2nbn9654k7c",
+   "estado": "succeeded",
+   "predict_time_s": "20.129566",
+   "total_time_s": "20.240344",
+   "espera_s": "23.3",
+   "sha256_prompt": "e68b55579dc3415724b02c0e6320ee31a9c3b57e1628a4b1cf63562d1fa8088d",
+   "error": "",
+   "cota_usd_acumulada": "0.6479",
+   "celda": "R1_B_G"
+  },
+  {
+   "n": "14",
+   "id_real": "s4cj95x5r5rzy0d2nbnb3s9dbm",
+   "estado": "succeeded",
+   "predict_time_s": "35.357836",
+   "total_time_s": "35.420078",
+   "espera_s": "35.6",
+   "sha256_prompt": "f5db106ad8fa17e531a9cda6da69339d2af7541d9fae27f335cc3b7a43fbe066",
+   "error": "",
+   "cota_usd_acumulada": "0.8196",
+   "celda": "R1_B_G"
+  },
+  {
+   "n": "16",
+   "id_real": "w1jn8qhs0drzt0d2nbntmapsk8",
+   "estado": "succeeded",
+   "predict_time_s": "36.225518",
+   "total_time_s": "36.290413",
+   "espera_s": "38.8",
+   "sha256_prompt": "5375c855b5ae906fb6a949b3f22eacaa5e0fc370091cc826cdf8eea5952cfa87",
+   "error": "",
+   "cota_usd_acumulada": "0.9694",
+   "celda": "R1_B_G"
+  },
+  {
+   "n": "17",
+   "id_real": "443csypeydrzt0d2nbnv4c0ne0",
+   "estado": "succeeded",
+   "predict_time_s": "31.612994",
+   "total_time_s": "31.722402",
+   "espera_s": "32.2",
+   "sha256_prompt": "d66a2185f71cf7335a7ad46109ebd1fb2c43c0680ad6b84a944c7ee5b2136430",
+   "error": "",
+   "cota_usd_acumulada": "1.1209",
+   "celda": "R1_B_G"
+  },
+  {
+   "n": "19",
+   "id_real": "pd1g76akg5rzw0d2nbp9ztekp4",
+   "estado": "succeeded",
+   "predict_time_s": "17.163122",
+   "total_time_s": "17.226217",
+   "espera_s": "19.8",
+   "sha256_prompt": "e8f85c4faccf3a4ffe9d7f84002c6c0a762108544b4a67c5295bb6555f243472",
+   "error": "",
+   "cota_usd_acumulada": "1.2921",
+   "celda": "R1_B_G"
+  },
+  {
+   "n": "4",
+   "id_real": "cbw7hq1senrzy0d2nbpvqmbrnc",
+   "estado": "succeeded",
+   "predict_time_s": "24.129553",
+   "total_time_s": "24.311228",
+   "espera_s": "26.5",
+   "sha256_prompt": "8d299995171e3fa70d3a327963fff8eacf1001167b36d21f6174dc331c74775c",
+   "error": "",
+   "cota_usd_acumulada": "0.212",
+   "celda": "R1_B_P"
+  },
+  {
+   "n": "2",
+   "id_real": "1t6vyd1801rzy0d2nbq8bbbhc4",
+   "estado": "succeeded",
+   "predict_time_s": "38.073388",
+   "total_time_s": "38.146119",
+   "espera_s": "39.6",
+   "sha256_prompt": "ff58ca5a5b42bea481b3da2672c4829524bb77d396efdb7b441d96d7728fffba",
+   "error": "",
+   "cota_usd_acumulada": "0.2264",
+   "celda": "R2_B_G"
+  },
+  {
+   "n": "4",
+   "id_real": "2xq6daeb6nrzw0d2nbq8k1np90",
+   "estado": "succeeded",
+   "predict_time_s": "33.691417",
+   "total_time_s": "33.822568",
+   "espera_s": "36.2",
+   "sha256_prompt": "63c849cc80020962fbf7065520deeba5597096ae6952a0eee57d3bc462a64486",
+   "error": "",
+   "cota_usd_acumulada": "0.4784",
+   "celda": "R2_B_G"
+  },
+  {
+   "n": "5",
+   "id_real": "vj649wjt1hrzr0d2nbqt2cy3hw",
+   "estado": "succeeded",
+   "predict_time_s": "29.603175",
+   "total_time_s": "29.677494",
+   "espera_s": "32.9",
+   "sha256_prompt": "643314c6a71a043bc1fe13ead53f33f78b2c38538264c3f622816f912de60fcc",
+   "error": "",
+   "cota_usd_acumulada": "0.7341",
+   "celda": "R2_B_G"
+  },
+  {
+   "n": "8",
+   "id_real": "sfczqyq6txrzt0d2nbqtc9nwbw",
+   "estado": "succeeded",
+   "predict_time_s": "15.080846",
+   "total_time_s": "15.146971",
+   "espera_s": "16.4",
+   "sha256_prompt": "d987afd399ff6c89ca9cffd547a21b00a59860d49813f68328089bbce971c407",
+   "error": "",
+   "cota_usd_acumulada": "0.8925",
+   "celda": "R2_B_G"
+  },
+  {
+   "n": "14",
+   "id_real": "35bv2qhrksrzt0d2nbrb8zz67r",
+   "estado": "succeeded",
+   "predict_time_s": "16.892236",
+   "total_time_s": "16.969841",
+   "espera_s": "19.6",
+   "sha256_prompt": "24b533c94d7bb6834e8e6a6626ffd50ccb9747983ddad3a4f67c12c6439cd4e9",
+   "error": "",
+   "cota_usd_acumulada": "1.0668",
+   "celda": "R2_B_G"
+  },
+  {
+   "n": "16",
+   "id_real": "mvymx9mcbxrzt0d2nbr88hw2gm",
+   "estado": "succeeded",
+   "predict_time_s": "21.437479",
+   "total_time_s": "21.508661",
+   "espera_s": "23.0",
+   "sha256_prompt": "4b84964da37f3b1362f25ede81b13e4ce485ca51c2362775d1208343d30b4cf7",
+   "error": "",
+   "cota_usd_acumulada": "1.2373",
+   "celda": "R2_B_G"
+  },
+  {
+   "n": "17",
+   "id_real": "bkcearz5bhrzy0d2nbr9nq9mqw",
+   "estado": "succeeded",
+   "predict_time_s": "32.531769",
+   "total_time_s": "32.595939",
+   "espera_s": "35.4",
+   "sha256_prompt": "7bf23be15f8a233f3d5b67e2b97ff03788088c42a6bb56549bdbacdc29a38035",
+   "error": "",
+   "cota_usd_acumulada": "1.4093",
+   "celda": "R2_B_G"
+  },
+  {
+   "n": "19",
+   "id_real": "1r1w58kq2xrzw0d2nbrr60j55c",
+   "estado": "succeeded",
+   "predict_time_s": "22.346548",
+   "total_time_s": "22.393042",
+   "espera_s": "22.7",
+   "sha256_prompt": "9776e934314655bbb36c76c12b7a9508dc0a857e1517d8157e8df3e70d6222d0",
+   "error": "",
+   "cota_usd_acumulada": "1.5575",
+   "celda": "R2_B_G"
+  },
+  {
+   "n": "21",
+   "id_real": "k3xcrbenqsrzy0d2nbrtg61rp0",
+   "estado": "succeeded",
+   "predict_time_s": "24.272278",
+   "total_time_s": "24.339581",
+   "espera_s": "26.2",
+   "sha256_prompt": "764d676e4752a86b7726c893716b0b518be12c3425f4f6ab90fb5a2f6675adc8",
+   "error": "",
+   "cota_usd_acumulada": "1.7294",
+   "celda": "R2_B_G"
+  },
+  {
+   "n": "4",
+   "id_real": "0xha9pre99rzr0d2nbsty1x6jw",
+   "estado": "succeeded",
+   "predict_time_s": "24.819127",
+   "total_time_s": "24.905895",
+   "espera_s": "26.7",
+   "sha256_prompt": "af53646efd1f8dc876437fbf3043efc90939add4d1083733a8e348734ce0b868",
+   "error": "",
+   "cota_usd_acumulada": "0.21",
+   "celda": "R2_B_P"
+  }
+ ]
+}

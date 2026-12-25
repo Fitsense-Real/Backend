@@ -1,0 +1,28 @@
+generaciones semana 1: 20 | con deficit factible en el intento 1: 14
+R1_B_G  O01 FACT  off AI         /1 DOSIS_LIMITADA | real AI         /2 DOSIS_OBJETIVO bajo=[] | peor RULE_ENGINE/4 DOSIS_OBJETIVO
+R1_B_G  O04 FACT  off AI         /1 DOSIS_LIMITADA | real AI         /2 DOSIS_OBJETIVO bajo=[] | peor RULE_ENGINE/4 DOSIS_OBJETIVO
+R1_B_G  O05 -     off AI         /1 DOSIS_LIMITADA | real AI         /1 DOSIS_LIMITADA bajo=['back', 'chest', 'shoulders', 'upper arms'] | peor AI/1 DOSIS_LIMITADA
+R1_B_G  O06 -     off AI         /2 DOSIS_LIMITADA | real AI         /2 DOSIS_LIMITADA bajo=['back', 'shoulders'] | peor AI/2 DOSIS_LIMITADA
+R1_B_G  O07 -     off AI         /1 DOSIS_OBJETIVO | real AI         /1 DOSIS_OBJETIVO bajo=[] | peor AI/1 DOSIS_OBJETIVO
+R1_B_G  O08 FACT  off AI         /1 DOSIS_LIMITADA | real RULE_ENGINE/4 DOSIS_LIMITADA bajo=[] | peor RULE_ENGINE/4 DOSIS_LIMITADA
+R1_B_G  O13 FACT  off AI         /2 DOSIS_LIMITADA | real AI         /3 DOSIS_OBJETIVO bajo=[] | peor RULE_ENGINE/4 DOSIS_OBJETIVO
+R1_B_G  O14 FACT  off AI         /2 DOSIS_LIMITADA | real AI         /2 DOSIS_OBJETIVO bajo=[] | peor RULE_ENGINE/4 DOSIS_OBJETIVO
+R1_B_P  O19 -     off AI         /1 DOSIS_LIMITADA | real AI         /1 DOSIS_LIMITADA bajo=['back', 'shoulders'] | peor AI/1 DOSIS_LIMITADA
+R1_B_P  O20 FACT  off AI         /1 DOSIS_LIMITADA | real AI         /2 DOSIS_OBJETIVO bajo=[] | peor RULE_ENGINE/4 DOSIS_OBJETIVO
+R2_B_G  O01 FACT  off AI         /3 DOSIS_OBJETIVO | real AI         /2 DOSIS_OBJETIVO bajo=[] | peor AI/3 DOSIS_OBJETIVO
+R2_B_G  O04 FACT  off AI         /1 DOSIS_LIMITADA | real AI         /3 DOSIS_OBJETIVO bajo=[] | peor RULE_ENGINE/4 DOSIS_OBJETIVO
+R2_B_G  O05 FACT  off AI         /1 DOSIS_LIMITADA | real AI         /2 DOSIS_LIMITADA bajo=['back', 'chest', 'shoulders', 'upper arms'] | peor RULE_ENGINE/4 DOSIS_LIMITADA
+R2_B_G  O06 -     off AI         /2 DOSIS_LIMITADA | real AI         /2 DOSIS_LIMITADA bajo=['back', 'shoulders', 'upper legs'] | peor AI/2 DOSIS_LIMITADA
+R2_B_G  O07 FACT  off AI         /1 DOSIS_LIMITADA | real AI         /2 DOSIS_OBJETIVO bajo=[] | peor RULE_ENGINE/4 DOSIS_OBJETIVO
+R2_B_G  O08 FACT  off AI         /3 DOSIS_LIMITADA | real AI         /3 DOSIS_LIMITADA bajo=[] | peor RULE_ENGINE/4 DOSIS_LIMITADA
+R2_B_G  O13 FACT  off AI         /1 DOSIS_LIMITADA | real AI         /2 DOSIS_OBJETIVO bajo=[] | peor RULE_ENGINE/4 DOSIS_OBJETIVO
+R2_B_G  O14 FACT  off AI         /1 DOSIS_LIMITADA | real AI         /2 DOSIS_OBJETIVO bajo=[] | peor RULE_ENGINE/4 DOSIS_OBJETIVO
+R2_B_P  O19 -     off AI         /1 DOSIS_LIMITADA | real AI         /1 DOSIS_LIMITADA bajo=['back', 'shoulders'] | peor AI/1 DOSIS_LIMITADA
+R2_B_P  O20 FACT  off AI         /2 DOSIS_LIMITADA | real AI         /2 DOSIS_OBJETIVO bajo=[] | peor RULE_ENGINE/4 DOSIS_OBJETIVO
+DOSIS_OBJETIVO  off 2  real 12  peor 12  (de 20)
+con deficit factible (14): IA corrige 13 | motor de reglas 1 | IA sin rechazo final? 2
+  de ellas DOSIS_OBJETIVO real: 11
+V4 (<=100%% minutos) en real: True max pct 99.2
+mediana % minutos por sesion: off 55.1 real 71.4
+reales 18 ok 18 predict_time med 24.5 max 38.1  espera med 26.6 max 39.6
+cota USD total 3.444
