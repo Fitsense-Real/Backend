@@ -44,9 +44,32 @@ La prueba en seco (con la IA que no corrige) daba 28.
 | La IA corrige al **segundo** reintento | **3** (R2 O04 y R2 O08 corrigieron en parte y luego del todo; en R1 O13, V23 rechazó la corrección por cobertura LOWER_HIP y Luna la arregló) |
 | Termina en el **motor de reglas** | **1** (R1 O08: corrigió hombros, pero no espalda en tres intentos) |
 | Total que publica la IA tras corregir | **13/14 (93 %)** |
-| De ellas, en `DOSIS_OBJETIVO` | 11. Las otras 3 (R2 O05, R2 O08 y R1 O08 por el motor) solo conservan déficits **no factibles**, según el testigo del motor de reglas: el aeróbico de O08 y el tren superior de O05 |
+| Terminan en `DOSIS_OBJETIVO` | **11** (todas de la IA) |
+| Terminan en `DOSIS_LIMITADA` | **3**: R2 O05 y R2 O08 (IA) y R1 O08 (motor de reglas). Solo conservan déficits **no factibles** según el testigo del motor de reglas: el aeróbico de O08 y el tren superior de O05 |
 
 Ningún plan publicado tras V29 queda con un déficit factible. Las 6 generaciones sin déficit factible (O05 R1, O06 ×2, O07 R1 y O19 ×2) son idénticas al brazo OFF.
+
+### Conciliación de 12/20 en objetivo con los «3 por debajo» (corrección del 25/12/2026)
+
+La versión anterior de esta sección tenía dos defectos de redacción. Los datos y las métricas no cambian.
+
+1. Los «3 por debajo» se referían **solo a las 14 generaciones con déficit factible**, no a las 20. Omitía las 5 generaciones sin déficit factible que tampoco alcanzan el objetivo.
+2. Decía «de ellas, en `DOSIS_OBJETIVO`: 11; las otras 3…» como si las 3 formasen parte de las 13 que publica la IA. Una de las 3 (R1 O08) es del motor de reglas. Las 13 de la IA son 11 en objetivo y 2 limitadas.
+
+| Grupo (semana 1, ENFORCE con Luna real) | n | `DOSIS_OBJETIVO` | `DOSIS_LIMITADA` (solo déficits no factibles) |
+|---|---|---|---|
+| Con déficit factible en el primer intento | 14 | 11 | 3: R1 O08 (motor), R2 O05, R2 O08 |
+| Sin déficit factible en el primer intento | 6 | 1: R1 O07 | 5: R1 O05, R1 O06, R2 O06, R1 O19, R2 O19 |
+| **Total** | **20** | **12** | **8** |
+
+Los 8 planes limitados lo están solo por grupos o minutos aeróbicos que **el motor de reglas tampoco alcanza** con ese catálogo, esos días y esos minutos. Son estos:
+
+- O05: tren superior;
+- O06: espalda, hombros, piernas y aeróbico;
+- O08: aeróbico;
+- O19: espalda, hombros y aeróbico.
+
+V29, por diseño, no los exige. La fuente es `resultados/pareada.json`: `estado`, `bajo` y `no_factibles_intento1` por generación. En R2 O06, la espalda aparece como no factible en el segundo intento, según la línea V29 de `resultados/celdas/R2_B_G_v29_y_tiempos.log`.
 
 ## 3. Oráculo integral v1.5 (sin cambios)
 
