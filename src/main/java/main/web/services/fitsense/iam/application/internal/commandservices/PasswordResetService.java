@@ -19,7 +19,6 @@ import java.security.SecureRandom;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.OffsetDateTime;
-import java.util.Base64;
 import java.util.HexFormat;
 
 /**
@@ -42,6 +41,15 @@ public class PasswordResetService {
     public static final String TOKEN_NO_VALIDO = "El codigo de recuperacion no es valido o ha caducado.";
 
     private static final SecureRandom ALEATORIO = new SecureRandom();
+
+    /**
+     * Alfabeto del codigo: letras y cifras, SIN {@code -} ni {@code _}. En base64url el guion parte el codigo en
+     * "palabras": tocar y mantener (o doble clic) en el correo seleccionaba solo un tramo en cerca de la mitad de los
+     * codigos (1 - (63/64)^43). Es un subconjunto del alfabeto anterior, asi que el contrato no cambia.
+     */
+    static final String ALFABETO = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    /** 43 caracteres de 62 simbolos = 43 * log2(62) = 256,03 bits: lo mismo que los 32 bytes de antes. */
+    static final int LONGITUD = 43;
 
     private final UserRepository usuarios;
     private final PasswordResetTokenRepository tokens;
@@ -91,9 +99,7 @@ public class PasswordResetService {
         // no se invalida nada: el ultimo codigo enviado sigue valiendo.
         tokens.invalidarPendientes(usuario.getId(), ahora);
 
-        var bytes = new byte[32];
-        ALEATORIO.nextBytes(bytes);
-        var token = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+        var token = nuevoCodigo();
         var caduca = ahora.plus(vigencia);
         tokens.save(new PasswordResetToken(usuario.getId(), sha256(token), ahora, caduca));
         notificador.enviar(direccion.address(), token, caduca);
@@ -104,7 +110,10 @@ public class PasswordResetService {
         if (token == null || token.isBlank() || token.length() > 200)
             throw new IllegalArgumentException(TOKEN_NO_VALIDO);
         var ahora = OffsetDateTime.now(reloj);
-        var hash = sha256(token.trim());
+        // El codigo no contiene espacios: se quitan TODOS, no solo los de los extremos, para que un salto de linea
+        // copiado del correo (el codigo ocupa varias lineas en un movil) no lo invalide. No amplia lo que se acepta:
+        // el hash tiene que coincidir con el de un codigo emitido.
+        var hash = sha256(sinEspacios(token));
         // C6: primero la cuenta y despues el token, como en solicitar (sin cruce de bloqueos). El token se carga ya
         // bloqueado y fresco: una confirmacion simultanea del mismo codigo lo ve usado.
         var dueno = tokens.usuarioDelToken(hash).orElseThrow(() -> new IllegalArgumentException(TOKEN_NO_VALIDO));
@@ -126,6 +135,18 @@ public class PasswordResetService {
     /** Para informar en el arranque y en la documentacion: sin entrega real el flujo no es operativo. */
     public boolean entregaReal() {
         return notificador.entregaReal();
+    }
+
+    /** Uniforme sobre {@link #ALFABETO} ({@code nextInt} sin sesgo de modulo). */
+    static String nuevoCodigo() {
+        var c = new StringBuilder(LONGITUD);
+        for (int i = 0; i < LONGITUD; i++) c.append(ALFABETO.charAt(ALEATORIO.nextInt(ALFABETO.length())));
+        return c.toString();
+    }
+
+    static String sinEspacios(String token) {
+        return token.codePoints().filter(cp -> !Character.isWhitespace(cp) && !Character.isSpaceChar(cp))
+                .collect(StringBuilder::new, StringBuilder::appendCodePoint, StringBuilder::append).toString();
     }
 
     static String sha256(String token) {
