@@ -1,0 +1,2 @@
+n,id_real,estado,predict_time_s,total_time_s,espera_s,sha256_prompt,error,cota_usd_acumulada
+4,0xha9pre99rzr0d2nbsty1x6jw,succeeded,24.819127,24.905895,26.7,af53646efd1f8dc876437fbf3043efc90939add4d1083733a8e348734ce0b868,,0.21

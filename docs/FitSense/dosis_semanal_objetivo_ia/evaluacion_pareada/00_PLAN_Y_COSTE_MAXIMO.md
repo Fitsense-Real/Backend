@@ -1,6 +1,6 @@
 # Evaluación pareada reducida de V29 con gpt-5.6-luna real · plan y coste máximo
 
-Fecha: 24/12/2026. **Preparado y probado en seco. Ninguna llamada pagada hecha.**
+Fecha: 24/12/2026. Preparado y probado en seco; aprobado y ejecutado el 25/12/2026 (resultados en `01_RESULTADOS.md`).
 
 ## 1. Diseño
 
