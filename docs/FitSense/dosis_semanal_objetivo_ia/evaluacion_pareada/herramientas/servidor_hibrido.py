@@ -31,8 +31,12 @@ if rcsv.tell() == 0:
     rw.writerow(["n", "id_real", "estado", "predict_time_s", "total_time_s", "espera_s", "sha256_prompt", "error", "cota_usd_acumulada"])
 
 
+# Codigos cuyo rechazo se reenvia a Luna real (por omision solo V29; la validacion conjunta usa "V28:,V29:").
+CODIGOS = [c for c in os.environ.get("CODIGOS_REENVIO", "V29:").split(",") if c]
+
+
 def es_reintento_v29_semana1(prompt):
-    return ("V29:" in prompt and "INTENTO ANTERIOR RECHAZADO" in prompt
+    return (any(c in prompt for c in CODIGOS) and "INTENTO ANTERIOR RECHAZADO" in prompt
             and ('"week_start_date":"%s"' % SEMANA1) in prompt)
 
 
@@ -224,5 +228,5 @@ class H(BaseHTTPRequestHandler):
         self.enviar(201, pred)
 
 
-print("HIBRIDO max_real", MAX_REAL, "max_usd", MAX_USD, "upstream", UPSTREAM, "REPLAY", run, "predicciones_grabadas", len(grabadas), "continuaciones", len(siguiente), "puerto", puerto, flush=True)
+print("HIBRIDO max_real", MAX_REAL, "max_usd", MAX_USD, "codigos", CODIGOS, "upstream", UPSTREAM, "REPLAY", run, "predicciones_grabadas", len(grabadas), "continuaciones", len(siguiente), "puerto", puerto, flush=True)
 ThreadingHTTPServer(("127.0.0.1", puerto), H).serve_forever()
