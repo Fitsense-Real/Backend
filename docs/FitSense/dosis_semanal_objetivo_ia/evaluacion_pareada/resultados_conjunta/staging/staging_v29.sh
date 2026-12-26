@@ -77,9 +77,13 @@ llamar POST /auth/password-reset/request 202 "{\"email\":\"no-existe-$T@pruebas.
 pasos=$((pasos+1)); if cmp -s "$SALIDA/reset_existente.json" "$SALIDA/reset_inexistente.json"; then echo "ok    recuperacion: misma respuesta exista o no la cuenta"; else fallos=$((fallos+1)); echo "FALLO recuperacion: respuestas distintas"; fi
 llamar POST /auth/password-reset/confirm 400 '{"token":"000000","newPassword":"OtraClave12345"}'; cp "$TMP" "$SALIDA/reset_codigo_falso.json"
 llamar POST /auth/password-reset/confirm 400 "{\"token\":\"Ab3 dE9\\nxY7\\u00a0Kq2\",\"newPassword\":\"OtraClave12345\"}"; cp "$TMP" "$SALIDA/reset_codigo_con_espacios.json"
-pasos=$((pasos+1)); if cmp -s "$SALIDA/reset_codigo_falso.json" "$SALIDA/reset_codigo_con_espacios.json"; then echo "ok    recuperacion: codigo con espacios y saltos -> mismo 400 generico"; else fallos=$((fallos+1)); echo "FALLO recuperacion con espacios: $(cat $SALIDA/reset_codigo_con_espacios.json)"; fi
+# Los cuerpos de error llevan "timestamp": se comparan estado, mensaje y detalles, no los bytes.
+mismo_error() { python3 -I -c "import json,sys; f=lambda p: {k: v for k, v in json.load(open(p)).items() if k != 'timestamp'}; sys.exit(0 if f(sys.argv[1]) == f(sys.argv[2]) else 1)" "$1" "$2"; }
+pasos=$((pasos+1)); if mismo_error "$SALIDA/reset_codigo_falso.json" "$SALIDA/reset_codigo_con_espacios.json"; then echo "ok    recuperacion: codigo con espacios y saltos -> mismo 400 generico"; else fallos=$((fallos+1)); echo "FALLO recuperacion con espacios: $(cat $SALIDA/reset_codigo_con_espacios.json)"; fi
 llamar DELETE "/users/me/push-devices/$FID" 204 "" "$T2"
-llamar DELETE /users/me 400 '{"password":"ClaveIncorrecta999","confirm":true}' "$T2"; cp "$TMP" "$SALIDA/eliminar_clave_mala.json"
+# Contrato desde cd07435e: contrasena incorrecta -> 403 REAUTENTICACION_FALLIDA y la cuenta no se elimina.
+llamar DELETE /users/me 403 '{"password":"ClaveIncorrecta999","confirm":true}' "$T2"; cp "$TMP" "$SALIDA/eliminar_clave_mala.json"
+comprobar "eliminacion con contrasena incorrecta: REAUTENTICACION_FALLIDA" "'REAUTENTICACION_FALLIDA' in d['details']"
 llamar DELETE /users/me 200 "{\"password\":\"$CLAVE\",\"confirm\":true}" "$T2"; cp "$TMP" "$SALIDA/eliminacion.json"
 comprobar "cuenta eliminada (DELETED)" "d['status']=='DELETED'"
 llamar POST /auth/login 401 "{\"email\":\"$U\",\"password\":\"$CLAVE\"}"

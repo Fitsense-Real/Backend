@@ -74,6 +74,8 @@ Validación funcional con cuentas sintéticas `@pruebas.invalid`, con el mismo g
 1. **Código de recuperación con espacios y saltos de línea.** La respuesta es el mismo 400 genérico («El código de recuperación no es válido o ha caducado.») que con un código falso. El guion comparaba los cuerpos byte a byte y estos solo difieren en `timestamp`.
 2. **Eliminación con una contraseña incorrecta.** Devuelve 403 `REAUTENTICACION_FALLIDA` y la cuenta no se elimina. El guion esperaba 400, pero el contrato es 403 desde cd07435e, y staging respondió igual el 22/12, en la validación T1.
 
+**Guion corregido (26/12/2026), sin cambiar la aplicación.** Ahora compara estado, mensaje y detalles sin `timestamp`. También espera 403 y comprueba `REAUTENTICACION_FALLIDA`. Repetido en staging (develop 849c110b, cuentas sintéticas, sin coste): **50 comprobaciones, 0 fallos**. Son 50 porque se añade la comprobación del detalle.
+
 Comprobado en staging:
 
 - salud UP;
@@ -107,3 +109,21 @@ V28 y V29 funcionan juntos en ENFORCE:
 - **Con Luna real:** la IA corrige los dos rechazos en un reintento (4/4) y sigue publicando ella el plan.
 
 El código promovido funciona en staging. Por omisión siguen en OFF en `application.properties`. Para producción hay que fijar los dos explícitamente en Railway, `FITSENSE_AI_SESSION_QUALITY=ENFORCE` y `FITSENSE_AI_WEEKLY_DOSE=ENFORCE`, solo con una orden expresa y después de desplegar.
+
+## 7. Despliegue en producción (26/12/2026)
+
+Con la autorización del 26/12, la PR #144 se fusionó en `main` como ec1cac02 (CI en verde, sha fijado). Railway desplegó ese commit entre las 02:21:50Z y las 02:23:03Z, con el estado `success`.
+
+**Configuración de Railway conservada.** La promoción no incluye archivos de Railway ni Dockerfile en la raíz. Mantiene un único `application.properties` con el perfil `prod`, y solo añade `fitsense.ai.acceptance.weekly-dose` (OFF por omisión). No se tocó ninguna variable de Railway, así que V28 y V29 siguen en OFF en producción.
+
+Verificación pública con una cuenta sintética inexistente, sin correo ni coste, antes y después:
+
+| Comprobación | Antes (a6422505) | Después (ec1cac02) |
+|---|---|---|
+| `GET /actuator/health` | 200 `UP` | 200 `UP` |
+| `GET /api/v1/legal-documents` | `registrationOpen=false`, `enforcedOnSignup=true` | Igual |
+| `POST /auth/register` | 422 `REGISTRO_NO_DISPONIBLE`, `REGISTRO_DESHABILITADO` | Igual: **el registro sigue cerrado** |
+| `POST /auth/login`, cuenta inexistente (consulta a PostgreSQL) | 401 | 401: **la conexión con PostgreSQL responde** |
+| `POST /auth/password-reset/confirm`, código falso | — | 400 genérico |
+| Rutas protegidas (plan, administración, Swagger) sin token | 401 | 401 |
+| `http://` | — | 301 a HTTPS |
